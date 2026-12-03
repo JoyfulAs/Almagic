@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#121212">
-<title>AL MAGIC v0.15 | الماجيك - تاريخ الثانوية</title>
+<title>AL MAGIC v0.16 | الماجيك - تاريخ الثانوية</title>
 <meta name="description" content="الماجيك: كورسات تاريخ الثانوية العامة، محاضرات وواجبات وامتحانات.">
 <meta property="og:title" content="AL MAGIC | الماجيك - تاريخ الثانوية">
 <meta property="og:description" content="محاضرات وواجبات وامتحانات تاريخ الثانوية العامة.">
@@ -154,7 +154,7 @@ progress{width:100%;height:8px;accent-color:var(--pink)}
  <div class="box"><h3>مناقشة الطلاب</h3><div id="postAdminList"></div><div class="row"><input id="replyText" class="field" maxlength="1000" placeholder="اكتب ردك"><button class="secondary" onclick="reply()">رد</button></div></div>
  <div class="box adminOnly"><h3>أكواد الاشتراك</h3><div class="row"><select id="codeCount" class="field"><option>5</option><option>20</option><option>50</option><option>100</option></select><button class="secondary" onclick="makeCodes()">توليد أكواد</button></div> <button class="secondary" onclick="copyCodes()">نسخ الأكواد المتاحة</button><div id="codeList"></div></div>
 </div></div>
-<footer><div class="wrap footer-inner"><span><b>AL MAGIC</b> — منصتك في تاريخ الثانوية</span><span>© 2026 AL MAGIC · v0.15</span></div></footer>
+<footer><div class="wrap footer-inner"><span><b>AL MAGIC</b> — منصتك في تاريخ الثانوية</span><span>© 2026 AL MAGIC · v0.16</span></div></footer>
 <script>
 const $=id=>document.getElementById(id);
 const STAGES=['أولى ثانوي','تانية ثانوي','تالتة ثانوي'];
@@ -346,7 +346,7 @@ function openTeacher(){
 }
 async function renderAdmin(){
  $('adminCourses').innerHTML=courses.filter(manages).map(c=>`<div class="course-line"><span><b>${esc(c.title)}</b> · ${c.stage} · ${esc(tname(c.teacher_id))} · ${price(c)}</span><span><button onclick="manage(${c.id})">المحتوى</button> ${isAdmin()?`<button onclick="editCourse(${c.id})">تعديل</button>`:''} ${isAdmin()?`<button onclick="deleteCourse(${c.id})">حذف</button>`:''}</span></div>`).join('')||empty('لا توجد كورسات.');
- const line=(table,x)=>`<div class="course-line"><span>${esc(x.name)}</span><button onclick="delMain('${table}',${x.id})">حذف</button></div>`;
+ const line=(table,x)=>`<div class="course-line"><span>${esc(x.name)}</span><span><button onclick="editMain('${table}',${x.id})">تعديل</button> <button onclick="delMain('${table}',${x.id})">حذف</button></span></div>`;
  $('adminTeachers').innerHTML=teachers.map(t=>line('teachers',t)).join('');
  $('adminOutlets').innerHTML=outlets.map(o=>line('outlets',o)).join('');
  if(isAdmin())$('joinList').innerHTML=(await get('join_requests')).map(j=>`<p>${esc(j.name)} — <span class="code">${esc(j.phone)}</span></p>`).join('')||empty('لا توجد طلبات.');
@@ -384,8 +384,8 @@ function manage(id){editing=id;$('contentHeading').textContent='محتوى: '+fi
 async function renderContent(){
  const q='&order=id&course_id=eq.'+editing;
  const [lessons,qs,posts,codes]=await Promise.all([get('lessons',q),get('questions',q),get('posts',q),isAdmin()?get('codes','&course_id=eq.'+editing):[]]);
- $('lessonAdminList').innerHTML=lessons.map(l=>`<div class="course-line"><span>${esc(l.title)}</span><button onclick="delItem('lessons',${l.id})">حذف</button></div>`).join('')||empty('لا توجد محاضرات.');
- $('qList').innerHTML=qs.map(x=>`<div class="course-line"><span>${x.kind==='hw'?'واجب':'امتحان'}: ${esc(x.q)}</span><button onclick="delItem('questions',${x.id})">حذف</button></div>`).join('');
+ $('lessonAdminList').innerHTML=lessons.map(l=>`<div class="course-line"><span>${esc(l.title)}</span><span><button onclick="editLesson(${l.id})">تعديل</button> <button onclick="delItem('lessons',${l.id})">حذف</button></span></div>`).join('')||empty('لا توجد محاضرات.');
+ $('qList').innerHTML=qs.map(x=>`<div class="course-line"><span>${x.kind==='hw'?'واجب':'امتحان'}: ${esc(x.q)}</span><span><button onclick="editQuestion(${x.id})">تعديل</button> <button onclick="delItem('questions',${x.id})">حذف</button></span></div>`).join('');
  $('postAdminList').innerHTML=posts.map(p=>`<div class="course-line"><span><b>${esc(p.author)}:</b> ${esc(p.body)}</span><button onclick="delItem('posts',${p.id})">حذف</button></div>`).join('')||empty('لا توجد أسئلة.');
  await renderReport();
  $('codeList').innerHTML=codes.map(c=>`<div class="course-line"><span class="code">${esc(c.code)}</span><span class="muted">${c.used_by?'مستخدم':'متاح'}</span></div>`).join('')||empty('لا توجد أكواد.');
@@ -427,6 +427,38 @@ async function addQuestion(){
 }
 async function delItem(table,id){if(!confirm('متأكد من الحذف؟'))return;await del(table,'id=eq.'+id);await renderContent()}
 async function delMain(table,id){if(!confirm('متأكد من الحذف؟'))return;if(table==='teachers'&&courses.some(c=>c.teacher_id===id))return alert('المدرس ده ليه كورسات، احذفها الأول.');await del(table,'id=eq.'+id);await load();await renderAdmin()}
+// يرجع null لو المستخدم لغى
+function ask(label,old){const v=prompt(label,old??'');return v===null?null:v.trim()}
+async function patch(table,id,body){
+ const d=await api(`/rest/v1/${table}?id=eq.${id}`,{method:'PATCH',prefer:'return=representation',body});
+ if(!d?.length)throw new Error('التعديل ما تمش، راجع الصلاحيات.');
+}
+async function editLesson(id){
+ const [l]=await get('lessons','&id=eq.'+id);if(!l)return;
+ const title=ask('عنوان المحاضرة',l.title);if(title===null)return;
+ const url=ask('رابط الفيديو (سيبه فاضي لو مفيش)',l.url);if(url===null)return;
+ if(!title||(url&&!/^https?:\/\//i.test(url)))return alert('اكتب عنوان، والرابط لازم يبدأ بـ http:// أو https://');
+ await patch('lessons',id,{title,url});await renderContent();
+}
+async function editQuestion(id){
+ const [x]=await get('questions','&id=eq.'+id);if(!x)return;
+ const q=ask('السؤال',x.q);if(q===null)return;
+ const correct=ask('الإجابة الصحيحة',x.correct);if(correct===null)return;
+ const old=x.options.filter(o=>o!==x.correct),w=[];
+ for(let i=0;i<Math.max(old.length,2);i++){const v=ask(i?'اختيار غلط (اختياري)':'اختيار غلط',old[i]);if(v===null)return;if(v)w.push(v)}
+ if(!q||!correct||!w.length||new Set([correct,...w]).size!==w.length+1)return alert('اكتب السؤال وإجابة صحيحة واختيار غلط على الأقل، من غير تكرار.');
+ // نحافظ على ترتيب الاختيارات ونضيف أي اختيار جديد في الآخر
+ const options=x.options.map(o=>o===x.correct?correct:w[old.indexOf(o)]).filter(Boolean);
+ options.push(...w.slice(old.length));
+ await patch('questions',id,{q,correct,options});await renderContent();
+}
+async function editMain(table,id){
+ const t=table==='teachers',x=(t?teachers:outlets).find(i=>i.id===id);
+ const name=ask(t?'اسم المدرس':'اسم المكتبة',x.name);if(name===null)return;
+ const other=ask(t?'نبذة قصيرة':'العنوان',t?x.bio:x.address);if(other===null)return;
+ if(!name||(!t&&!other))return alert('البيانات ناقصة.');
+ await patch(table,id,t?{name,bio:other}:{name,address:other});await load();await renderAdmin();
+}
 async function reply(){const body=val('replyText');if(!body)return;await add('posts',{course_id:editing,body});$('replyText').value='';await renderContent()}
 async function copyCodes(){
  const list=(await get('codes','&course_id=eq.'+editing+'&used_by=is.null')).map(c=>c.code).join('\n');
@@ -436,7 +468,7 @@ async function copyCodes(){
 async function makeCodes(){await rpc('make_codes',{c:editing,n:+$('codeCount').value});await renderContent()}
 // منع الضغط المتكرر
 const busy=new Set();
-for(const n of ['submitAuth','joinTeam','enroll','redeem','toggleDone','submitTest','addPost','reply','addTeacher','addCourse','deleteCourse','editCourse','copyCodes','resetPassword','changePassword','addOutlet','addLesson','addQuestion','delItem','delMain','makeCodes']){
+for(const n of ['submitAuth','joinTeam','enroll','redeem','toggleDone','submitTest','addPost','reply','addTeacher','addCourse','deleteCourse','editCourse','copyCodes','resetPassword','changePassword','addOutlet','addLesson','addQuestion','delItem','delMain','editLesson','editQuestion','editMain','makeCodes']){
  const f=window[n];
  window[n]=async(...a)=>{if(busy.has(n))return;busy.add(n);try{return await f(...a)}finally{busy.delete(n)}};
 }
