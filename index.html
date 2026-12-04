@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#121212">
-<title>AL MAGIC v0.22 | الماجيك - تاريخ الثانوية</title>
+<title>AL MAGIC v0.23 | الماجيك - تاريخ الثانوية</title>
 <meta name="description" content="الماجيك: كورسات تاريخ الثانوية العامة، محاضرات وواجبات وامتحانات.">
 <meta property="og:title" content="AL MAGIC | الماجيك - تاريخ الثانوية">
 <meta property="og:description" content="محاضرات وواجبات وامتحانات تاريخ الثانوية العامة.">
@@ -68,12 +68,14 @@ progress{width:100%;height:8px;accent-color:var(--pink)}
 .panel-nav button{border:0;border-radius:10px;background:var(--surface);color:var(--text);padding:12px;cursor:pointer;font:inherit;font-weight:700;text-align:start}
 .panel-nav button[aria-current]{background:var(--pink);color:#fff}
 .limit{color:#e00000;font-weight:900}
+body.about main>:not(#aboutPage){display:none}body:not(.about) #aboutPage{display:none}
+textarea.field{min-height:90px;resize:vertical}
 </style>
 </head>
 <body data-theme="light">
 <header><div class="wrap nav">
  <a class="brand" href="#"><span class="mark">M</span><span class="name">AL MAGIC</span></a>
- <nav class="links"><a href="#courses">الكورسات</a><a href="#teachers">المدرسين</a><a href="#how">إزاي تبدأ</a><a href="#outlets">منافذ البيع</a><a href="#faq">أسئلة شائعة</a></nav>
+ <nav class="links"><a href="#about">عن المنصة</a><a href="#courses">الكورسات</a><a href="#teachers">المدرسين</a><a href="#how">إزاي تبدأ</a><a href="#outlets">منافذ البيع</a><a href="#faq">أسئلة شائعة</a></nav>
  <div class="actions"><button class="iconbtn" id="themeBtn" aria-label="تغيير المظهر">☾</button><button class="iconbtn" id="adminBtn" hidden onclick="openTeacher()">لوحة المدرس</button><button class="login" id="accountBtn" onclick="openAuth()">حسابي</button></div>
 </div></header>
 <main class="wrap">
@@ -105,15 +107,28 @@ progress{width:100%;height:8px;accent-color:var(--pink)}
   <details><summary>الواجب بيتحل كام مرة؟</summary><p>مرة واحدة بس، فراجع إجاباتك قبل التسليم.</p></details>
   <details><summary>الامتحان ينفع أعيده؟</summary><p>أيوه، أي عدد من المرات، وبنحفظ أعلى درجة.</p></details>
  </section>
- <section id="join"><div class="box"><h2 style="margin-top:0">مدرس وعايز تنضم للماجيك؟</h2><p class="muted">سيب بياناتك وهنتواصل معاك.</p>
-  <div class="row"><input id="joinName" class="field" placeholder="الاسم"><input id="joinPhone" class="field" placeholder="رقم الموبايل" inputmode="tel"><button class="primary" onclick="joinTeam()">إرسال</button></div></div></section>
+ <section id="aboutPage">
+  <h1>عن <span>الماجيك</span></h1>
+  <p class="lead">الماجيك منصة لمذاكرة تاريخ الثانوية العامة أونلاين: محاضرات مرتبة، واجب وامتحانات بتتصحح لوحدها، ومناقشة تسأل فيها.</p>
+  <div class="feature-row">
+   <article class="feature"><div class="emoji">🎓</div><h3>للطالب</h3><p>محاضرات، متابعة لتقدمك، واجب وامتحانات، ومراجعة لإجاباتك.</p></article>
+   <article class="feature"><div class="emoji">👨‍🏫</div><h3>للمدرس</h3><p>ترفع محاضراتك، تعمل واجب وامتحانات، وتتابع نتائج طلابك.</p></article>
+   <article class="feature"><div class="emoji">🔑</div><h3>الاشتراك</h3><p>كورسات مجانية، وكورسات مدفوعة بتتفعل بكود من منافذ البيع.</p></article>
+  </div>
+  <div class="box" id="join"><h2 style="margin-top:0">مدرس وعايز تنضم للماجيك؟</h2><p class="muted">املا كل البيانات وهنتواصل معاك.</p>
+   <label>الاسم<input id="joinName" class="field" maxlength="100"></label>
+   <label>رقم الموبايل<input id="joinPhone" class="field" inputmode="tel"></label>
+   <label>مهاراتك وخبرتك<textarea id="joinSkills" class="field" maxlength="1000"></textarea></label>
+   <label>هتقدم إيه للمنصة؟<textarea id="joinOffer" class="field" maxlength="1000"></textarea></label>
+   <button class="primary" onclick="joinTeam()">إرسال الطلب</button></div>
+ </section>
 </main>
 
 <div id="authModal" class="modal" hidden><div class="modal-card">
  <button class="close" onclick="closeModal('authModal')">×</button>
  <h2>أهلاً بك في الماجيك</h2>
  <div class="chips"><button class="chip on" id="tabLogin" onclick="authTab(false)">دخول</button><button class="chip" id="tabReg" onclick="authTab(true)">حساب جديد</button></div>
- <div id="regFields" hidden><div class="admin-grid"><div><label>الاسم الأول</label><input id="name1" class="field"></div><div><label>الاسم الثاني</label><input id="name2" class="field"></div><div><label>الاسم الثالث</label><input id="name3" class="field"></div><div><label>الاسم الرابع</label><input id="name4" class="field"></div></div><label>الصف</label><select id="authStage" class="field"></select><label>المحافظة</label><select id="authGov" class="field"></select></div>
+ <div id="regFields" hidden><div class="admin-grid"><div><label>الاسم الأول</label><input id="name1" class="field"></div><div><label>الاسم الثاني</label><input id="name2" class="field"></div><div><label>الاسم الثالث</label><input id="name3" class="field"></div><div><label>الاسم الرابع</label><input id="name4" class="field"></div></div><label>رقم موبايل ولي الأمر (الأب)</label><input id="fatherPhone" class="field" inputmode="tel" placeholder="01xxxxxxxxx"><label>الصف</label><select id="authStage" class="field"></select><label>المحافظة</label><select id="authGov" class="field"></select></div>
  <label>رقم الموبايل</label><div dir="ltr" style="display:flex;align-items:center;gap:8px;margin:7px 0 14px"><input id="authPhone" class="field" style="margin:0;flex:1;min-width:0" inputmode="tel" placeholder="01xxxxxxxxx"><span class="muted" style="font-weight:700">@almagic.app</span></div>
  <label>كلمة السر</label><input id="authPass" class="field" type="password" placeholder="6 أحرف على الأقل">
  <button class="primary full" onclick="submitAuth()">متابعة</button>
@@ -124,6 +139,7 @@ progress{width:100%;height:8px;accent-color:var(--pink)}
 <div id="studentModal" class="modal" hidden><div class="modal-card wide">
  <button class="close" onclick="closeModal('studentModal')">×</button>
  <h2>مساحة الطالب</h2><p id="studentWelcome" class="muted"></p>
+ <div class="box" id="fatherBox" hidden><p><b>لازم تضيف رقم موبايل الأب عشان تكمل.</b></p><div class="row"><input id="fatherAdd" class="field" inputmode="tel" placeholder="رقم موبايل الأب"><button class="primary" onclick="saveFather()">حفظ</button></div></div>
  <div class="row"><input id="codeInput" class="field code" placeholder="MG-XXXXXX"><button class="primary" onclick="redeem()">تفعيل الكود</button></div>
  <h3>كورساتي</h3><div id="myCourses"></div><div id="lessonArea"></div>
  <details><summary>تغيير كلمة السر</summary><input id="newPass" class="field" type="password" autocomplete="new-password" placeholder="كلمة السر الجديدة (8 على الأقل)"><input id="newPass2" class="field" type="password" autocomplete="new-password" placeholder="اكتبها تاني"><button class="secondary" onclick="changePassword()">حفظ</button></details>
@@ -180,7 +196,7 @@ progress{width:100%;height:8px;accent-color:var(--pink)}
  <div class="box"><h3>مناقشة الطلاب</h3><div id="postAdminList"></div><div class="row"><input id="replyText" class="field" maxlength="1000" placeholder="اكتب ردك"><button class="secondary" onclick="reply()">رد</button></div></div>
  <div class="box adminOnly"><h3>أكواد الاشتراك</h3><div class="row"><select id="codeCount" class="field"><option>5</option><option>20</option><option>50</option><option>100</option></select><button class="secondary" onclick="makeCodes()">توليد أكواد</button></div> <button class="secondary" onclick="copyCodes()">نسخ الأكواد المتاحة</button> <button class="secondary" onclick="printCodes()">طباعة كروت الأكواد</button><div id="codeList"></div></div>
 </div></div>
-<footer><div class="wrap footer-inner"><span><b>AL MAGIC</b> — منصتك في تاريخ الثانوية</span><span>© 2026 AL MAGIC · v0.22</span></div></footer>
+<footer><div class="wrap footer-inner"><span><b>AL MAGIC</b> — منصتك في تاريخ الثانوية</span><span>© 2026 AL MAGIC · v0.23</span></div></footer>
 <div id="printArea"></div>
 <script>
 const $=id=>document.getElementById(id);
@@ -280,7 +296,9 @@ async function submitAuth(){
  if(regMode){
   const names=[1,2,3,4].map(i=>val('name'+i));
   if(names.some(n=>!n))return msg('اكتب اسمك رباعي: املا الأربع خانات.');
-  path='/auth/v1/signup';body.data={full_name:names.join(' '),phone,stage:$('authStage').value,gov:$('authGov').value};
+  const father_phone=digits(val('fatherPhone'));
+  if(!/^01[0125]\d{8}$/.test(father_phone)||father_phone===phone)return msg('اكتب رقم موبايل الأب صحيح، ومختلف عن رقمك.');
+  path='/auth/v1/signup';body.data={full_name:names.join(' '),phone,father_phone,stage:$('authStage').value,gov:$('authGov').value};
  }
  msg('لحظة...');session=null;
  try{const d=await api(path,{method:'POST',body});if(!d.access_token)return msg('الحساب اتعمل بس محتاج تأكيد: اقفل Confirm email في Supabase.');setSession(d)}
@@ -299,7 +317,7 @@ function openStudent(){
  if(!profile)return alert('بيانات حسابك مش مكتملة. اخرج وادخل تاني أو كلم الدعم.');
  $('studentModal').hidden=false;
  $('studentWelcome').textContent=`أهلاً ${profile.full_name} — ${profile.stage||''} — ${profile.gov||''}`;
- $('lessonArea').innerHTML='';$('newPass').value=$('newPass2').value='';renderMine();
+ $('fatherBox').hidden=!needsFather();$('lessonArea').innerHTML='';$('newPass').value=$('newPass2').value='';renderMine();
 }
 const percent=list=>list.length?Math.round(list.filter(l=>done.includes(l.id)).length/list.length*100):0;
 // رابط التضمين لفيديوهات يوتيوب وجوجل درايف فقط
@@ -318,6 +336,12 @@ function play(id){
  const f=document.createElement('iframe');
  f.className='video';f.src=embedUrl(box.dataset.url);f.title='المحاضرة';f.allow='fullscreen; encrypted-media; picture-in-picture';f.allowFullscreen=true;
  box.append(f);
+}
+const needsFather=()=>profile?.role==='student'&&!profile.father_phone;
+async function saveFather(){
+ const p=digits(val('fatherAdd'));
+ if(!/^01[0125]\d{8}$/.test(p)||p===profile.phone)return alert('اكتب رقم موبايل الأب صحيح، ومختلف عن رقمك.');
+ await rpc('set_father_phone',{p});await load();openStudent();
 }
 function renderMine(){
  $('myCourses').innerHTML=courses.filter(c=>mine.includes(c.id)).map(c=>`<div class="course-line"><b>${esc(c.title)}</b><span class="muted">${percent(myLessons.filter(l=>l.course_id===c.id))}%</span><button onclick="openCourse(${c.id})">فتح</button><progress max="100" value="${percent(myLessons.filter(l=>l.course_id===c.id))}"></progress></div>`).join('')||empty('لسه ما اشتركتش في أي كورس.');
@@ -339,7 +363,7 @@ async function redeem(){
 const review=x=>x?.details?`<details><summary>راجع آخر محاولة</summary>${x.details.map((d,i)=>`<p>${d.ok?'✅':'❌'} ${i+1}. ${esc(d.q)}<br><span class="muted">إجابتك: ${esc(d.chosen??'—')}</span></p>`).join('')}</details>`:'';
 const questions=(list,type)=>list.map((x,i)=>`<fieldset class="box"><legend>${i+1}. ${esc(x.q)}</legend>${x.options.map((o,j)=>`<label class="opt"><input type="radio" name="${type}${i}" value="${j}"> ${esc(o)}</label>`).join('')}</fieldset>`).join('');
 async function openCourse(id){
- const c=findCourse(id);if(!c||!mine.includes(id))return;opened=id;
+ const c=findCourse(id);if(!c||!mine.includes(id))return;if(needsFather())return alert('ضيف رقم موبايل الأب الأول.');opened=id;
  const q='&order=id&course_id=eq.'+id;
  const [lessons,hwQ,examQ,posts]=await Promise.all([get('lessons','&order=position,id&course_id=eq.'+id),rpc('get_questions',{c:id,k:'hw'}),rpc('get_questions',{c:id,k:'exam'}),get('posts',q)]);
  shown={hw:hwQ,exam:examQ};
@@ -363,9 +387,17 @@ async function submitTest(type){
  await load();await openCourse(opened);alert('درجتك: '+score);
 }
 async function addPost(){const body=val('postText');if(!body)return;await add('posts',{course_id:opened,body});await openCourse(opened)}
+function route(){
+ const about=location.hash==='#about';
+ document.body.classList.toggle('about',about);
+ if(about)scrollTo(0,0);else if(location.hash.length>1)document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}
+addEventListener('hashchange',route);route();
 async function joinTeam(){
- if(!val('joinName')||!/^01[0125]\d{8}$/.test(digits(val('joinPhone'))))return alert('اكتب الاسم ورقم موبايل صحيح');
- await add('join_requests',{name:val('joinName'),phone:digits(val('joinPhone'))});$('joinName').value=$('joinPhone').value='';alert('وصلنا طلبك.');
+ const name=val('joinName'),phone=digits(val('joinPhone')),skills=val('joinSkills'),offer=val('joinOffer');
+ if(!name||!/^01[0125]\d{8}$/.test(phone)||!skills||!offer)return alert('املا كل البيانات برقم موبايل صحيح.');
+ await add('join_requests',{name,phone,skills,offer});
+ ['joinName','joinPhone','joinSkills','joinOffer'].forEach(i=>$(i).value='');alert('وصلنا طلبك.');
 }
 
 function toggleMenu(open){$('panelNav').hidden=!open}
@@ -388,7 +420,7 @@ async function renderAdmin(){
  if(isAdmin()){
   const [req,users,subs,codes]=await Promise.all([get('join_requests','&order=id.desc'),get('profiles','&role=eq.student'),get('enrollments'),get('codes')]);
   $('summary').textContent=`الطلاب: ${users.length} · الاشتراكات: ${subs.length} · الأكواد المستخدمة: ${codes.filter(c=>c.used_by).length} من ${codes.length}`;
-  $('joinList').innerHTML=req.map(j=>`<div class="course-line"><span>${esc(j.name)} — <span class="code">${esc(j.phone)}</span></span><a class="tag" target="_blank" rel="noopener" href="https://wa.me/2${encodeURIComponent(j.phone)}">واتساب</a><button onclick="delMain('join_requests',${j.id})">حذف</button></div>`).join('')||empty('لا توجد طلبات.');
+  $('joinList').innerHTML=req.map(j=>`<div class="course-line"><span style="flex-basis:100%"><b>${esc(j.name)}</b> — <span class="code">${esc(j.phone)}</span>${j.skills?`<br><span class="muted">المهارات:</span> ${esc(j.skills)}`:''}${j.offer?`<br><span class="muted">هيقدم:</span> ${esc(j.offer)}`:''}</span><a class="tag" target="_blank" rel="noopener" href="https://wa.me/2${encodeURIComponent(j.phone)}">واتساب</a><button onclick="delMain('join_requests',${j.id})">حذف</button></div>`).join('')||empty('لا توجد طلبات.');
  }
 }
 async function addTeacher(){
@@ -433,15 +465,15 @@ async function renderContent(){
 async function renderReport(){
  const box=$('reportList');box.innerHTML=empty('لحظة...');
  lastReport=[];const rows=await rpc('course_report',{c:editing});lastReport=rows;
- box.innerHTML=rows.map(x=>`<div class="course-line"><span><b>${esc(x.full_name)}</b> ${x.phone?`<span class="code">${esc(x.phone)}</span>`:''}</span><span class="muted">المحاضرات ${x.lessons_done}/${x.lessons_total} · الواجب <bdi>${esc(x.hw||'—')}</bdi> · أعلى امتحان <bdi>${esc(x.best_exam||'—')}</bdi></span></div>`).join('')||empty('لسه مفيش طلاب مشتركين.');
+ box.innerHTML=rows.map(x=>`<div class="course-line"><span><b>${esc(x.full_name)}</b> ${x.phone?`<span class="code">${esc(x.phone)}</span>`:''}${x.father_phone?` · الأب: <span class="code">${esc(x.father_phone)}</span>`:''}</span><span class="muted">المحاضرات ${x.lessons_done}/${x.lessons_total} · الواجب <bdi>${esc(x.hw||'—')}</bdi> · أعلى امتحان <bdi>${esc(x.best_exam||'—')}</bdi></span></div>`).join('')||empty('لسه مفيش طلاب مشتركين.');
 }
 function exportReport(){
  if(!lastReport.length)return alert('مفيش نتائج لسه.');
  // علامة ' تمنع Excel من تنفيذ النص كمعادلة
  const quote=s=>'"'+s.replace(/"/g,'""')+'"',cell=v=>{const s=String(v??'');return quote(/^[=+\-@\t\r]/.test(s)?"'"+s:s)};
  // التاب قبل الموبايل يحافظ على الصفر الأول في Excel
- const head=['الطالب','الموبايل','محاضرات مكتملة','إجمالي المحاضرات','الواجب','أعلى امتحان'].map(cell);
- const rows=[head,...lastReport.map(x=>[cell(x.full_name),quote(x.phone?'\t'+x.phone:''),...[x.lessons_done,x.lessons_total,x.hw,x.best_exam].map(cell)])];
+ const head=['الطالب','الموبايل','محاضرات مكتملة','إجمالي المحاضرات','الواجب','أعلى امتحان','موبايل الأب'].map(cell);
+ const rows=[head,...lastReport.map(x=>[cell(x.full_name),quote(x.phone?'\t'+x.phone:''),...[x.lessons_done,x.lessons_total,x.hw,x.best_exam].map(cell),quote(x.father_phone?'\t'+x.father_phone:'')])];
  const a=document.createElement('a');
  a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.join(',')).join('\r\n')],{type:'text/csv'}));
  a.download=`results-${editing}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
@@ -573,7 +605,7 @@ addEventListener('afterprint',()=>document.body.classList.remove('printing'));
 async function makeCodes(){await rpc('make_codes',{c:editing,n:+$('codeCount').value});await renderContent()}
 // منع الضغط المتكرر
 const busy=new Set();
-for(const n of ['submitAuth','joinTeam','enroll','redeem','toggleDone','submitTest','addPost','reply','addTeacher','addCourse','deleteCourse','editCourse','copyCodes','resetPassword','changePassword','addOutlet','addLesson','saveQuestions','delItem','delMain','editLesson','editQuestion','editMain','watchUpload','moveLesson','printCodes','makeCodes']){
+for(const n of ['submitAuth','joinTeam','enroll','redeem','toggleDone','submitTest','addPost','reply','addTeacher','addCourse','deleteCourse','editCourse','copyCodes','resetPassword','changePassword','addOutlet','addLesson','saveQuestions','delItem','delMain','editLesson','editQuestion','editMain','saveFather','watchUpload','moveLesson','printCodes','makeCodes']){
  const f=window[n];
  window[n]=async(...a)=>{if(busy.has(n))return;busy.add(n);try{return await f(...a)}finally{busy.delete(n)}};
 }
@@ -586,7 +618,7 @@ new MutationObserver(()=>{
  else if(!open&&pushed)history.back();
 }).observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden']});
 addEventListener('popstate',closeTop);
-const enter={authPhone:'submitAuth',authPass:'submitAuth',name1:'submitAuth',name2:'submitAuth',name3:'submitAuth',name4:'submitAuth',joinName:'joinTeam',joinPhone:'joinTeam',codeInput:'redeem',postText:'addPost',replyText:'reply',rPhone:'resetPassword',rPass:'resetPassword',newPass:'changePassword',newPass2:'changePassword'};
+const enter={authPhone:'submitAuth',authPass:'submitAuth',name1:'submitAuth',name2:'submitAuth',name3:'submitAuth',name4:'submitAuth',fatherPhone:'submitAuth',joinName:'joinTeam',joinPhone:'joinTeam',codeInput:'redeem',postText:'addPost',replyText:'reply',rPhone:'resetPassword',rPass:'resetPassword',newPass:'changePassword',newPass2:'changePassword'};
 addEventListener('keydown',e=>{
  if(e.key==='Escape')closeTop();
  else if(e.key==='Enter'&&!e.repeat&&!e.isComposing&&enter[e.target.id]){e.preventDefault();window[enter[e.target.id]]()}
