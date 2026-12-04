@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#121212">
-<title>AL MAGIC v0.20 | الماجيك - تاريخ الثانوية</title>
+<title>AL MAGIC v0.21 | الماجيك - تاريخ الثانوية</title>
 <meta name="description" content="الماجيك: كورسات تاريخ الثانوية العامة، محاضرات وواجبات وامتحانات.">
 <meta property="og:title" content="AL MAGIC | الماجيك - تاريخ الثانوية">
 <meta property="og:description" content="محاضرات وواجبات وامتحانات تاريخ الثانوية العامة.">
@@ -62,10 +62,12 @@ progress{width:100%;height:8px;accent-color:var(--pink)}
 .row select.field{flex:0;min-width:90px}
 #printArea{display:none}
 @media print{body.printing>*{display:none!important}body.printing>#printArea{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;color:#000;background:#fff}body.printing{background:#fff}.card{border:1px dashed #000;padding:14px;text-align:center;break-inside:avoid}.card b{display:block;font-size:20px;margin:6px 0}}
-.panel-nav{display:flex;flex-wrap:wrap;gap:6px;position:sticky;top:-26px;z-index:1;background:var(--bg);padding:10px 0;margin-bottom:12px;border-bottom:1px solid var(--line)}
-.panel-nav button{border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);padding:8px 11px;cursor:pointer;font:inherit;font-weight:700;font-size:14px}
-.panel-nav button[aria-current]{background:var(--pink);border-color:var(--pink);color:#fff}
-@media(max-width:560px){.panel-nav{position:static}}
+.menu-btn{border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);padding:9px 14px;cursor:pointer;font:inherit;font-weight:800;margin-bottom:12px}
+.panel-nav{position:fixed;top:0;bottom:0;right:0;z-index:30;width:min(280px,82vw);overflow:auto;display:flex;flex-direction:column;gap:6px;padding:20px 14px;background:var(--bg);box-shadow:0 0 0 100vmax #0006;animation:slide .2s}
+@keyframes slide{from{transform:translateX(100%)}}
+.panel-nav button{border:0;border-radius:10px;background:var(--surface);color:var(--text);padding:12px;cursor:pointer;font:inherit;font-weight:700;text-align:start}
+.panel-nav button[aria-current]{background:var(--pink);color:#fff}
+.limit{color:#e00000;font-weight:900}
 </style>
 </head>
 <body data-theme="light">
@@ -131,7 +133,9 @@ progress{width:100%;height:8px;accent-color:var(--pink)}
 <div id="teacherModal" class="modal" hidden><div class="modal-card wide">
  <button class="close" onclick="closeModal('teacherModal')">×</button>
  <h2>لوحة التحكم</h2>
- <nav class="panel-nav" aria-label="أقسام لوحة التحكم">
+ <button class="menu-btn" onclick="toggleMenu(true)">☰ القائمة</button>
+ <nav class="panel-nav" id="panelNav" aria-label="أقسام لوحة التحكم" hidden>
+  <button onclick="toggleMenu(false)">× اقفل القائمة</button>
   <button class="adminOnly" data-view="panelHome" onclick="showView('panelHome')">🏠 الرئيسية</button>
   <button class="adminOnly" data-view="newTeacherView" onclick="showView('newTeacherView')">👨‍🏫 إضافة مدرس</button>
   <button class="adminOnly" data-view="newCourseView" onclick="showView('newCourseView')">➕ إضافة كورس</button>
@@ -162,6 +166,9 @@ progress{width:100%;height:8px;accent-color:var(--pink)}
  <button class="close" onclick="closeModal('contentModal')">×</button>
  <h2 id="contentHeading"></h2>
  <label>عنوان المحاضرة</label><input id="lessonTitle" class="field"><label>رابط الفيديو (اختياري)</label><input id="lessonUrl" class="field" placeholder="https://...">
+ <label for="lessonFile">أو ارفع فيديو من جهازك (MP4 أو WebM)</label>
+ <p class="limit">أقصى حجم للفيديو الواحد: 50 ميجابايت. المساحة الكلية لكل الفيديوهات: 1 جيجابايت.</p>
+ <input id="lessonFile" class="field" type="file" accept="video/mp4,video/webm"><progress id="uploadBar" max="100" value="0" hidden></progress>
  <button class="primary" onclick="addLesson()">+ إضافة المحاضرة</button><div id="lessonAdminList"></div>
  <div class="box"><h3>إضافة سؤال</h3>
   <label>النوع</label><select id="qType" class="field"><option value="hw">واجب</option><option value="exam">امتحان</option></select>
@@ -172,7 +179,7 @@ progress{width:100%;height:8px;accent-color:var(--pink)}
  <div class="box"><h3>مناقشة الطلاب</h3><div id="postAdminList"></div><div class="row"><input id="replyText" class="field" maxlength="1000" placeholder="اكتب ردك"><button class="secondary" onclick="reply()">رد</button></div></div>
  <div class="box adminOnly"><h3>أكواد الاشتراك</h3><div class="row"><select id="codeCount" class="field"><option>5</option><option>20</option><option>50</option><option>100</option></select><button class="secondary" onclick="makeCodes()">توليد أكواد</button></div> <button class="secondary" onclick="copyCodes()">نسخ الأكواد المتاحة</button> <button class="secondary" onclick="printCodes()">طباعة كروت الأكواد</button><div id="codeList"></div></div>
 </div></div>
-<footer><div class="wrap footer-inner"><span><b>AL MAGIC</b> — منصتك في تاريخ الثانوية</span><span>© 2026 AL MAGIC · v0.20</span></div></footer>
+<footer><div class="wrap footer-inner"><span><b>AL MAGIC</b> — منصتك في تاريخ الثانوية</span><span>© 2026 AL MAGIC · v0.21</span></div></footer>
 <div id="printArea"></div>
 <script>
 const $=id=>document.getElementById(id);
@@ -338,7 +345,7 @@ async function openCourse(id){
  const hw=results.find(r=>r.course_id===id&&r.kind==='hw'),tries=results.filter(r=>r.course_id===id&&r.kind==='exam');
  const pct=percent(lessons);
  $('lessonArea').innerHTML=`<h2>${esc(c.title)}</h2><p class="muted">إنجازك ${pct}%</p><progress max="100" value="${pct}"></progress><h3>المحاضرات</h3>`+
- (lessons.map((l,i)=>`<div class="course-line"><span>${i+1}. ${esc(l.title)}</span><span>${embedUrl(l.url)?`<button onclick="play(${l.id})">▶ مشاهدة</button> `:/^https?:\/\//i.test(l.url)?`<a class="tag" target="_blank" rel="noopener" href="${esc(l.url)}">فتح الرابط</a> `:''}<button onclick="toggleDone(${l.id})">${done.includes(l.id)?'تم ✓':'علّم كمكتمل'}</button></span></div>`+(embedUrl(l.url)?`<div id="video${l.id}" data-url="${esc(l.url)}"></div>`:'')).join('')||empty('لسه مفيش محاضرات.'))+
+ (lessons.map((l,i)=>`<div class="course-line"><span>${i+1}. ${esc(l.title)}</span><span>${l.video_path?`<button onclick="watchUpload(${l.id})">▶ الفيديو</button> `:''}${embedUrl(l.url)&&!l.video_path?`<button onclick="play(${l.id})">▶ مشاهدة</button> `:/^https?:\/\//i.test(l.url)?`<a class="tag" target="_blank" rel="noopener" href="${esc(l.url)}">فتح الرابط</a> `:''}<button onclick="toggleDone(${l.id})">${done.includes(l.id)?'تم ✓':'علّم كمكتمل'}</button></span></div>`+(embedUrl(l.url)||l.video_path?`<div id="video${l.id}" data-url="${esc(l.url)}" data-path="${esc(l.video_path||'')}"></div>`:'')).join('')||empty('لسه مفيش محاضرات.'))+
  '<h3>الواجب (محاولة واحدة)</h3>'+(hw?`<p>سلّمت الواجب: <b>${hw.score} من ${hw.total}</b></p>`+review(hw):hwQ.length?questions(hwQ,'hw')+`<button class="primary" onclick="submitTest('hw')">تسليم الواجب</button>`:empty('مفيش واجب لسه.'))+
  '<h3>الامتحان</h3>'+(examQ.length?(tries.length?`<p class="muted">أعلى درجة: ${Math.max(...tries.map(r=>r.score))} · محاولاتك: ${[...tries].sort((a,b)=>a.id-b.id).map(r=>`<bdi>${r.score}/${r.total}</bdi>`).join('، ')}</p>`:'')+review([...tries].sort((a,b)=>b.id-a.id)[0])+questions(examQ,'exam')+`<button class="primary" onclick="submitTest('exam')">صحّح الامتحان</button>`:empty('مفيش امتحان لسه.'))+
  '<h3>المناقشة</h3>'+posts.map(p=>`<div class="course-line"><span><b>${esc(p.author)}:</b> ${esc(p.body)}</span></div>`).join('')+`<div class="row"><input id="postText" class="field" maxlength="1000" placeholder="اكتب سؤالك"><button class="secondary" onclick="addPost()">نشر</button></div>`;
@@ -360,13 +367,15 @@ async function joinTeam(){
  await add('join_requests',{name:val('joinName'),phone:digits(val('joinPhone'))});$('joinName').value=$('joinPhone').value='';alert('وصلنا طلبك.');
 }
 
+function toggleMenu(open){$('panelNav').hidden=!open}
 function showView(id){
+ toggleMenu(false);
  document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!==id);
- document.querySelectorAll('.panel-nav button').forEach(x=>x.dataset.view===id?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));
+ document.querySelectorAll('.panel-nav button[data-view]').forEach(x=>x.dataset.view===id?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));
  $('teacherModal').firstElementChild.scrollTop=0;
 }
 function openTeacher(){
- showView(isAdmin()?'panelHome':'coursesView');
+ showView(isAdmin()?'panelHome':'coursesView');toggleMenu(true);
  document.querySelectorAll('.adminOnly').forEach(x=>x.hidden=!isAdmin());
  $('teacherModal').hidden=false;return renderAdmin();
 }
@@ -407,7 +416,7 @@ async function editCourse(id){
  if(!d?.length)throw new Error('التعديل ما تمش.');
  await load();await renderAdmin();
 }
-async function deleteCourse(id){if(!confirm('حذف الكورس وكل محتواه؟'))return;await del('courses','id=eq.'+id);await load();await renderAdmin()}
+async function deleteCourse(id){if(!confirm('حذف الكورس وكل محتواه؟'))return;const old=await get('lessons','&course_id=eq.'+id);await removeVideos(old.map(l=>l.video_path));await del('courses','id=eq.'+id);await load();await renderAdmin()}
 async function addOutlet(){if(!val('oName')||!val('oAddr'))return alert('اكتب الاسم والعنوان');const o={gov:$('oGov').value,name:val('oName')},a=val('oAddr');
  try{await add('outlets',{...o,address:a})}catch(e){if(!/address/.test(e.message))throw e;await add('outlets',{...o,addr:a})}$('oName').value=$('oAddr').value='';await load();await renderAdmin();alert('تمت إضافة المنفذ.')}
 function manage(id){editing=id;$('contentHeading').textContent='محتوى: '+findCourse(id).title;$('contentModal').hidden=false;return renderContent()}
@@ -443,12 +452,44 @@ async function resetPassword(){
  await api('/functions/v1/reset-password',{method:'POST',body:{phone,password}});
  $('rPhone').value=$('rPass').value='';alert('اتغيرت. ابعتها لصاحب الحساب.');
 }
+const MAX_VIDEO=50*1024*1024;
+const filePath=p=>p.split('/').map(encodeURIComponent).join('/');
+async function uploadVideo(course,file){
+ await api('/rest/v1/lessons?select=id&limit=1'); // يجدد الجلسة لو انتهت
+ const path=`${course}/${Date.now()}-${Math.random().toString(36).slice(2,10)}.${file.type==='video/webm'?'webm':'mp4'}`;
+ const bar=$('uploadBar');bar.value=0;bar.hidden=false;
+ try{await new Promise((ok,fail)=>{
+  const x=new XMLHttpRequest();
+  x.open('POST',URL_+'/storage/v1/object/videos/'+path);
+  x.setRequestHeader('apikey',KEY);x.setRequestHeader('Authorization','Bearer '+session.access);x.setRequestHeader('Content-Type',file.type);
+  x.upload.onprogress=e=>{if(e.lengthComputable)bar.value=e.loaded/e.total*100};
+  x.onload=()=>x.status<300?ok():fail(new Error('الرفع فشل: '+x.responseText.slice(0,200)));
+  x.onerror=()=>fail(new Error('الرفع فشل، اتأكد من النت.'));
+  x.send(file);
+ })}finally{bar.hidden=true}
+ return path;
+}
+const removeVideos=paths=>Promise.all(paths.filter(Boolean).map(p=>api('/storage/v1/object/videos/'+filePath(p),{method:'DELETE'}).catch(e=>console.error(e))));
+async function watchUpload(id){
+ const box=$('video'+id);
+ if(box.firstChild)return box.replaceChildren();
+ const d=await api('/storage/v1/object/sign/videos/'+filePath(box.dataset.path),{method:'POST',body:{expiresIn:7200}});
+ document.querySelectorAll('[id^=video]').forEach(x=>x.replaceChildren());
+ const v=document.createElement('video');
+ v.className='video';v.controls=true;v.playsInline=true;v.setAttribute('controlsList','nodownload');v.src=URL_+'/storage/v1'+d.signedURL;
+ box.append(v);
+}
 async function addLesson(){
- const title=val('lessonTitle'),url=val('lessonUrl');
+ const course=editing,title=val('lessonTitle'),url=val('lessonUrl'),file=$('lessonFile').files[0];
  if(!title)return alert('اكتب عنوان المحاضرة');
  if(url&&!/^https?:\/\//i.test(url))return alert('الرابط لازم يبدأ بـ http:// أو https://');
- const last=await get('lessons','&order=position.desc&limit=1&course_id=eq.'+editing);
- await add('lessons',{course_id:editing,title,url,position:(last[0]?.position??0)+1});$('lessonTitle').value=$('lessonUrl').value='';await renderContent();
+ if(file&&!['video/mp4','video/webm'].includes(file.type))return alert('الفيديو لازم يكون MP4 أو WebM.');
+ if(file&&file.size>MAX_VIDEO)return alert(`الفيديو حجمه ${(file.size/1048576).toFixed(1)} ميجابايت، وأقصى حجم 50 ميجابايت.`);
+ const last=await get('lessons','&order=position.desc&limit=1&course_id=eq.'+course);
+ const video_path=file?await uploadVideo(course,file):null;
+ try{await add('lessons',{course_id:course,title,url,video_path,position:(last[0]?.position??0)+1})}
+ catch(e){await removeVideos([video_path]);throw e}
+ $('lessonTitle').value=$('lessonUrl').value=$('lessonFile').value='';await renderContent();
 }
 async function addQuestion(){
  const q=val('qText'),correct=val('qCorrect'),w=[val('qW1'),val('qW2')].filter(Boolean);
@@ -456,7 +497,7 @@ async function addQuestion(){
  const options=[correct,...w].map(o=>[Math.random(),o]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
  await add('questions',{course_id:editing,kind:$('qType').value,q,correct,options});['qText','qCorrect','qW1','qW2'].forEach(i=>$(i).value='');await renderContent();
 }
-async function delItem(table,id){if(!confirm('متأكد من الحذف؟'))return;await del(table,'id=eq.'+id);await renderContent()}
+async function delItem(table,id){if(!confirm('متأكد من الحذف؟'))return;const old=table==='lessons'?await get('lessons','&id=eq.'+id):[];await del(table,'id=eq.'+id);await removeVideos(old.map(l=>l.video_path));await renderContent()}
 async function delMain(table,id){if(!confirm('متأكد من الحذف؟'))return;if(table==='teachers'&&courses.some(c=>c.teacher_id===id))return alert('المدرس ده ليه كورسات، احذفها الأول.');await del(table,'id=eq.'+id);await load();await renderAdmin()}
 // يرجع null لو المستخدم لغى
 function ask(label,old){const v=prompt(label,old??'');return v===null?null:v.trim()}
@@ -514,7 +555,7 @@ addEventListener('afterprint',()=>document.body.classList.remove('printing'));
 async function makeCodes(){await rpc('make_codes',{c:editing,n:+$('codeCount').value});await renderContent()}
 // منع الضغط المتكرر
 const busy=new Set();
-for(const n of ['submitAuth','joinTeam','enroll','redeem','toggleDone','submitTest','addPost','reply','addTeacher','addCourse','deleteCourse','editCourse','copyCodes','resetPassword','changePassword','addOutlet','addLesson','addQuestion','delItem','delMain','editLesson','editQuestion','editMain','moveLesson','printCodes','makeCodes']){
+for(const n of ['submitAuth','joinTeam','enroll','redeem','toggleDone','submitTest','addPost','reply','addTeacher','addCourse','deleteCourse','editCourse','copyCodes','resetPassword','changePassword','addOutlet','addLesson','addQuestion','delItem','delMain','editLesson','editQuestion','editMain','watchUpload','moveLesson','printCodes','makeCodes']){
  const f=window[n];
  window[n]=async(...a)=>{if(busy.has(n))return;busy.add(n);try{return await f(...a)}finally{busy.delete(n)}};
 }
