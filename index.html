@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#121212">
-<title>AL MAGIC v0.21 | الماجيك - تاريخ الثانوية</title>
+<title>AL MAGIC v0.22 | الماجيك - تاريخ الثانوية</title>
 <meta name="description" content="الماجيك: كورسات تاريخ الثانوية العامة، محاضرات وواجبات وامتحانات.">
 <meta property="og:title" content="AL MAGIC | الماجيك - تاريخ الثانوية">
 <meta property="og:description" content="محاضرات وواجبات وامتحانات تاريخ الثانوية العامة.">
@@ -170,16 +170,17 @@ progress{width:100%;height:8px;accent-color:var(--pink)}
  <p class="limit">أقصى حجم للفيديو الواحد: 50 ميجابايت. المساحة الكلية لكل الفيديوهات: 1 جيجابايت.</p>
  <input id="lessonFile" class="field" type="file" accept="video/mp4,video/webm"><progress id="uploadBar" max="100" value="0" hidden></progress>
  <button class="primary" onclick="addLesson()">+ إضافة المحاضرة</button><div id="lessonAdminList"></div>
- <div class="box"><h3>إضافة سؤال</h3>
+ <div class="box"><h3>إضافة واجب أو امتحان</h3>
   <label>النوع</label><select id="qType" class="field"><option value="hw">واجب</option><option value="exam">امتحان</option></select>
-  <label>السؤال</label><input id="qText" class="field">
-  <div class="admin-grid"><div><label>الإجابة الصحيحة</label><input id="qCorrect" class="field"></div><div><label>اختيار غلط</label><input id="qW1" class="field"></div><div><label>اختيار غلط (اختياري)</label><input id="qW2" class="field"></div></div>
-  <button class="secondary" onclick="addQuestion()">حفظ السؤال</button><div id="qList"></div></div>
+  <p class="muted">اكتب مجموعة أسئلة واحفظهم مرة واحدة. كل سؤال لازم له 4 اختيارات.</p>
+  <div id="qBlocks"></div>
+  <button class="secondary" onclick="addBlock()">+ سؤال كمان</button> <button class="primary" onclick="saveQuestions()">حفظ كل الأسئلة</button>
+  <div id="qList"></div></div>
  <div class="box"><h3>نتائج الطلاب</h3><button class="secondary" onclick="exportReport()">تنزيل النتائج (Excel)</button><div id="reportList"></div></div>
  <div class="box"><h3>مناقشة الطلاب</h3><div id="postAdminList"></div><div class="row"><input id="replyText" class="field" maxlength="1000" placeholder="اكتب ردك"><button class="secondary" onclick="reply()">رد</button></div></div>
  <div class="box adminOnly"><h3>أكواد الاشتراك</h3><div class="row"><select id="codeCount" class="field"><option>5</option><option>20</option><option>50</option><option>100</option></select><button class="secondary" onclick="makeCodes()">توليد أكواد</button></div> <button class="secondary" onclick="copyCodes()">نسخ الأكواد المتاحة</button> <button class="secondary" onclick="printCodes()">طباعة كروت الأكواد</button><div id="codeList"></div></div>
 </div></div>
-<footer><div class="wrap footer-inner"><span><b>AL MAGIC</b> — منصتك في تاريخ الثانوية</span><span>© 2026 AL MAGIC · v0.21</span></div></footer>
+<footer><div class="wrap footer-inner"><span><b>AL MAGIC</b> — منصتك في تاريخ الثانوية</span><span>© 2026 AL MAGIC · v0.22</span></div></footer>
 <div id="printArea"></div>
 <script>
 const $=id=>document.getElementById(id);
@@ -419,7 +420,7 @@ async function editCourse(id){
 async function deleteCourse(id){if(!confirm('حذف الكورس وكل محتواه؟'))return;const old=await get('lessons','&course_id=eq.'+id);await removeVideos(old.map(l=>l.video_path));await del('courses','id=eq.'+id);await load();await renderAdmin()}
 async function addOutlet(){if(!val('oName')||!val('oAddr'))return alert('اكتب الاسم والعنوان');const o={gov:$('oGov').value,name:val('oName')},a=val('oAddr');
  try{await add('outlets',{...o,address:a})}catch(e){if(!/address/.test(e.message))throw e;await add('outlets',{...o,addr:a})}$('oName').value=$('oAddr').value='';await load();await renderAdmin();alert('تمت إضافة المنفذ.')}
-function manage(id){editing=id;$('contentHeading').textContent='محتوى: '+findCourse(id).title;$('contentModal').hidden=false;return renderContent()}
+function manage(id){if(editing!==id||!$('qBlocks').children.length)resetBlocks();editing=id;$('contentHeading').textContent='محتوى: '+findCourse(id).title;$('contentModal').hidden=false;return renderContent()}
 async function renderContent(){
  const q='&order=id&course_id=eq.'+editing;
  const [lessons,qs,posts,codes]=await Promise.all([get('lessons','&order=position,id&course_id=eq.'+editing),get('questions',q),get('posts',q),isAdmin()?get('codes','&course_id=eq.'+editing):[]]);
@@ -491,11 +492,28 @@ async function addLesson(){
  catch(e){await removeVideos([video_path]);throw e}
  $('lessonTitle').value=$('lessonUrl').value=$('lessonFile').value='';await renderContent();
 }
-async function addQuestion(){
- const q=val('qText'),correct=val('qCorrect'),w=[val('qW1'),val('qW2')].filter(Boolean);
- if(!q||!correct||!val('qW1'))return alert('اكتب السؤال والإجابة الصحيحة واختيار غلط');
- const options=[correct,...w].map(o=>[Math.random(),o]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
- await add('questions',{course_id:editing,kind:$('qType').value,q,correct,options});['qText','qCorrect','qW1','qW2'].forEach(i=>$(i).value='');await renderContent();
+function addBlock(){
+ const d=document.createElement('fieldset');d.className='box qblock';
+ d.innerHTML=`<legend></legend><label>السؤال<input class="field qq"></label><label>الإجابة الصحيحة<input class="field qo"></label>`+
+  [1,2,3].map(i=>`<label>اختيار غلط ${i}<input class="field qo"></label>`).join('')+`<button class="secondary" onclick="removeBlock(this)">شيل السؤال</button>`;
+ $('qBlocks').append(d);numberBlocks();
+}
+const numberBlocks=()=>document.querySelectorAll('.qblock legend').forEach((l,i)=>l.textContent='سؤال '+(i+1));
+function removeBlock(button){button.closest('.qblock').remove();if(!$('qBlocks').children.length)addBlock();numberBlocks()}
+function resetBlocks(){$('qBlocks').replaceChildren();for(let i=0;i<3;i++)addBlock()}
+const fourDifferent=o=>o.length===4&&o.every(Boolean)&&new Set(o).size===4;
+async function saveQuestions(){
+ const course=editing,kind=$('qType').value,rows=[];
+ for(const [i,d] of [...document.querySelectorAll('.qblock')].entries()){
+  const q=d.querySelector('.qq').value.trim(),o=[...d.querySelectorAll('.qo')].map(x=>x.value.trim());
+  if(!q&&!o.some(Boolean))continue; // سؤال فاضي خالص
+  if(!q||!fourDifferent(o))return alert(`سؤال ${i+1}: اكتب السؤال و4 اختيارات مختلفة.`);
+  rows.push({course_id:course,kind,q,correct:o[0],options:o.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])});
+ }
+ const saved=await get('questions',`&course_id=eq.${course}&kind=eq.${kind}`);
+ if(!rows.length||saved.length+rows.length<2)return alert('الواجب أو الامتحان لازم يكون مجموعة أسئلة (سؤالين على الأقل).');
+ await add('questions',rows); // كلهم في طلب واحد
+ resetBlocks();await renderContent();alert(`اتحفظ ${rows.length} سؤال.`);
 }
 async function delItem(table,id){if(!confirm('متأكد من الحذف؟'))return;const old=table==='lessons'?await get('lessons','&id=eq.'+id):[];await del(table,'id=eq.'+id);await removeVideos(old.map(l=>l.video_path));await renderContent()}
 async function delMain(table,id){if(!confirm('متأكد من الحذف؟'))return;if(table==='teachers'&&courses.some(c=>c.teacher_id===id))return alert('المدرس ده ليه كورسات، احذفها الأول.');await del(table,'id=eq.'+id);await load();await renderAdmin()}
@@ -517,8 +535,8 @@ async function editQuestion(id){
  const q=ask('السؤال',x.q);if(q===null)return;
  const correct=ask('الإجابة الصحيحة',x.correct);if(correct===null)return;
  const old=x.options.filter(o=>o!==x.correct),w=[];
- for(let i=0;i<Math.max(old.length,2);i++){const v=ask(i?'اختيار غلط (اختياري)':'اختيار غلط',old[i]);if(v===null)return;if(v)w.push(v)}
- if(!q||!correct||!w.length||new Set([correct,...w]).size!==w.length+1)return alert('اكتب السؤال وإجابة صحيحة واختيار غلط على الأقل، من غير تكرار.');
+ for(let i=0;i<3;i++){const v=ask('اختيار غلط '+(i+1),old[i]);if(v===null)return;w.push(v)}
+ if(!q||!fourDifferent([correct,...w]))return alert('اكتب السؤال و4 اختيارات مختلفة.');
  // نحافظ على ترتيب الاختيارات ونضيف أي اختيار جديد في الآخر
  const options=x.options.map(o=>o===x.correct?correct:w[old.indexOf(o)]).filter(Boolean);
  options.push(...w.slice(old.length));
@@ -555,7 +573,7 @@ addEventListener('afterprint',()=>document.body.classList.remove('printing'));
 async function makeCodes(){await rpc('make_codes',{c:editing,n:+$('codeCount').value});await renderContent()}
 // منع الضغط المتكرر
 const busy=new Set();
-for(const n of ['submitAuth','joinTeam','enroll','redeem','toggleDone','submitTest','addPost','reply','addTeacher','addCourse','deleteCourse','editCourse','copyCodes','resetPassword','changePassword','addOutlet','addLesson','addQuestion','delItem','delMain','editLesson','editQuestion','editMain','watchUpload','moveLesson','printCodes','makeCodes']){
+for(const n of ['submitAuth','joinTeam','enroll','redeem','toggleDone','submitTest','addPost','reply','addTeacher','addCourse','deleteCourse','editCourse','copyCodes','resetPassword','changePassword','addOutlet','addLesson','saveQuestions','delItem','delMain','editLesson','editQuestion','editMain','watchUpload','moveLesson','printCodes','makeCodes']){
  const f=window[n];
  window[n]=async(...a)=>{if(busy.has(n))return;busy.add(n);try{return await f(...a)}finally{busy.delete(n)}};
 }
