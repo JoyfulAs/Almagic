@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#121212">
-<title>AL MAGIC v0.26 | الماجيك - تاريخ الثانوية</title>
+<title>AL MAGIC v0.27 | الماجيك - تاريخ الثانوية</title>
 <meta name="description" content="الماجيك: كورسات تاريخ المرحلة الثانوية، محاضرات وواجبات وامتحانات.">
 <meta property="og:title" content="AL MAGIC | الماجيك - تاريخ الثانوية">
 <meta property="og:description" content="محاضرات وواجبات وامتحانات تاريخ المرحلة الثانوية.">
@@ -72,6 +72,8 @@ body.about main>:not(#aboutPage){display:none}body:not(.about) #aboutPage{displa
 textarea.field{min-height:90px;resize:vertical}
 .preview-bar{position:fixed;bottom:12px;inset-inline:12px;z-index:40;display:flex;justify-content:center;gap:12px;align-items:center;padding:10px;border-radius:14px;background:#161823;color:#fff;font-weight:700}
 .edit-course{display:block;margin-bottom:12px;border:1px dashed var(--pink);background:var(--bg);color:var(--pink);border-radius:10px;padding:7px 12px;cursor:pointer;font:inherit;font-weight:800;position:relative;z-index:1}
+.news{border:1px solid var(--pink);background:color-mix(in srgb,var(--pink) 7%,var(--bg));border-radius:14px;padding:12px 16px;margin-top:10px;white-space:pre-wrap}
+.pre{white-space:pre-wrap}
 </style>
 </head>
 <body data-theme="light">
@@ -91,6 +93,7 @@ textarea.field{min-height:90px;resize:vertical}
   <div class="hero-art"><span class="spark s1">✦</span><span class="spark s2">✧</span><div class="orbit"><div><strong>MAGIC</strong><small>LEARN • PRACTICE • GROW</small></div></div></div>
  </div>
  <div id="loadError" class="box" role="alert" hidden><p>ما قدرناش نحمّل البيانات. اتأكد من النت وحاول تاني.</p><button class="secondary" onclick="load()">إعادة المحاولة</button></div>
+ <div id="newsList"></div>
  <section id="courses">
   <div class="section-head"><div><h2>كورسات التاريخ</h2><p>اختار صفك أو ابحث باسم الكورس أو المدرس.</p></div><input class="search" id="search" placeholder="ابحث..." oninput="renderCourses()"></div>
   <div class="chips" id="chips"></div>
@@ -164,6 +167,7 @@ textarea.field{min-height:90px;resize:vertical}
   <button class="adminOnly" data-view="newTeacherView" onclick="showView('newTeacherView')">👨‍🏫 إضافة مدرس</button>
   <button class="adminOnly" data-view="newCourseView" onclick="showView('newCourseView')">➕ إضافة كورس</button>
   <button data-view="coursesView" onclick="showView('coursesView')">📚 الكورسات والمحتوى</button>
+  <button data-view="newsView" onclick="showView('newsView')">📣 الإعلانات</button>
   <button class="adminOnly" data-view="teachersView" onclick="showView('teachersView')">🧑‍🤝‍🧑 المدرسين الحاليين</button>
   <button class="adminOnly" data-view="newOutletView" onclick="showView('newOutletView')">🏪 إضافة منفذ بيع</button>
   <button class="adminOnly" data-view="outletsView" onclick="showView('outletsView')">📍 منافذ البيع الحالية</button>
@@ -179,6 +183,10 @@ textarea.field{min-height:90px;resize:vertical}
   <div><label>الصف</label><select id="newStage" class="field"></select></div>
   <div><label>السعر بالجنيه (0 = مجاني)</label><input id="newPrice" class="field" type="number" min="0"></div>
  </div><label>وصف مختصر</label><input id="newDesc" class="field"><button class="primary" onclick="addCourse()">+ إضافة الكورس</button></div>
+ <div class="view" id="newsView" hidden><h3>الإعلانات</h3>
+  <label>يظهر لمين؟<select id="newsTarget" class="field"></select></label>
+  <textarea id="newsText" class="field" maxlength="500" placeholder="مثال: المحاضرة الجديدة نزلت"></textarea>
+  <button class="primary" onclick="addNews()">نشر الإعلان</button><div id="newsAdminList"></div></div>
  <div class="view" id="coursesView" hidden><h3>الكورسات والمحتوى</h3><div id="adminCourses"></div></div>
  <div class="view" id="teachersView" hidden><h3>المدرسين الحاليين</h3><div id="adminTeachers"></div></div>
  <div class="view" id="newOutletView" hidden><h3>إضافة منفذ بيع</h3><div class="row"><select id="oGov" class="field"></select><input id="oName" class="field" placeholder="اسم المكتبة"><input id="oAddr" class="field" placeholder="العنوان"><button class="secondary" onclick="addOutlet()">إضافة</button></div></div>
@@ -219,15 +227,16 @@ textarea.field{min-height:90px;resize:vertical}
   <button class="secondary" onclick="saveExamSettings()">حفظ المواعيد</button></div>
  <div class="box"><h3>إضافة واجب أو امتحان</h3>
   <label>النوع</label><select id="qType" class="field"><option value="hw">واجب</option><option value="exam">امتحان</option></select>
-  <p class="muted">اكتب مجموعة أسئلة واحفظهم مرة واحدة. كل سؤال لازم له 4 اختيارات.</p>
+  <p class="muted">اكتب مجموعة أسئلة واحفظهم مرة واحدة. سؤال الاختيار لازم له 4 اختيارات (درجة واحدة)، والمقالي اختياري (5 درجات وإنت اللي بتصححه).</p>
   <div id="qBlocks"></div>
   <button class="secondary" onclick="addBlock()">+ سؤال كمان</button> <button class="primary" onclick="saveQuestions()">حفظ كل الأسئلة</button>
   <div id="qList"></div></div>
  <div class="box"><h3>نتائج الطلاب</h3><button class="secondary" onclick="exportReport()">تنزيل النتائج (Excel)</button><div id="reportList"></div></div>
+ <div class="box"><h3>📝 تصحيح المقالي</h3><div id="essayList"></div></div>
  <div class="box"><h3>مناقشة الطلاب</h3><div id="postAdminList"></div><div class="row"><input id="replyText" class="field" maxlength="1000" placeholder="اكتب ردك"><button class="secondary" onclick="reply()">رد</button></div></div>
  <div class="box adminOnly"><h3>أكواد الاشتراك</h3><div class="row"><select id="codeCount" class="field"><option>5</option><option>20</option><option>50</option><option>100</option></select><button class="secondary" onclick="makeCodes()">توليد أكواد</button></div> <button class="secondary" onclick="copyCodes()">نسخ الأكواد المتاحة</button> <button class="secondary" onclick="printCodes()">طباعة كروت الأكواد</button><div id="codeList"></div></div>
 </div></div>
-<footer><div class="wrap footer-inner"><span><b>AL MAGIC</b> — منصتك في تاريخ الثانوية</span><span>© 2026 AL MAGIC · v0.26</span></div></footer>
+<footer><div class="wrap footer-inner"><span><b>AL MAGIC</b> — منصتك في تاريخ الثانوية</span><span>© 2026 AL MAGIC · v0.27</span></div></footer>
 <div id="previewBar" class="preview-bar" hidden><span>بتشوف الموقع كطالب — مفيش حاجة بتتسجل</span><button class="secondary" onclick="setPreview(false)">رجوع للأدمن</button></div>
 <div id="printArea"></div>
 <script>
@@ -247,7 +256,7 @@ const empty=t=>`<p class="muted">${t}</p>`;
 const price=c=>c.price===0?'مجاني':c.price+' جنيه';
 const store={get(k){try{return JSON.parse(localStorage.getItem('almagic_'+k))}catch{return null}},set(k,v){try{localStorage.setItem('almagic_'+k,JSON.stringify(v))}catch{}}};
 
-let preview=false,editingCourse=null,myLessons=[],lastReport=[],session=store.get('auth'),profile=null,teachers=[],courses=[],outlets=[],mine=[],done=[],results=[];
+let news=[],preview=false,editingCourse=null,myLessons=[],lastReport=[],session=store.get('auth'),profile=null,teachers=[],courses=[],outlets=[],mine=[],done=[],results=[];
 let stageFilter='',teacherFilter=0,editing=null,opened=null,regMode=false,shown={hw:[],exam:[]};
 
 function setSession(d){session=d?{access:d.access_token,refresh:d.refresh_token,id:d.user.id}:null;store.set('auth',session)}
@@ -297,6 +306,7 @@ async function loadData(){
  if(!isAdmin())preview=false;
  applyRole();
  renderTeachers();renderCourses();renderOutlets();
+ news=await get('announcements','&order=id.desc&limit=50').catch(()=>[]);renderNews();
 }
 $('themeBtn').onclick=()=>{const d=document.body.dataset.theme==='dark';document.body.dataset.theme=d?'light':'dark';$('themeBtn').textContent=d?'☾':'☀';store.set('theme',d?'light':'dark')};
 if(store.get('theme')==='dark'){document.body.dataset.theme='dark';$('themeBtn').textContent='☀'}
@@ -313,7 +323,7 @@ function applyRole(){
 function setPreview(on){
  preview=on&&isAdmin();opened=null;
  ['studentModal','teacherModal','contentModal','courseModal'].forEach(closeModal);
- applyRole();renderCourses();
+ applyRole();renderCourses();renderNews();
 }
 // في وضع المعاينة الأدمن يفتح أي كورس من غير اشتراك
 const canOpen=id=>preview||mine.includes(id);
@@ -421,8 +431,9 @@ async function redeem(){
  try{id=await rpc('redeem_code',{k:val('codeInput')})}catch(e){return alert(e.message==='already enrolled'?'أنت مشترك بالفعل.':'الكود غير صحيح أو مستخدم.')}
  $('codeInput').value='';await load();renderMine();await openCourse(id);alert('تم تفعيل الكورس.');
 }
-const review=x=>x?.details?`<details><summary>راجع آخر محاولة</summary>${x.details.map((d,i)=>`<p>${d.ok?'✅':'❌'} ${i+1}. ${esc(d.q)}<br><span class="muted">إجابتك: ${esc(d.chosen??'—')}</span></p>`).join('')}</details>`:'';
-const questions=(list,type)=>list.map((x,i)=>`<fieldset class="box"><legend>${i+1}. ${esc(x.q)}</legend>${x.options.map((o,j)=>`<label class="opt"><input type="radio" name="${type}${i}" value="${j}"> ${esc(o)}</label>`).join('')}</fieldset>`).join('');
+const review=x=>x?.details?`<details><summary>راجع آخر محاولة</summary>${x.details.map((d,i)=>`<p class="pre">${d.essay?(d.mark==null?'⏳':`📝 ${d.mark}/5`):d.ok?'✅':'❌'} ${i+1}. ${esc(d.q)}<br><span class="muted">إجابتك: ${esc(d.chosen??'—')}</span></p>`).join('')}</details>`:'';
+const questions=(list,type)=>list.map((x,i)=>`<fieldset class="box"><legend>${i+1}. ${esc(x.q)}</legend>${x.options.length?x.options.map((o,j)=>`<label class="opt"><input type="radio" name="${type}${i}" value="${j}"> ${esc(o)}</label>`).join(''):`<textarea class="field" name="${type}${i}" maxlength="3000" placeholder="اكتب إجابتك (مقالي - من 5 درجات)"></textarea>`}</fieldset>`).join('');
+const waiting=x=>x?.details?.some(d=>d.essay&&d.mark==null)?'<p class="muted">⏳ المقالي لسه ما اتصححش، الدرجة هتزيد بعد التصحيح.</p>':'';
 async function openCourse(id){
  const c=findCourse(id);if(!c||!canOpen(id))return;if(needsFather())return alert('ضيف رقم موبايل الأب الأول.');opened=id;
  const q='&order=id&course_id=eq.'+id;
@@ -432,9 +443,9 @@ async function openCourse(id){
  const pct=percent(lessons);
  $('lessonArea').innerHTML=`<h2>${esc(c.title)}</h2><p class="muted">إنجازك ${pct}%</p><progress max="100" value="${pct}"></progress><h3>المحاضرات</h3>`+
  (lessons.map((l,i)=>`<div class="course-line"><span>${i+1}. ${esc(l.title)}</span><span>${l.video_path?`<button onclick="watchUpload(${l.id})">▶ الفيديو</button> `:''}${embedUrl(l.url)&&!l.video_path?`<button onclick="play(${l.id})">▶ مشاهدة</button> `:/^https?:\/\//i.test(l.url)?`<a class="tag" target="_blank" rel="noopener" href="${esc(l.url)}">فتح الرابط</a> `:''}<button onclick="toggleDone(${l.id})">${done.includes(l.id)?'تم ✓':'علّم كمكتمل'}</button></span></div>`+(embedUrl(l.url)||l.video_path?`<div id="video${l.id}" data-url="${esc(l.url)}" data-path="${esc(l.video_path||'')}"></div>`:'')).join('')||empty('لسه مفيش محاضرات.'))+
- '<h3>الواجب (محاولة واحدة)</h3>'+(hw?`<p>سلّمت الواجب: <b>${hw.score} من ${hw.total}</b></p>`+review(hw):hwQ.length?questions(hwQ,'hw')+`<button class="primary" onclick="submitTest('hw')">تسليم الواجب</button>`:empty('مفيش واجب لسه.'))+
+ '<h3>الواجب (محاولة واحدة)</h3>'+(hw?`<p>سلّمت الواجب: <b>${hw.score} من ${hw.total}</b></p>`+waiting(hw)+review(hw):hwQ.length?questions(hwQ,'hw')+`<button class="primary" onclick="submitTest('hw')">تسليم الواجب</button>`:empty('مفيش واجب لسه.'))+
  '<h3>الامتحان</h3>'+examSection(c,exam,examQ,tries)+
- '<h3>المناقشة</h3>'+posts.map(p=>`<div class="course-line"><span><b>${esc(p.author)}:</b> ${esc(p.body)}</span></div>`).join('')+`<div class="row"><input id="postText" class="field" maxlength="1000" placeholder="اكتب سؤالك"><button class="secondary" onclick="addPost()">نشر</button></div>`;
+ '<h3>المناقشة</h3>'+posts.map(p=>`<div class="course-line"><span><b>${esc(p.author)}:</b> ${esc(p.body)}</span>${isAdmin()&&!preview?`<button onclick="deletePost(${p.id})">حذف</button>`:''}</div>`).join('')+`<div class="row"><input id="postText" class="field" maxlength="1000" placeholder="اكتب سؤالك"><button class="secondary" onclick="addPost()">نشر</button></div>`;
  if(exam.remaining!=null&&examQ.length&&!preview)startClock(exam.remaining,id);else clearInterval(examClock);
 }
 async function toggleDone(l){
@@ -445,7 +456,9 @@ async function toggleDone(l){
 async function submitTest(type,timeUp){
  if(blocked())return;
  const answers={};
- for(const [i,x] of shown[type].entries()){const a=document.querySelector(`input[name="${type}${i}"]:checked`);if(!a){if(timeUp)continue;return alert('جاوب على كل الأسئلة الأول.')}answers[x.id]=x.options[a.value]}
+ for(const [i,x] of shown[type].entries()){
+  if(!x.options.length){const text=document.querySelector(`textarea[name="${type}${i}"]`).value.trim();if(!text&&!timeUp)return alert('جاوب على كل الأسئلة الأول.');answers[x.id]=text;continue}
+  const a=document.querySelector(`input[name="${type}${i}"]:checked`);if(!a){if(timeUp)continue;return alert('جاوب على كل الأسئلة الأول.')}answers[x.id]=x.options[a.value]}
  if(type==='hw'&&!confirm('متأكد؟ الواجب بيتسلّم مرة واحدة.'))return;
  const score=await rpc('submit_test',{c:opened,k:type,answers});
  await load();await openCourse(opened);alert((timeUp?'الوقت خلص. ':'')+'درجتك: '+score);
@@ -477,6 +490,7 @@ function openTeacher(){
  $('teacherModal').hidden=false;return renderAdmin();
 }
 async function renderAdmin(){
+ renderNewsAdmin();
  $('adminCourses').innerHTML=courses.filter(manages).map(c=>`<div class="course-line"><span><b>${esc(c.title)}</b> · ${stageName(c.stage)} · ${esc(tname(c.teacher_id))} · ${price(c)}</span><span><button onclick="manage(${c.id})">المحتوى</button> ${isAdmin()?`<button onclick="editCourse(${c.id})">تعديل</button>`:''} ${isAdmin()?`<button onclick="deleteCourse(${c.id})">حذف</button>`:''}</span></div>`).join('')||empty('لا توجد كورسات.');
  const line=(table,x)=>`<div class="course-line"><span>${esc(x.name)}</span><span><button onclick="editMain('${table}',${x.id})">تعديل</button> <button onclick="delMain('${table}',${x.id})">حذف</button></span></div>`;
  $('adminTeachers').innerHTML=teachers.map(t=>line('teachers',t)).join('');
@@ -550,7 +564,7 @@ async function startExam(){
 }
 function examSection(c,x,list,tries){
  const best=tries.length?`<p class="muted">أعلى درجة: ${Math.max(...tries.map(r=>r.score))} · محاولاتك: ${[...tries].sort((a,b)=>a.id-b.id).map(r=>`<bdi>${r.score}/${r.total}</bdi>`).join('، ')}</p>`:'';
- const past=best+review([...tries].sort((a,b)=>b.id-a.id)[0]);
+ const past=best+(tries.some(waiting)?waiting(tries.find(waiting)):'')+review([...tries].sort((a,b)=>b.id-a.id)[0]);
  const dates=x.closes&&x.state!=='closed'?`<p class="muted">الامتحان بيقفل ${when(x.closes)}</p>`:'';
  if(x.state==='early')return past+empty('الامتحان هيفتح '+when(x.opens));
  if(x.state==='closed')return past+empty('الامتحان اتقفل '+when(x.closes));
@@ -563,8 +577,9 @@ async function renderContent(){
  const q='&order=id&course_id=eq.'+editing;
  const [lessons,qs,posts,codes]=await Promise.all([get('lessons','&order=position,id&course_id=eq.'+editing),get('questions',q),get('posts',q),isAdmin()?get('codes','&course_id=eq.'+editing):[]]);
  $('lessonAdminList').innerHTML=lessons.map((l,i)=>`<div class="course-line"><span>${i+1}. ${esc(l.title)}</span><span>${i?`<button aria-label="لفوق" onclick="moveLesson(${l.id},-1)">▲</button> `:''}${i<lessons.length-1?`<button aria-label="لتحت" onclick="moveLesson(${l.id},1)">▼</button> `:''}<button onclick="editLesson(${l.id})">تعديل</button> <button onclick="delItem('lessons',${l.id})">حذف</button></span></div>`).join('')||empty('لا توجد محاضرات.');
- $('qList').innerHTML=qs.map(x=>`<div class="course-line"><span>${x.kind==='hw'?'واجب':'امتحان'}: ${esc(x.q)}</span><span><button onclick="editQuestion(${x.id})">تعديل</button> <button onclick="delItem('questions',${x.id})">حذف</button></span></div>`).join('');
- $('postAdminList').innerHTML=posts.map(p=>`<div class="course-line"><span><b>${esc(p.author)}:</b> ${esc(p.body)}</span><button onclick="delItem('posts',${p.id})">حذف</button></div>`).join('')||empty('لا توجد أسئلة.');
+ $('qList').innerHTML=qs.map(x=>`<div class="course-line"><span>${x.kind==='hw'?'واجب':'امتحان'}${x.options.length?'':' (مقالي)'}: ${esc(x.q)}</span><span><button onclick="editQuestion(${x.id})">تعديل</button> <button onclick="delItem('questions',${x.id})">حذف</button></span></div>`).join('');
+ $('postAdminList').innerHTML=posts.map(p=>`<div class="course-line"><span><b>${esc(p.author)}:</b> ${esc(p.body)}</span>${isAdmin()?`<button onclick="delItem('posts',${p.id})">حذف</button>`:''}</div>`).join('')||empty('لا توجد أسئلة.');
+ await renderEssays();
  await renderReport();
  $('codeList').innerHTML=codes.map(c=>`<div class="course-line"><span class="code">${esc(c.code)}</span><span class="muted">${c.used_by?'مستخدم':'متاح'}</span></div>`).join('')||empty('لا توجد أكواد.');
 }
@@ -632,8 +647,8 @@ async function addLesson(){
 }
 function addBlock(){
  const d=document.createElement('fieldset');d.className='box qblock';
- d.innerHTML=`<legend></legend><label>السؤال<input class="field qq"></label><label>الإجابة الصحيحة<input class="field qo"></label>`+
-  [1,2,3].map(i=>`<label>اختيار غلط ${i}<input class="field qo"></label>`).join('')+`<button class="secondary" onclick="removeBlock(this)">شيل السؤال</button>`;
+ d.innerHTML=`<legend></legend><label>نوع السؤال<select class="field qt" onchange="this.closest('.qblock').querySelector('.choices').hidden=this.value==='essay'"><option value="mcq">اختيار من متعدد</option><option value="essay">مقالي</option></select></label><label>السؤال<input class="field qq"></label><div class="choices"><label>الإجابة الصحيحة<input class="field qo"></label>`+
+  [1,2,3].map(i=>`<label>اختيار غلط ${i}<input class="field qo"></label>`).join('')+`</div><button class="secondary" onclick="removeBlock(this)">شيل السؤال</button>`;
  $('qBlocks').append(d);numberBlocks();
 }
 const numberBlocks=()=>document.querySelectorAll('.qblock legend').forEach((l,i)=>l.textContent='سؤال '+(i+1));
@@ -644,6 +659,7 @@ async function saveQuestions(){
  const course=editing,kind=$('qType').value,rows=[];
  for(const [i,d] of [...document.querySelectorAll('.qblock')].entries()){
   const q=d.querySelector('.qq').value.trim(),o=[...d.querySelectorAll('.qo')].map(x=>x.value.trim());
+  if(d.querySelector('.qt').value==='essay'){if(q)rows.push({course_id:course,kind,q,correct:'',options:[]});continue}
   if(!q&&!o.some(Boolean))continue; // سؤال فاضي خالص
   if(!q||!fourDifferent(o))return alert(`سؤال ${i+1}: اكتب السؤال و4 اختيارات مختلفة.`);
   rows.push({course_id:course,kind,q,correct:o[0],options:o.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])});
@@ -671,6 +687,7 @@ async function editLesson(id){
 async function editQuestion(id){
  const [x]=await get('questions','&id=eq.'+id);if(!x)return;
  const q=ask('السؤال',x.q);if(q===null)return;
+ if(!x.options.length){if(!q)return;await patch('questions',id,{q});return renderContent()}
  const correct=ask('الإجابة الصحيحة',x.correct);if(correct===null)return;
  const old=x.options.filter(o=>o!==x.correct),w=[];
  for(let i=0;i<3;i++){const v=ask('اختيار غلط '+(i+1),old[i]);if(v===null)return;w.push(v)}
@@ -716,6 +733,30 @@ async function removeAdmin(id){
  if(!isHead()||id===profile.id||!confirm('تشيل صلاحية الأدمن من الحساب ده؟'))return;
  await setRole(id,teachers.some(t=>t.user_id===id)?'teacher':'student');await renderAdmins();
 }
+const newsFor=n=>n.course_id?findCourse(n.course_id)?.title||'':'كل الناس';
+function renderNews(){
+ // الأدمن في وضع المعاينة يشوف كل الإعلانات، والطالب بيوصله اللي يخصه بس من قاعدة البيانات
+ $('newsList').innerHTML=news.slice(0,3).map(n=>`<div class="news">📣 ${n.course_id?`<b>${esc(newsFor(n))}:</b> `:''}${esc(n.body)}</div>`).join('');
+}
+function renderNewsAdmin(){
+ const own=courses.filter(manages);
+ $('newsTarget').innerHTML=(isAdmin()?'<option value="">كل الناس</option>':'')+own.map(c=>`<option value="${c.id}">طلاب: ${esc(c.title)}</option>`).join('');
+ $('newsAdminList').innerHTML=news.filter(n=>n.course_id?own.some(c=>c.id===n.course_id):isAdmin()).map(n=>`<div class="course-line"><span class="pre"><b>${esc(newsFor(n))}:</b> ${esc(n.body)}</span><button onclick="deleteNews(${n.id})">حذف</button></div>`).join('')||empty('لا توجد إعلانات.');
+}
+async function reloadNews(){news=await get('announcements','&order=id.desc&limit=50');renderNews();renderNewsAdmin()}
+async function addNews(){
+ const body=val('newsText'),target=$('newsTarget').value;
+ if(!body)return alert('اكتب الإعلان.');
+ if(!target&&!isAdmin())return alert('اختار كورس.');
+ await add('announcements',{body,course_id:target?+target:null});$('newsText').value='';await reloadNews();
+}
+async function deleteNews(id){if(!confirm('حذف الإعلان؟'))return;await del('announcements','id=eq.'+id);await reloadNews()}
+async function deletePost(id){if(!isAdmin()||!confirm('حذف التعليق؟'))return;await del('posts','id=eq.'+id);await openCourse(opened)}
+async function renderEssays(){
+ const rows=await rpc('pending_essays',{c:editing});
+ $('essayList').innerHTML=rows.flatMap(x=>x.details.map((d,i)=>d.essay&&d.mark==null?`<div class="box"><b>${esc(x.full_name)}</b> · ${x.kind==='hw'?'واجب':'امتحان'}<p class="pre">${esc(d.q)}</p><p class="pre muted">${esc(d.chosen)}</p><div class="row"><select class="field" id="mark${x.result_id}_${i}">${[0,1,2,3,4,5].map(n=>`<option>${n}</option>`).join('')}</select><button class="secondary" onclick="gradeEssay(${x.result_id},${i})">حفظ الدرجة من 5</button></div></div>`:'')).join('')||empty('مفيش إجابات مستنية تصحيح.');
+}
+async function gradeEssay(r,i){await rpc('grade_essay',{r,i,mark:+$(`mark${r}_${i}`).value});await renderEssays();await renderReport()}
 async function reply(){const body=val('replyText');if(!body)return;await add('posts',{course_id:editing,body});$('replyText').value='';await renderContent()}
 async function copyCodes(){
  const list=(await get('codes','&course_id=eq.'+editing+'&used_by=is.null')).map(c=>c.code).join('\n');
@@ -733,7 +774,7 @@ addEventListener('afterprint',()=>document.body.classList.remove('printing'));
 async function makeCodes(){await rpc('make_codes',{c:editing,n:+$('codeCount').value});await renderContent()}
 // منع الضغط المتكرر
 const busy=new Set();
-for(const n of ['submitAuth','joinTeam','enroll','redeem','toggleDone','submitTest','addPost','reply','addTeacher','addCourse','deleteCourse','saveCourse','copyCodes','resetPassword','changePassword','addOutlet','addLesson','saveQuestions','delItem','delMain','editLesson','editQuestion','editMain','saveFather','startExam','saveExamSettings','makeAdmin','removeAdmin','watchUpload','moveLesson','printCodes','makeCodes']){
+for(const n of ['submitAuth','joinTeam','enroll','redeem','toggleDone','submitTest','addPost','reply','addTeacher','addCourse','deleteCourse','saveCourse','copyCodes','resetPassword','changePassword','addOutlet','addLesson','saveQuestions','delItem','delMain','editLesson','editQuestion','editMain','saveFather','addNews','deleteNews','deletePost','gradeEssay','startExam','saveExamSettings','makeAdmin','removeAdmin','watchUpload','moveLesson','printCodes','makeCodes']){
  const f=window[n];
  window[n]=async(...a)=>{if(busy.has(n))return;busy.add(n);try{return await f(...a)}finally{busy.delete(n)}};
 }
