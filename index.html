@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#121212">
-<title>AL MAGIC v0.28 | الماجيك - تاريخ الثانوية</title>
+<title>AL MAGIC v0.29 | الماجيك - تاريخ الثانوية</title>
 <meta name="description" content="الماجيك: كورسات تاريخ المرحلة الثانوية، محاضرات وواجبات وامتحانات.">
 <meta property="og:title" content="AL MAGIC | الماجيك - تاريخ الثانوية">
 <meta property="og:description" content="محاضرات وواجبات وامتحانات تاريخ المرحلة الثانوية.">
@@ -120,7 +120,7 @@ textarea.field{min-height:90px;resize:vertical}
    <article class="feature"><div class="emoji">👨‍🏫</div><h3>للمدرس</h3><p>ترفع محاضراتك، تعمل واجب وامتحانات، وتتابع نتائج طلابك.</p></article>
    <article class="feature"><div class="emoji">🔑</div><h3>الاشتراك</h3><p>كورسات مجانية، وكورسات مدفوعة بتتفعل بكود من منافذ البيع.</p></article>
   </div>
-  <div class="box" id="join"><h2 style="margin-top:0">مدرس وعايز تنضم للماجيك؟</h2><p class="muted">املا كل البيانات وهنتواصل معاك.</p>
+  <div class="box" id="join"><h2 style="margin-top:0">مدرس وعايز تنضم للماجيك؟</h2><p class="muted">املا كل البيانات وهنتواصل معاك. لازم تكون داخل بحسابك، وليك طلب واحد كل شهر.</p>
    <label>الاسم<input id="joinName" class="field" maxlength="100"></label>
    <label>رقم الموبايل<input id="joinPhone" class="field" inputmode="tel"></label>
    <label>مهاراتك وخبرتك<textarea id="joinSkills" class="field" maxlength="1000"></textarea></label>
@@ -175,7 +175,7 @@ textarea.field{min-height:90px;resize:vertical}
   <button class="adminOnly" data-view="adminsView" onclick="showView('adminsView')">🛡️ الأدمنز</button>
   <button class="adminOnly" data-view="passView" onclick="showView('passView')">🔑 تغيير كلمة سر حساب</button>
  </nav>
- <div class="view" id="panelHome" hidden><div class="box" id="summary"></div></div>
+ <div class="view" id="panelHome" hidden><div class="box" id="summary"></div><div class="box" id="backupBox" hidden><h3 style="margin-top:0">💾 النسخة الاحتياطية</h3><p class="muted">فيها أرقام الطلاب وأولياء الأمور، فاحفظها في مكان خاص. نزّلها مرة كل أسبوع.</p><button class="secondary" onclick="downloadBackup()">تنزيل نسخة دلوقتي</button></div></div>
  <div class="view" id="newTeacherView" hidden><h3>إضافة مدرس</h3><div class="row"><input id="tName" class="field" placeholder="اسم المدرس"><input id="tBio" class="field" placeholder="نبذة قصيرة"><input id="tPhone" class="field" placeholder="موبايل حسابه (اختياري)"><button class="secondary" onclick="addTeacher()">إضافة</button></div></div>
  <div class="view" id="newCourseView" hidden><h3>إضافة كورس</h3><div class="admin-grid">
   <div><label>اسم الكورس</label><input id="newTitle" class="field" placeholder="مثال: الشهر الأول"></div>
@@ -236,7 +236,7 @@ textarea.field{min-height:90px;resize:vertical}
  <div class="box"><h3>مناقشة الطلاب</h3><div id="postAdminList"></div><div class="row"><input id="replyText" class="field" maxlength="1000" placeholder="اكتب ردك"><button class="secondary" onclick="reply()">رد</button></div></div>
  <div class="box adminOnly"><h3>أكواد الاشتراك</h3><div class="row"><select id="codeCount" class="field"><option>5</option><option>20</option><option>50</option><option>100</option></select><button class="secondary" onclick="makeCodes()">توليد أكواد</button></div> <button class="secondary" onclick="copyCodes()">نسخ الأكواد المتاحة</button> <button class="secondary" onclick="printCodes()">طباعة كروت الأكواد</button><div id="codeList"></div></div>
 </div></div>
-<footer><div class="wrap footer-inner"><span><b>AL MAGIC</b> — منصتك في تاريخ الثانوية</span><span>© 2026 AL MAGIC · v0.28</span></div></footer>
+<footer><div class="wrap footer-inner"><span><b>AL MAGIC</b> — منصتك في تاريخ الثانوية</span><span>© 2026 AL MAGIC · v0.29</span></div></footer>
 <div id="previewBar" class="preview-bar" hidden><span>بتشوف الموقع كطالب — مفيش حاجة بتتسجل</span><button class="secondary" onclick="setPreview(false)">رجوع للأدمن</button></div>
 <div id="printArea"></div>
 <script>
@@ -358,6 +358,7 @@ async function submitAuth(){
   if(names.some(n=>!n))return msg('اكتب اسمك رباعي: املا الأربع خانات.');
   const father_phone=digits(val('fatherPhone'));
   if(!/^01[0125]\d{8}$/.test(father_phone)||father_phone===phone)return msg('اكتب رقم موبايل الأب صحيح، ومختلف عن رقمك.');
+  if(await isLeaked(password))return msg(LEAKED);
   path='/auth/v1/signup';body.data={full_name:names.join(' '),phone,father_phone,stage:$('authStage').value,gov:$('authGov').value};
  }
  msg('لحظة...');session=null;
@@ -365,10 +366,21 @@ async function submitAuth(){
  catch(e){return msg((regMode?'ما قدرناش نعمل الحساب: ':'الرقم أو كلمة السر غلط: ')+e.message)}
  $('authPass').value='';msg('');await load();if(!profile){setSession(null);return msg('بيانات الحساب مش مكتملة، كلم الدعم.')}closeModal('authModal');openStudent();
 }
+// فحص كلمة السر في قاعدة Have I Been Pwned: بيتبعت أول 5 حروف من البصمة بس، مش الكلمة نفسها
+async function isLeaked(password){
+ try{
+  const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-1',new TextEncoder().encode(password)))].map(b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();
+  const r=await fetch('https://api.pwnedpasswords.com/range/'+hash.slice(0,5),{signal:AbortSignal.timeout(5000)});
+  if(!r.ok)return false;
+  return (await r.text()).split('\n').some(line=>{const [tail,count]=line.trim().split(':');return tail===hash.slice(5)&&+count>0});
+ }catch{return false} // لو الخدمة واقعة ما نمنعش التسجيل
+}
+const LEAKED='كلمة السر دي اتسربت قبل كده وسهل تتخمن. اختار واحدة تانية.';
 async function changePassword(){
  const password=$('newPass').value;
  if(password.length<8)return alert('كلمة السر 8 أحرف على الأقل.');
  if(password!==$('newPass2').value)return alert('الكلمتين مش زي بعض.');
+ if(await isLeaked(password))return alert(LEAKED);
  await api('/auth/v1/user',{method:'PUT',body:{password}});
  $('newPass').value=$('newPass2').value='';alert('اتغيرت كلمة السر.');
 }
@@ -483,9 +495,11 @@ function route(){
 }
 addEventListener('hashchange',route);route();
 async function joinTeam(){
+ if(!profile){alert('ادخل بحسابك الأول (أو اعمل حساب) عشان تقدم الطلب.');return openAuth()}
  const name=val('joinName'),phone=digits(val('joinPhone')),skills=val('joinSkills'),offer=val('joinOffer');
  if(!name||!/^01[0125]\d{8}$/.test(phone)||!skills||!offer)return alert('املا كل البيانات برقم موبايل صحيح.');
- await add('join_requests',{name,phone,skills,offer});
+ try{await add('join_requests',{user_id:profile.id,name,phone,skills,offer})}
+ catch(e){if(e.message!=='application limit')throw e;const next=await rpc('next_application_at',{});return alert('قدمت طلب قبل كده. تقدر تقدم تاني يوم '+new Date(next).toLocaleDateString('ar-EG',{dateStyle:'long'}))}
  ['joinName','joinPhone','joinSkills','joinOffer'].forEach(i=>$(i).value='');alert('وصلنا طلبك.');
 }
 
@@ -509,6 +523,7 @@ async function renderAdmin(){
  $('adminOutlets').innerHTML=outlets.map(o=>line('outlets',o)).join('');
  if(isAdmin()){
   await renderAdmins();
+  $('backupBox').hidden=!isHead();
   const [req,users,subs,codes]=await Promise.all([get('join_requests','&order=id.desc'),get('profiles','&role=eq.student'),get('enrollments'),get('codes')]);
   $('summary').textContent=`الطلاب: ${users.length} · الاشتراكات: ${subs.length} · الأكواد المستخدمة: ${codes.filter(c=>c.used_by).length} من ${codes.length}`;
   $('joinList').innerHTML=req.map(j=>`<div class="course-line"><span style="flex-basis:100%"><b>${esc(j.name)}</b> — <span class="code">${esc(j.phone)}</span>${j.skills?`<br><span class="muted">المهارات:</span> ${esc(j.skills)}`:''}${j.offer?`<br><span class="muted">هيقدم:</span> ${esc(j.offer)}`:''}</span><a class="tag" target="_blank" rel="noopener" href="https://wa.me/2${encodeURIComponent(j.phone)}">واتساب</a><button onclick="delMain('join_requests',${j.id})">حذف</button></div>`).join('')||empty('لا توجد طلبات.');
@@ -616,6 +631,7 @@ function exportReport(){
 async function resetPassword(){
  const phone=digits(val('rPhone')),password=$('rPass').value;
  if(!/^01[0125]\d{8}$/.test(phone)||password.length<8)return alert('اكتب رقم صحيح وكلمة سر 8 أحرف على الأقل.');
+ if(await isLeaked(password))return alert(LEAKED);
  if(!confirm('تغيير كلمة سر الحساب '+phone+'؟'))return;
  await api('/functions/v1/reset-password',{method:'POST',body:{phone,password}});
  $('rPhone').value=$('rPass').value='';alert('اتغيرت. ابعتها لصاحب الحساب.');
@@ -771,6 +787,12 @@ async function renderEssays(){
  $('essayList').innerHTML=rows.flatMap(x=>x.details.map((d,i)=>d.essay&&d.mark==null?`<div class="box"><b>${esc(x.full_name)}</b> · ${x.kind==='hw'?'واجب':'امتحان'}<p class="pre">${esc(d.q)}</p><p class="pre muted">${esc(d.chosen)}</p><div class="row"><select class="field" id="mark${x.result_id}_${i}">${[0,1,2,3,4,5].map(n=>`<option>${n}</option>`).join('')}</select><button class="secondary" onclick="gradeEssay(${x.result_id},${i})">حفظ الدرجة من 5</button></div></div>`:'')).join('')||empty('مفيش إجابات مستنية تصحيح.');
 }
 async function gradeEssay(r,i){await rpc('grade_essay',{r,i,mark:+$(`mark${r}_${i}`).value});await renderEssays();await renderReport()}
+async function downloadBackup(){
+ const data=await rpc('export_backup',{});
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,1)],{type:'application/json'}));
+ a.download=`almagic-backup-${new Date().toISOString().slice(0,10)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
 async function reply(){const body=val('replyText');if(!body)return;await add('posts',{course_id:editing,body});$('replyText').value='';await renderContent()}
 async function copyCodes(){
  const list=(await get('codes','&course_id=eq.'+editing+'&used_by=is.null')).map(c=>c.code).join('\n');
@@ -788,7 +810,7 @@ addEventListener('afterprint',()=>document.body.classList.remove('printing'));
 async function makeCodes(){await rpc('make_codes',{c:editing,n:+$('codeCount').value});await renderContent()}
 // منع الضغط المتكرر
 const busy=new Set();
-for(const n of ['submitAuth','joinTeam','enroll','redeem','toggleDone','submitTest','addPost','reply','addTeacher','addCourse','deleteCourse','saveCourse','copyCodes','resetPassword','changePassword','addOutlet','addLesson','saveQuestions','delItem','delMain','editLesson','editQuestion','editMain','saveFather','reveal','addNews','deleteNews','deletePost','gradeEssay','startExam','saveExamSettings','makeAdmin','removeAdmin','watchUpload','moveLesson','printCodes','makeCodes']){
+for(const n of ['submitAuth','joinTeam','enroll','redeem','toggleDone','submitTest','addPost','reply','addTeacher','addCourse','deleteCourse','saveCourse','copyCodes','resetPassword','changePassword','addOutlet','addLesson','saveQuestions','delItem','delMain','editLesson','editQuestion','editMain','saveFather','downloadBackup','reveal','addNews','deleteNews','deletePost','gradeEssay','startExam','saveExamSettings','makeAdmin','removeAdmin','watchUpload','moveLesson','printCodes','makeCodes']){
  const f=window[n];
  window[n]=async(...a)=>{if(busy.has(n))return;busy.add(n);try{return await f(...a)}finally{busy.delete(n)}};
 }
