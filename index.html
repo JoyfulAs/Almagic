@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#121212">
-<title>AL MAGIC v0.29 | الماجيك - تاريخ الثانوية</title>
+<title>AL MAGIC v0.291 | الماجيك - تاريخ الثانوية</title>
 <meta name="description" content="الماجيك: كورسات تاريخ المرحلة الثانوية، محاضرات وواجبات وامتحانات.">
 <meta property="og:title" content="AL MAGIC | الماجيك - تاريخ الثانوية">
 <meta property="og:description" content="محاضرات وواجبات وامتحانات تاريخ المرحلة الثانوية.">
@@ -120,24 +120,30 @@ textarea.field{min-height:90px;resize:vertical}
    <article class="feature"><div class="emoji">👨‍🏫</div><h3>للمدرس</h3><p>ترفع محاضراتك، تعمل واجب وامتحانات، وتتابع نتائج طلابك.</p></article>
    <article class="feature"><div class="emoji">🔑</div><h3>الاشتراك</h3><p>كورسات مجانية، وكورسات مدفوعة بتتفعل بكود من منافذ البيع.</p></article>
   </div>
-  <div class="box" id="join"><h2 style="margin-top:0">مدرس وعايز تنضم للماجيك؟</h2><p class="muted">املا كل البيانات وهنتواصل معاك. لازم تكون داخل بحسابك، وليك طلب واحد كل شهر.</p>
-   <label>الاسم<input id="joinName" class="field" maxlength="100"></label>
-   <label>رقم الموبايل<input id="joinPhone" class="field" inputmode="tel"></label>
-   <label>مهاراتك وخبرتك<textarea id="joinSkills" class="field" maxlength="1000"></textarea></label>
-   <label>هتقدم إيه للمنصة؟<textarea id="joinOffer" class="field" maxlength="1000"></textarea></label>
-   <button class="primary" onclick="joinTeam()">إرسال الطلب</button></div>
+  <div class="box" id="join"><h2 style="margin-top:0">مدرس وعايز تنضم للماجيك؟</h2><p class="muted">قدّم طلبك من شاشة الدخول. لو اتقبل، هننشئ لك الحساب ونبعتلك بياناته. لو اترفض، مش هيتعمل حساب.</p>
+   <button class="primary" onclick="openTeacherRequest()">قدّم كمدرس</button></div>
  </section>
 </main>
 
 <div id="authModal" class="modal" hidden><div class="modal-card">
  <button class="close" onclick="closeModal('authModal')">×</button>
  <h2>أهلاً بك في الماجيك</h2>
- <div class="chips"><button class="chip on" id="tabLogin" onclick="authTab(false)">دخول</button><button class="chip" id="tabReg" onclick="authTab(true)">حساب جديد</button></div>
+ <div class="chips"><button class="chip on" id="tabLogin" onclick="authTab(false)">دخول</button><button class="chip" id="tabReg" onclick="authTab(true)">حساب جديد</button><button class="chip" id="tabTeacher" onclick="authTab('teacher')">👨‍🏫 طلب مدرس</button></div>
  <div id="regFields" hidden><div class="admin-grid"><div><label>الاسم الأول</label><input id="name1" class="field"></div><div><label>الاسم الثاني</label><input id="name2" class="field"></div><div><label>الاسم الثالث</label><input id="name3" class="field"></div><div><label>الاسم الرابع</label><input id="name4" class="field"></div></div><label>رقم موبايل ولي الأمر (الأب)</label><input id="fatherPhone" class="field" inputmode="tel" placeholder="01xxxxxxxxx"><label>الصف</label><select id="authStage" class="field"></select><label>المحافظة</label><select id="authGov" class="field"></select></div>
+ <div id="loginPart">
  <label>رقم الموبايل</label><div dir="ltr" style="display:flex;align-items:center;gap:8px;margin:7px 0 14px"><input id="authPhone" class="field" style="margin:0;flex:1;min-width:0" inputmode="tel" placeholder="01xxxxxxxxx"><span class="muted" style="font-weight:700">@almagic.app</span></div>
  <label>كلمة السر</label><input id="authPass" class="field" type="password" placeholder="6 أحرف على الأقل">
  <button class="primary full" onclick="submitAuth()">متابعة</button>
  <p><small class="muted">نسيت كلمة السر؟ كلم إدارة المنصة.</small></p>
+ </div>
+ <div id="teacherPart" hidden>
+  <p class="muted">املا بياناتك. مفيش حساب بيتعمل غير لما الإدارة تقبل الطلب، وليك طلب واحد كل شهر.</p>
+   <label>الاسم<input id="joinName" class="field" maxlength="100"></label>
+   <label>رقم الموبايل<input id="joinPhone" class="field" inputmode="tel"></label>
+   <label>مهاراتك وخبرتك<textarea id="joinSkills" class="field" maxlength="1000"></textarea></label>
+   <label>هتقدم إيه للمنصة؟<textarea id="joinOffer" class="field" maxlength="1000"></textarea></label>
+   <button class="primary full" onclick="joinTeam()">إرسال الطلب</button>
+ </div>
  <small id="authMsg" class="muted">اختار كلمة سر مش بتستخدمها في مواقع تانية.</small>
 </div></div>
 
@@ -167,6 +173,7 @@ textarea.field{min-height:90px;resize:vertical}
   <button class="adminOnly" data-view="newTeacherView" onclick="showView('newTeacherView')">👨‍🏫 إضافة مدرس</button>
   <button class="adminOnly" data-view="newCourseView" onclick="showView('newCourseView')">➕ إضافة كورس</button>
   <button data-view="coursesView" onclick="showView('coursesView')">📚 الكورسات والمحتوى</button>
+  <button data-view="essaysView" onclick="showView('essaysView');renderEssaysAll()">📝 تصحيح المقالي</button>
   <button data-view="newsView" onclick="showView('newsView')">📣 الإعلانات</button>
   <button class="adminOnly" data-view="teachersView" onclick="showView('teachersView')">🧑‍🤝‍🧑 المدرسين الحاليين</button>
   <button class="adminOnly" data-view="newOutletView" onclick="showView('newOutletView')">🏪 إضافة منفذ بيع</button>
@@ -187,6 +194,7 @@ textarea.field{min-height:90px;resize:vertical}
   <label>يظهر لمين؟<select id="newsTarget" class="field"></select></label>
   <textarea id="newsText" class="field" maxlength="500" placeholder="مثال: المحاضرة الجديدة نزلت"></textarea>
   <button class="primary" onclick="addNews()">نشر الإعلان</button><div id="newsAdminList"></div></div>
+ <div class="view" id="essaysView" hidden><h3>تصحيح المقالي</h3><p class="muted">إجابات الطلاب المقالية اللي لسه مستنية درجة، من كل كورساتك.</p><div id="essayAll"></div></div>
  <div class="view" id="coursesView" hidden><h3>الكورسات والمحتوى</h3><div id="adminCourses"></div></div>
  <div class="view" id="teachersView" hidden><h3>المدرسين الحاليين</h3><div id="adminTeachers"></div></div>
  <div class="view" id="newOutletView" hidden><h3>إضافة منفذ بيع</h3><div class="row"><select id="oGov" class="field"></select><input id="oName" class="field" placeholder="اسم المكتبة"><input id="oAddr" class="field" placeholder="العنوان"><button class="secondary" onclick="addOutlet()">إضافة</button></div></div>
@@ -215,10 +223,10 @@ textarea.field{min-height:90px;resize:vertical}
  <button class="close" onclick="closeModal('contentModal')">×</button>
  <h2 id="contentHeading"></h2>
  <label>عنوان المحاضرة</label><input id="lessonTitle" class="field"><label>رابط الفيديو (اختياري)</label><input id="lessonUrl" class="field" placeholder="https://...">
- <label for="lessonFile">أو ارفع فيديو من جهازك (MP4 أو WebM)</label>
+ <label for="lessonFile">أو ارفع فيديو أو أكتر من جهازك (MP4 أو WebM)</label>
  <p class="limit">أقصى حجم للفيديو الواحد: 50 ميجابايت. المساحة الكلية لكل الفيديوهات: 1 جيجابايت.</p>
- <input id="lessonFile" class="field" type="file" accept="video/mp4,video/webm"><progress id="uploadBar" max="100" value="0" hidden></progress>
- <button class="primary" onclick="addLesson()">+ إضافة المحاضرة</button><div id="lessonAdminList"></div>
+ <input id="lessonFile" class="field" type="file" accept="video/mp4,video/webm" multiple onchange="checkFiles()"><p id="videoNote" class="limit" hidden></p><progress id="uploadBar" max="100" value="0" hidden></progress>
+ <button class="primary" onclick="addLesson()">+ إضافة المحاضرة</button><button class="secondary" onclick="saveAllVideos()">⬇ حفظ كل فيديوهات الكورس</button><div id="lessonAdminList"></div>
  <div class="box"><h3>⏱️ وقت ومواعيد الامتحان</h3>
   <p class="muted">سيب أي خانة فاضية لو مش عايز تحددها. المواعيد بتوقيت جهازك.</p>
   <label>مدة الامتحان بالدقايق<input id="xMinutes" class="field" inputmode="numeric" placeholder="مثال: 30"></label>
@@ -236,7 +244,7 @@ textarea.field{min-height:90px;resize:vertical}
  <div class="box"><h3>مناقشة الطلاب</h3><div id="postAdminList"></div><div class="row"><input id="replyText" class="field" maxlength="1000" placeholder="اكتب ردك"><button class="secondary" onclick="reply()">رد</button></div></div>
  <div class="box adminOnly"><h3>أكواد الاشتراك</h3><div class="row"><select id="codeCount" class="field"><option>5</option><option>20</option><option>50</option><option>100</option></select><button class="secondary" onclick="makeCodes()">توليد أكواد</button></div> <button class="secondary" onclick="copyCodes()">نسخ الأكواد المتاحة</button> <button class="secondary" onclick="printCodes()">طباعة كروت الأكواد</button><div id="codeList"></div></div>
 </div></div>
-<footer><div class="wrap footer-inner"><span><b>AL MAGIC</b> — منصتك في تاريخ الثانوية</span><span>© 2026 AL MAGIC · v0.29</span></div></footer>
+<footer><div class="wrap footer-inner"><span><b>AL MAGIC</b> — منصتك في تاريخ الثانوية</span><span>© 2026 AL MAGIC · v0.291</span></div></footer>
 <div id="previewBar" class="preview-bar" hidden><span>بتشوف الموقع كطالب — مفيش حاجة بتتسجل</span><button class="secondary" onclick="setPreview(false)">رجوع للأدمن</button></div>
 <div id="printArea"></div>
 <script>
@@ -345,8 +353,13 @@ function renderOutlets(){
  $('outletList').innerHTML=outlets.filter(o=>!g||o.gov===g).map(o=>`<article class="grade"><span class="num">${esc(o.gov)}</span><h3>${esc(o.name)}</h3><p>${esc(o.address??o.addr)}</p></article>`).join('')||empty('لسه مفيش منافذ مضافة هنا.');
 }
 
-function authTab(r){regMode=r;$('regFields').hidden=!r;$('tabReg').classList.toggle('on',r);$('tabLogin').classList.toggle('on',!r)}
-function openAuth(){if(profile){openStudent();return studentTab(true)}$('authModal').hidden=false}
+function authTab(mode){
+ const teacher=mode==='teacher';regMode=mode===true;
+ $('regFields').hidden=!regMode;$('loginPart').hidden=teacher;$('teacherPart').hidden=!teacher;
+ $('tabReg').classList.toggle('on',regMode);$('tabLogin').classList.toggle('on',!regMode&&!teacher);$('tabTeacher').classList.toggle('on',teacher);
+}
+function openTeacherRequest(){authTab('teacher');$('authModal').hidden=false}
+function openAuth(){if(profile){openStudent();return studentTab(true)}authTab(false);$('authModal').hidden=false}
 async function submitAuth(){
  const phone=digits(val('authPhone')).replace(/@.*$/,''),password=$('authPass').value,msg=t=>$('authMsg').textContent=t;
  if(!/^01[0125]\d{8}$/.test(phone))return msg('اكتب رقم موبايل مصري صحيح (11 رقم).');
@@ -495,12 +508,15 @@ function route(){
 }
 addEventListener('hashchange',route);route();
 async function joinTeam(){
- if(!profile){alert('ادخل بحسابك الأول (أو اعمل حساب) عشان تقدم الطلب.');return openAuth()}
  const name=val('joinName'),phone=digits(val('joinPhone')),skills=val('joinSkills'),offer=val('joinOffer');
  if(!name||!/^01[0125]\d{8}$/.test(phone)||!skills||!offer)return alert('املا كل البيانات برقم موبايل صحيح.');
- try{await add('join_requests',{user_id:profile.id,name,phone,skills,offer})}
- catch(e){if(e.message!=='application limit')throw e;const next=await rpc('next_application_at',{});return alert('قدمت طلب قبل كده. تقدر تقدم تاني يوم '+new Date(next).toLocaleDateString('ar-EG',{dateStyle:'long'}))}
- ['joinName','joinPhone','joinSkills','joinOffer'].forEach(i=>$(i).value='');alert('وصلنا طلبك.');
+ try{await add('join_requests',{name,phone,skills,offer})}
+ catch(e){
+  if(e.message==='application limit')return alert('قدمت طلب خلال آخر شهر. تقدر تقدم تاني بعد شهر من تاريخه.');
+  if(e.message==='account exists')return alert('الرقم ده عنده حساب بالفعل. كلم إدارة المنصة.');
+  throw e;
+ }
+ ['joinName','joinPhone','joinSkills','joinOffer'].forEach(i=>$(i).value='');closeModal('authModal');alert('وصلنا طلبك. هنتواصل معاك لو اتقبل.');
 }
 
 function toggleMenu(open){$('panelNav').hidden=!open}
@@ -526,7 +542,7 @@ async function renderAdmin(){
   $('backupBox').hidden=!isHead();
   const [req,users,subs,codes]=await Promise.all([get('join_requests','&order=id.desc'),get('profiles','&role=eq.student'),get('enrollments'),get('codes')]);
   $('summary').textContent=`الطلاب: ${users.length} · الاشتراكات: ${subs.length} · الأكواد المستخدمة: ${codes.filter(c=>c.used_by).length} من ${codes.length}`;
-  $('joinList').innerHTML=req.map(j=>`<div class="course-line"><span style="flex-basis:100%"><b>${esc(j.name)}</b> — <span class="code">${esc(j.phone)}</span>${j.skills?`<br><span class="muted">المهارات:</span> ${esc(j.skills)}`:''}${j.offer?`<br><span class="muted">هيقدم:</span> ${esc(j.offer)}`:''}</span><a class="tag" target="_blank" rel="noopener" href="https://wa.me/2${encodeURIComponent(j.phone)}">واتساب</a><button onclick="delMain('join_requests',${j.id})">حذف</button></div>`).join('')||empty('لا توجد طلبات.');
+  $('joinList').innerHTML=req.map(j=>`<div class="course-line"><span style="flex-basis:100%"><b>${esc(j.name)}</b> — <span class="code">${esc(j.phone)}</span>${j.skills?`<br><span class="muted">المهارات:</span> ${esc(j.skills)}`:''}${j.offer?`<br><span class="muted">هيقدم:</span> ${esc(j.offer)}`:''}</span><button onclick="approveTeacher(${j.id})">✅ قبول وإنشاء حساب</button><button onclick="rejectTeacher(${j.id})">❌ رفض</button></div>`).join('')||empty('لا توجد طلبات.');
  }
 }
 async function addTeacher(){
@@ -605,7 +621,8 @@ function manage(id){fillExamSettings(findCourse(id));if(editing!==id||!$('qBlock
 async function renderContent(){
  const q='&order=id&course_id=eq.'+editing;
  const [lessons,qs,posts,codes]=await Promise.all([get('lessons','&order=position,id&course_id=eq.'+editing),get('questions',q),get('posts',q),isAdmin()?get('codes','&course_id=eq.'+editing):[]]);
- $('lessonAdminList').innerHTML=lessons.map((l,i)=>`<div class="course-line"><span>${i+1}. ${esc(l.title)}</span><span>${i?`<button aria-label="لفوق" onclick="moveLesson(${l.id},-1)">▲</button> `:''}${i<lessons.length-1?`<button aria-label="لتحت" onclick="moveLesson(${l.id},1)">▼</button> `:''}<button onclick="editLesson(${l.id})">تعديل</button> <button onclick="delItem('lessons',${l.id})">حذف</button></span></div>`).join('')||empty('لا توجد محاضرات.');
+ adminLessons=lessons;
+ $('lessonAdminList').innerHTML=lessons.map((l,i)=>`<div class="course-line"><span>${i+1}. ${esc(l.title)}</span><span>${i?`<button aria-label="لفوق" onclick="moveLesson(${l.id},-1)">▲</button> `:''}${i<lessons.length-1?`<button aria-label="لتحت" onclick="moveLesson(${l.id},1)">▼</button> `:''}${l.video_path?`<button onclick="saveVideo(${l.id})">⬇ حفظ</button> `:''}<button onclick="editLesson(${l.id})">تعديل</button> <button onclick="delItem('lessons',${l.id})">حذف</button></span></div>`).join('')||empty('لا توجد محاضرات.');
  $('qList').innerHTML=qs.map(x=>`<div class="course-line"><span>${x.kind==='hw'?'واجب':'امتحان'}${x.options.length?'':' (مقالي)'}: ${esc(x.q)}</span><span><button onclick="editQuestion(${x.id})">تعديل</button> <button onclick="delItem('questions',${x.id})">حذف</button></span></div>`).join('');
  $('postAdminList').innerHTML=posts.map(p=>`<div class="course-line"><span><b>${esc(p.author)}:</b> ${esc(p.body)}</span>${isAdmin()?`<button onclick="delItem('posts',${p.id})">حذف</button>`:''}</div>`).join('')||empty('لا توجد أسئلة.');
  await renderEssays();
@@ -663,17 +680,48 @@ async function watchUpload(id){
  v.className='video';v.controls=true;v.playsInline=true;v.setAttribute('controlsList','nodownload');v.src=URL_+'/storage/v1'+d.signedURL;
  box.append(v);
 }
+const tooBig=f=>`"${f.name}" حجمه ${(f.size/1048576).toFixed(1)} ميجا، وأقصى حجم للفيديو الواحد 50 ميجا (حد الخطة المجانية في Supabase)، علشان كده مش هينفع ينرفع. قسّمه لأجزاء أصغر أو صغّر جودته، أو ارفعه على يوتيوب (غير مدرج) وحط الرابط.`;
+const note=lines=>{$('videoNote').hidden=!lines.length;$('videoNote').replaceChildren(...lines.map(t=>Object.assign(document.createElement('div'),{textContent:t})))};
+function checkFiles(){
+ const files=[...$('lessonFile').files];
+ note([...files.filter(f=>f.size>MAX_VIDEO).map(tooBig),...files.filter(f=>!['video/mp4','video/webm'].includes(f.type)).map(f=>`"${f.name}" مش MP4 أو WebM، فمش هينفع ينرفع.`)]);
+}
 async function addLesson(){
- const course=editing,title=val('lessonTitle'),url=val('lessonUrl'),file=$('lessonFile').files[0];
+ const course=editing,title=val('lessonTitle'),url=val('lessonUrl'),files=[...$('lessonFile').files];
  if(!title)return alert('اكتب عنوان المحاضرة');
  if(url&&!/^https?:\/\//i.test(url))return alert('الرابط لازم يبدأ بـ http:// أو https://');
- if(file&&!['video/mp4','video/webm'].includes(file.type))return alert('الفيديو لازم يكون MP4 أو WebM.');
- if(file&&file.size>MAX_VIDEO)return alert(`الفيديو حجمه ${(file.size/1048576).toFixed(1)} ميجابايت، وأقصى حجم 50 ميجابايت.`);
- const last=await get('lessons','&order=position.desc&limit=1&course_id=eq.'+course);
- const video_path=file?await uploadVideo(course,file):null;
- try{await add('lessons',{course_id:course,title,url,video_path,position:(last[0]?.position??0)+1})}
- catch(e){await removeVideos([video_path]);throw e}
- $('lessonTitle').value=$('lessonUrl').value=$('lessonFile').value='';await renderContent();
+ const ok=files.filter(f=>['video/mp4','video/webm'].includes(f.type)&&f.size<=MAX_VIDEO),problems=[];
+ checkFiles();
+ if(files.length&&!ok.length&&!url)return; // الملاحظة الحمرا ظاهرة
+ let position=((await get('lessons','&order=position.desc&limit=1&course_id=eq.'+course))[0]?.position??0);
+ const made=[];
+ for(const [i,f] of (ok.length?ok:[null]).entries()){
+  const name=ok.length>1?`${title} (${i+1})`:title;let video_path=null;
+  if(f){
+   try{video_path=await uploadVideo(course,f)}
+   catch(e){problems.push(`"${f.name}": ${/exceeded|too large|413/i.test(e.message)?'الملف أكبر من المسموح في الخطة.':/quota|storage/i.test(e.message)?'مساحة التخزين (1 جيجا) خلصت.':e.message}`);continue}
+  }
+  try{await add('lessons',{course_id:course,title:name,url:ok.length>1?'':url,video_path,position:++position});made.push(name)}
+  catch(e){await removeVideos([video_path]);problems.push(`"${name}": ${e.message}`)}
+ }
+ if(made.length){$('lessonTitle').value=$('lessonUrl').value='';}
+ $('lessonFile').value='';
+ note([...files.filter(f=>f.size>MAX_VIDEO).map(tooBig),...problems]);
+ await renderContent();
+ if(made.length>1)alert(`اتضافت ${made.length} محاضرات.`);
+}
+let adminLessons=[];
+async function saveVideo(id,quiet){
+ const l=adminLessons.find(x=>x.id===id);if(!l?.video_path)return;
+ const ext=l.video_path.split('.').pop(),name=(l.title.replace(/[\\/:*?"<>|]+/g,' ').trim()||'video')+'.'+ext;
+ const d=await api('/storage/v1/object/sign/videos/'+filePath(l.video_path),{method:'POST',body:{expiresIn:600}});
+ const a=document.createElement('a');a.href=URL_+'/storage/v1'+d.signedURL+'&download='+encodeURIComponent(name);a.download=name;document.body.append(a);a.click();a.remove();
+}
+async function saveAllVideos(){
+ const list=adminLessons.filter(l=>l.video_path);
+ if(!list.length)return alert('مفيش فيديوهات مرفوعة في الكورس ده.');
+ if(!confirm(`تنزيل ${list.length} فيديو على جهازك؟ المتصفح ممكن يطلب إذن لتنزيل ملفات متعددة.`))return;
+ for(const l of list){await saveVideo(l.id);await new Promise(r=>setTimeout(r,900))}
 }
 function addBlock(){
  const d=document.createElement('fieldset');d.className='box qblock';
@@ -786,13 +834,32 @@ async function renderEssays(){
  const rows=await rpc('pending_essays',{c:editing});
  $('essayList').innerHTML=rows.flatMap(x=>x.details.map((d,i)=>d.essay&&d.mark==null?`<div class="box"><b>${esc(x.full_name)}</b> · ${x.kind==='hw'?'واجب':'امتحان'}<p class="pre">${esc(d.q)}</p><p class="pre muted">${esc(d.chosen)}</p><div class="row"><select class="field" id="mark${x.result_id}_${i}">${[0,1,2,3,4,5].map(n=>`<option>${n}</option>`).join('')}</select><button class="secondary" onclick="gradeEssay(${x.result_id},${i})">حفظ الدرجة من 5</button></div></div>`:'')).join('')||empty('مفيش إجابات مستنية تصحيح.');
 }
-async function gradeEssay(r,i){await rpc('grade_essay',{r,i,mark:+$(`mark${r}_${i}`).value});await renderEssays();await renderReport()}
+async function renderEssaysAll(){
+ const own=courses.filter(manages);
+ const lists=await Promise.all(own.map(c=>rpc('pending_essays',{c:c.id})));
+ const html=own.map((c,n)=>{
+  const items=lists[n].flatMap(x=>x.details.map((d,i)=>d.essay&&d.mark==null?`<div class="box"><b>${esc(x.full_name)}</b> · ${x.kind==='hw'?'واجب':'امتحان'}<p class="pre">${esc(d.q)}</p><p class="pre muted">${esc(d.chosen)}</p><div class="row"><select class="field" id="gm${x.result_id}_${i}">${[0,1,2,3,4,5].map(m=>`<option>${m}</option>`).join('')}</select><button class="secondary" onclick="gradeEssay(${x.result_id},${i},'gm')">حفظ الدرجة من 5</button></div></div>`:''));
+  return items.length?`<h4>${esc(c.title)} <span class="tag">${items.length}</span></h4>`+items.join(''):'';
+ }).join('');
+ $('essayAll').innerHTML=html||empty('مفيش إجابات مستنية تصحيح.');
+}
+async function gradeEssay(r,i,pre='mark'){
+ await rpc('grade_essay',{r,i,mark:+$(`${pre}${r}_${i}`).value});
+ await renderEssaysAll();if(!$('contentModal').hidden){await renderEssays();await renderReport()}
+}
 async function downloadBackup(){
  const data=await rpc('export_backup',{});
  const a=document.createElement('a');
  a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,1)],{type:'application/json'}));
  a.download=`almagic-backup-${new Date().toISOString().slice(0,10)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 }
+async function approveTeacher(id){
+ if(!confirm('تقبل الطلب وننشئ حساب مدرس؟'))return;
+ const d=await api('/functions/v1/approve-teacher',{method:'POST',body:{id}});
+ await load();await renderAdmin();
+ prompt(`اتعمل حساب المدرس ${d.phone}. ابعتله كلمة السر المؤقتة دي ويغيرها من «حسابي»:`,d.password);
+}
+async function rejectTeacher(id){if(!confirm('ترفض الطلب؟ هيتحذف ومفيش حساب هيتعمل.'))return;await del('join_requests','id=eq.'+id);await renderAdmin()}
 async function reply(){const body=val('replyText');if(!body)return;await add('posts',{course_id:editing,body});$('replyText').value='';await renderContent()}
 async function copyCodes(){
  const list=(await get('codes','&course_id=eq.'+editing+'&used_by=is.null')).map(c=>c.code).join('\n');
@@ -810,7 +877,7 @@ addEventListener('afterprint',()=>document.body.classList.remove('printing'));
 async function makeCodes(){await rpc('make_codes',{c:editing,n:+$('codeCount').value});await renderContent()}
 // منع الضغط المتكرر
 const busy=new Set();
-for(const n of ['submitAuth','joinTeam','enroll','redeem','toggleDone','submitTest','addPost','reply','addTeacher','addCourse','deleteCourse','saveCourse','copyCodes','resetPassword','changePassword','addOutlet','addLesson','saveQuestions','delItem','delMain','editLesson','editQuestion','editMain','saveFather','downloadBackup','reveal','addNews','deleteNews','deletePost','gradeEssay','startExam','saveExamSettings','makeAdmin','removeAdmin','watchUpload','moveLesson','printCodes','makeCodes']){
+for(const n of ['submitAuth','joinTeam','enroll','redeem','toggleDone','submitTest','addPost','reply','addTeacher','addCourse','deleteCourse','saveCourse','copyCodes','resetPassword','changePassword','addOutlet','addLesson','saveQuestions','delItem','delMain','editLesson','editQuestion','editMain','saveFather','renderEssaysAll','saveVideo','saveAllVideos','approveTeacher','rejectTeacher','downloadBackup','reveal','addNews','deleteNews','deletePost','gradeEssay','startExam','saveExamSettings','makeAdmin','removeAdmin','watchUpload','moveLesson','printCodes','makeCodes']){
  const f=window[n];
  window[n]=async(...a)=>{if(busy.has(n))return;busy.add(n);try{return await f(...a)}finally{busy.delete(n)}};
 }
