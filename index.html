@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#121212">
-<title>AL MAGIC v0.297 | الماجيك - تاريخ الثانوية</title>
+<title>AL MAGIC v0.298 | الماجيك - تاريخ الثانوية</title>
 <meta name="description" content="الماجيك: كورسات تاريخ المرحلة الثانوية، محاضرات وواجبات وامتحانات.">
 <meta property="og:title" content="AL MAGIC | الماجيك - تاريخ الثانوية">
 <meta property="og:description" content="محاضرات وواجبات وامتحانات تاريخ المرحلة الثانوية.">
@@ -282,7 +282,7 @@ progress{width:100%;height:12px;accent-color:var(--pink)}
  <div class="box"><h3>مناقشة الطلاب</h3><div id="postAdminList"></div><div class="row"><input id="replyText" class="field" maxlength="1000" placeholder="اكتب ردك"><button class="secondary" onclick="reply()">رد</button></div></div>
  <div class="box adminOnly"><h3>أكواد الاشتراك</h3><div class="row"><select id="codeCount" class="field"><option>5</option><option>20</option><option>50</option><option>100</option></select><button class="secondary" onclick="makeCodes()">توليد أكواد</button></div> <button class="secondary" onclick="copyCodes()">نسخ الأكواد المتاحة</button> <button class="secondary" onclick="printCodes()">طباعة كروت الأكواد</button><div id="codeList"></div></div>
 </div></div>
-<footer><div class="wrap footer-inner"><span><b>AL MAGIC</b> — منصتك في تاريخ الثانوية</span><span>© 2026 AL MAGIC · v0.297</span></div></footer>
+<footer><div class="wrap footer-inner"><span><b>AL MAGIC</b> — منصتك في تاريخ الثانوية</span><span>© 2026 AL MAGIC · v0.298</span></div></footer>
 <div id="previewBar" class="preview-bar" hidden><span>بتشوف الموقع كطالب — حل الواجب والامتحان تجربة بتتمسح بعد 10 دقايق</span><button class="secondary" onclick="setPreview(false)">رجوع للأدمن</button></div>
 <div id="printArea"></div>
 <script>
@@ -513,9 +513,9 @@ const ruler=(id,max,v,r,i)=>{
  return `<div class="ruler ${cls}${edit?'':' ro'}" dir="ltr" id="${id}" data-max="${max}" data-v="${v}"${edit?` data-r="${r}" data-i="${i}"`:''}>`+(edit?`<button type="button" class="rb" onclick="rulerStep(this,-.5)">−</button>`:'')+
   `<div class="rticks">`+Array.from({length:n+1},(_,k)=>`<button type="button" class="rt${k/2<=v?' on':''}${k/2===+v?' sel':''}" data-v="${k/2}"${edit?` onclick="rulerPick(this)"`:' tabindex="-1"'}><span>${fmt(k/2)}</span><i></i></button>`).join('')+`</div>`+(edit?`<button type="button" class="rb" onclick="rulerStep(this,.5)">+</button>`:'')+`</div>`;
 };
-function rulerSet(el,v){el.dataset.v=v;el.querySelectorAll('.rt').forEach(t=>{const x=+t.dataset.v;t.classList.toggle('on',x<=v);t.classList.toggle('sel',x===v)})}
+function rulerSet(el,v){el.dataset.v=v;const cb=el.nextElementSibling;if(cb?.classList.contains('confirm'))cb.textContent=`تأكيد الدرجة: ${fmt(v)} من ${fmt(el.dataset.max)}`;el.querySelectorAll('.rt').forEach(t=>{const x=+t.dataset.v;t.classList.toggle('on',x<=v);t.classList.toggle('sel',x===v)})}
 function rulerStep(b,d){const el=b.closest('.ruler');rulerSet(el,Math.min(+el.dataset.max,Math.max(0,+el.dataset.v+d)))}
-function rulerPick(t){const el=t.closest('.ruler');rulerSet(el,+t.dataset.v);gradeEssay(+el.dataset.r,+el.dataset.i,el.id.replace(/\d+_\d+$/,''))}
+function rulerPick(t){rulerSet(t.closest('.ruler'),+t.dataset.v)}
 const review=x=>x?.details?`<details><summary>راجع آخر محاولة</summary>${x.details.map((d,i)=>`<p class="pre">${d.essay?(d.mark==null?'<svg class="ic"><use href="#i-hourglass"/></svg>':`<svg class="ic"><use href="#i-edit"/></svg> ${fmt(d.mark)}/${d.max??5}`):d.ok?`<svg class="ic"><use href="#i-ok"/></svg> ${d.points??1}/${d.points??1}`:`<svg class="ic"><use href="#i-no"/></svg> 0/${d.points??1}`} ${i+1}. ${esc(d.q)}<br><span class="muted">إجابتك: ${esc(d.chosen??'—')}</span>${d.essay&&d.mark!=null?ruler('rv'+i,d.max??5,d.mark):''}</p>`).join('')}</details>`:'';
 const questions=(list,type)=>list.map((x,i)=>`<fieldset class="box"><legend>${i+1}. ${esc(x.q)} <span class="tag">${x.points??1} درجة</span></legend>${x.options.length?x.options.map((o,j)=>`<label class="opt"><input type="radio" name="${type}${i}" value="${j}"> ${esc(o)}</label>`).join(''):`<textarea class="field" name="${type}${i}" maxlength="3000" placeholder="اكتب إجابتك (مقالي)"></textarea>`}</fieldset>`).join('');
 const revealed=new Set(); // "رقم الكورس:النوع" اللي الطالب فتحه
@@ -896,13 +896,13 @@ async function deleteNews(id){if(!confirm('حذف الإعلان؟'))return;awai
 async function deletePost(id){if(!isAdmin()||!confirm('حذف التعليق؟'))return;await del('posts','id=eq.'+id);await openCourse(opened)}
 async function renderEssays(){
  const rows=await rpc('pending_essays',{c:editing});
- $('essayList').innerHTML=rows.flatMap(x=>x.details.map((d,i)=>d.essay&&d.mark==null?`<div class="box"><b>${esc(x.full_name)}</b> · ${x.kind==='hw'?'واجب':'امتحان'}<p class="pre">${esc(d.q)}</p><p class="pre muted">${esc(d.chosen)}</p><p class="muted">الدرجة الكاملة: ${d.max??5}</p>${ruler('mark'+x.result_id+'_'+i,d.max??5,0,x.result_id,i)}<button class="secondary" onclick="gradeEssay(${x.result_id},${i})">حفظ الدرجة</button></div>`:'')).join('')||empty('مفيش إجابات مستنية تصحيح.');
+ $('essayList').innerHTML=rows.flatMap(x=>x.details.map((d,i)=>d.essay&&d.mark==null?`<div class="box"><b>${esc(x.full_name)}</b> · ${x.kind==='hw'?'واجب':'امتحان'}<p class="pre">${esc(d.q)}</p><p class="pre muted">${esc(d.chosen)}</p><p class="muted">الدرجة الكاملة: ${d.max??5}</p>${ruler('mark'+x.result_id+'_'+i,d.max??5,0,x.result_id,i)}<button class="primary confirm" onclick="gradeEssay(${x.result_id},${i})">تأكيد الدرجة: 0 من ${fmt(d.max??5)}</button></div>`:'')).join('')||empty('مفيش إجابات مستنية تصحيح.');
 }
 async function renderEssaysAll(){
  const own=courses.filter(manages);
  const lists=await Promise.all(own.map(c=>rpc('pending_essays',{c:c.id})));
  const html=own.map((c,n)=>{
-  const items=lists[n].flatMap(x=>x.details.map((d,i)=>d.essay&&d.mark==null?`<div class="box"><b>${esc(x.full_name)}</b> · ${x.kind==='hw'?'واجب':'امتحان'}<p class="pre">${esc(d.q)}</p><p class="pre muted">${esc(d.chosen)}</p><p class="muted">الدرجة الكاملة: ${d.max??5}</p>${ruler('gm'+x.result_id+'_'+i,d.max??5,0,x.result_id,i)}<button class="secondary" onclick="gradeEssay(${x.result_id},${i},'gm')">حفظ الدرجة</button></div>`:''));
+  const items=lists[n].flatMap(x=>x.details.map((d,i)=>d.essay&&d.mark==null?`<div class="box"><b>${esc(x.full_name)}</b> · ${x.kind==='hw'?'واجب':'امتحان'}<p class="pre">${esc(d.q)}</p><p class="pre muted">${esc(d.chosen)}</p><p class="muted">الدرجة الكاملة: ${d.max??5}</p>${ruler('gm'+x.result_id+'_'+i,d.max??5,0,x.result_id,i)}<button class="primary confirm" onclick="gradeEssay(${x.result_id},${i},'gm')">تأكيد الدرجة: 0 من ${fmt(d.max??5)}</button></div>`:''));
   return items.length?`<h4>${esc(c.title)} <span class="tag">${items.length}</span></h4>`+items.join(''):'';
  }).join('');
  $('essayAll').innerHTML=html||empty('مفيش إجابات مستنية تصحيح.');
