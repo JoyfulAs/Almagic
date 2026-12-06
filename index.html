@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#121212">
-<title>AL MAGIC v0.294 | الماجيك - تاريخ الثانوية</title>
+<title>AL MAGIC v0.295 | الماجيك - تاريخ الثانوية</title>
 <meta name="description" content="الماجيك: كورسات تاريخ المرحلة الثانوية، محاضرات وواجبات وامتحانات.">
 <meta property="og:title" content="AL MAGIC | الماجيك - تاريخ الثانوية">
 <meta property="og:description" content="محاضرات وواجبات وامتحانات تاريخ المرحلة الثانوية.">
@@ -262,8 +262,8 @@ textarea.field{min-height:90px;resize:vertical}
  <div class="box"><h3>مناقشة الطلاب</h3><div id="postAdminList"></div><div class="row"><input id="replyText" class="field" maxlength="1000" placeholder="اكتب ردك"><button class="secondary" onclick="reply()">رد</button></div></div>
  <div class="box adminOnly"><h3>أكواد الاشتراك</h3><div class="row"><select id="codeCount" class="field"><option>5</option><option>20</option><option>50</option><option>100</option></select><button class="secondary" onclick="makeCodes()">توليد أكواد</button></div> <button class="secondary" onclick="copyCodes()">نسخ الأكواد المتاحة</button> <button class="secondary" onclick="printCodes()">طباعة كروت الأكواد</button><div id="codeList"></div></div>
 </div></div>
-<footer><div class="wrap footer-inner"><span><b>AL MAGIC</b> — منصتك في تاريخ الثانوية</span><span>© 2026 AL MAGIC · v0.294</span></div></footer>
-<div id="previewBar" class="preview-bar" hidden><span>بتشوف الموقع كطالب — مفيش حاجة بتتسجل</span><button class="secondary" onclick="setPreview(false)">رجوع للأدمن</button></div>
+<footer><div class="wrap footer-inner"><span><b>AL MAGIC</b> — منصتك في تاريخ الثانوية</span><span>© 2026 AL MAGIC · v0.295</span></div></footer>
+<div id="previewBar" class="preview-bar" hidden><span>بتشوف الموقع كطالب — حل الواجب والامتحان تجربة بتتمسح بعد 10 دقايق</span><button class="secondary" onclick="setPreview(false)">رجوع للأدمن</button></div>
 <div id="printArea"></div>
 <script>
 const $=id=>document.getElementById(id);
@@ -531,7 +531,6 @@ async function toggleDone(l){
  await load();renderMine();await openCourse(opened);
 }
 async function submitTest(type,timeUp){
- if(blocked())return;
  const answers={};
  for(const [i,x] of shown[type].entries()){
   if(!x.options.length){const text=document.querySelector(`textarea[name="${type}${i}"]`).value.trim();if(!text&&!timeUp)return alert('جاوب على كل الأسئلة الأول.');answers[x.id]=text;continue}
@@ -539,7 +538,7 @@ async function submitTest(type,timeUp){
  if(type==='hw'&&!confirm('متأكد؟ الواجب بيتسلّم مرة واحدة.'))return;
  const score=await rpc('submit_test',{c:opened,k:type,answers});
  revealed.delete(opened+':'+type);$('lessonArea').dataset.course='';
- await load();await openCourse(opened);alert((timeUp?'الوقت خلص. ':'')+'درجتك: '+score);
+ await load();await openCourse(opened);alert((timeUp?'الوقت خلص. ':'')+(preview?'(تجربة وهتتمسح بعد 10 دقايق) ':'')+'درجتك: '+score);
 }
 async function addPost(){if(blocked())return;const body=val('postText');if(!body)return;await add('posts',{course_id:opened,body});await openCourse(opened)}
 function route(){
