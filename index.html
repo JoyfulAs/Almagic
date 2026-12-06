@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#121212">
-<title>AL MAGIC v0.296 | الماجيك - تاريخ الثانوية</title>
+<title>AL MAGIC v0.297 | الماجيك - تاريخ الثانوية</title>
 <meta name="description" content="الماجيك: كورسات تاريخ المرحلة الثانوية، محاضرات وواجبات وامتحانات.">
 <meta property="og:title" content="AL MAGIC | الماجيك - تاريخ الثانوية">
 <meta property="og:description" content="محاضرات وواجبات وامتحانات تاريخ المرحلة الثانوية.">
@@ -104,23 +104,31 @@ input[type=radio]{accent-color:var(--pink);width:20px;height:20px}
 .opt:has(input:checked){border-color:var(--pink);background:#ff2d5514}
 progress{width:100%;height:12px;accent-color:var(--pink)}
 @media(max-width:760px){.grades{grid-template-columns:1fr}.stepper button{width:48px;height:46px}.ruler .rb{width:46px;height:46px}}
+.ic{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em;flex:none;display:inline-block}
+.iconbtn .ic{width:20px;height:20px;vertical-align:middle}
+.spark .ic{width:35px;height:35px;fill:currentColor;stroke:none}
+.feature .emoji{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:#ff2d5514;color:var(--pink)}.feature .emoji .ic{width:26px;height:26px}
+.stepno{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--pink);color:#fff;font-weight:900;font-size:19px}
+.panel-nav button .ic,.chip .ic{margin-inline-end:6px}
+.panel-nav button{display:flex;align-items:center}
+.news .ic{color:var(--pink)}
 </style>
 </head>
-<body data-theme="light">
+<body data-theme="light"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol><symbol id="i-teacher" viewBox="0 0 24 24"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.8-9.8M16 7l3 3M19 4l2 2"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol><symbol id="i-megaphone" viewBox="0 0 24 24"><path d="m3 11 18-8v18L3 13Z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol><symbol id="i-unlock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></symbol><symbol id="i-crown" viewBox="0 0 24 24"><path d="m2 8 5 5 5-8 5 8 5-5-2 12H4Z"/></symbol><symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M5 22h14M5 2h14M17 22v-4.2a2 2 0 0 0-.6-1.4L12 12l-4.4 4.4a2 2 0 0 0-.6 1.4V22M7 2v4.2a2 2 0 0 0 .6 1.4L12 12l4.4-4.4a2 2 0 0 0 .6-1.4V2"/></symbol><symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-no" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-store" viewBox="0 0 24 24"><path d="M3 9 5 3h14l2 6"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v9h14v-9"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/></symbol><symbol id="i-video" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="2"/><path d="m22 8-6 4 6 4Z"/></symbol><symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4 20a1 1 0 0 0 1 1.5h14a1 1 0 0 0 1-1.5l-6-11V3"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol><symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l2.1 6.3L21 12l-6.9 2.7L12 21l-2.1-6.3L3 12l6.9-2.7Z"/></symbol></svg>
 <header><div class="wrap nav">
  <a class="brand" href="#"><span class="mark">M</span><span class="name">AL MAGIC</span></a>
  <nav class="links"><a href="#about">عن المنصة</a><a href="#courses">الكورسات</a><a href="#teachers">المدرسين</a><a href="#how">إزاي تبدأ</a><a href="#outlets">منافذ البيع</a><a href="#faq">أسئلة شائعة</a></nav>
- <div class="actions"><button class="iconbtn" id="themeBtn" aria-label="تغيير المظهر">☾</button><button class="iconbtn" id="previewBtn" hidden onclick="setPreview(true)" title="عرض الموقع كطالب">👁 كطالب</button><button class="iconbtn" id="adminBtn" hidden onclick="openTeacher()">لوحة المدرس</button><button class="login" id="accountBtn" onclick="openAuth()">حسابي</button></div>
+ <div class="actions"><button class="iconbtn" id="themeBtn" aria-label="تغيير المظهر"><svg class="ic"><use href="#i-moon"/></svg></button><button class="iconbtn" id="previewBtn" hidden onclick="setPreview(true)" title="عرض الموقع كطالب"><svg class="ic"><use href="#i-eye"/></svg> كطالب</button><button class="iconbtn" id="adminBtn" hidden onclick="openTeacher()">لوحة المدرس</button><button class="login" id="accountBtn" onclick="openAuth()">حسابي</button></div>
 </div></header>
 <main class="wrap">
  <div class="hero">
   <div>
-   <span class="eyebrow">✦ تاريخ المرحلة الثانوية</span>
+   <span class="eyebrow">تاريخ المرحلة الثانوية</span>
    <h1>مستقبلك يبدأ<br>من <span>الماجيك</span></h1>
    <p class="lead">ذاكر في أي وقت ومن أي مكان: محاضرات مرتبة، واجب بعد الشرح، امتحانات تعيدها لحد ما تقفلها، ومكان تسأل فيه.</p>
    <div class="ctas"><a class="primary" href="#courses">شوف الكورسات ←</a><button class="secondary" onclick="profile?openStudent():openAuth()">معاك كود؟ فعّله</button></div>
   </div>
-  <div class="hero-art"><span class="spark s1">✦</span><span class="spark s2">✧</span><div class="orbit"><div><strong>MAGIC</strong><small>LEARN • PRACTICE • GROW</small></div></div></div>
+  <div class="hero-art"><span class="spark s1"><svg class="ic"><use href="#i-spark"/></svg></span><span class="spark s2"><svg class="ic"><use href="#i-spark"/></svg></span><div class="orbit"><div><strong>MAGIC</strong><small>LEARN • PRACTICE • GROW</small></div></div></div>
  </div>
  <div id="loadError" class="box" role="alert" hidden><p>ما قدرناش نحمّل البيانات. اتأكد من النت وحاول تاني.</p><button class="secondary" onclick="load()">إعادة المحاولة</button></div>
  <div id="newsList"></div>
@@ -131,10 +139,10 @@ progress{width:100%;height:12px;accent-color:var(--pink)}
  </section>
  <section id="teachers"><div class="section-head"><div><h2>المدرسين</h2><p>اضغط على المدرس عشان تشوف كورساته.</p></div></div><div class="grades" id="teacherList"></div></section>
  <section id="how"><div class="section-head"><div><h2>إزاي تبدأ؟</h2></div></div><div class="steps">
-  <article class="feature"><div class="emoji">1️⃣</div><h3>اعمل حساب</h3><p>باسمك ورقم موبايلك وصفك.</p></article>
-  <article class="feature"><div class="emoji">2️⃣</div><h3>اشترك</h3><p>التحق بالمجاني أو فعّل كود المدفوع.</p></article>
-  <article class="feature"><div class="emoji">3️⃣</div><h3>ذاكر وحل</h3><p>محاضرات، واجب، وامتحانات.</p></article>
-  <article class="feature"><div class="emoji">4️⃣</div><h3>تابع واسأل</h3><p>شوف تقدمك واكتب أسئلتك.</p></article>
+  <article class="feature"><div class="stepno">1</div><h3>اعمل حساب</h3><p>باسمك ورقم موبايلك وصفك.</p></article>
+  <article class="feature"><div class="stepno">2</div><h3>اشترك</h3><p>التحق بالمجاني أو فعّل كود المدفوع.</p></article>
+  <article class="feature"><div class="stepno">3</div><h3>ذاكر وحل</h3><p>محاضرات، واجب، وامتحانات.</p></article>
+  <article class="feature"><div class="stepno">4</div><h3>تابع واسأل</h3><p>شوف تقدمك واكتب أسئلتك.</p></article>
  </div></section>
  <section id="outlets"><div class="section-head"><div><h2>منافذ بيع الأكواد</h2><p>اعرف أقرب مكان ليك.</p></div><select class="search" id="govFilter" onchange="renderOutlets()"></select></div><div class="grades" id="outletList"></div></section>
  <section id="faq"><div class="section-head"><div><h2>أسئلة شائعة</h2></div></div>
@@ -146,9 +154,9 @@ progress{width:100%;height:12px;accent-color:var(--pink)}
   <h1>عن <span>الماجيك</span></h1>
   <p class="lead">الماجيك منصة لمذاكرة تاريخ المرحلة الثانوية أونلاين: محاضرات مرتبة، واجب وامتحانات بتتصحح لوحدها، ومناقشة تسأل فيها.</p>
   <div class="feature-row">
-   <article class="feature"><div class="emoji">🎓</div><h3>للطالب</h3><p>محاضرات، متابعة لتقدمك، واجب وامتحانات، ومراجعة لإجاباتك.</p></article>
-   <article class="feature"><div class="emoji">👨‍🏫</div><h3>للمدرس</h3><p>ترفع محاضراتك، تعمل واجب وامتحانات، وتتابع نتائج طلابك.</p></article>
-   <article class="feature"><div class="emoji">🔑</div><h3>الاشتراك</h3><p>كورسات مجانية، وكورسات مدفوعة بتتفعل بكود من منافذ البيع.</p></article>
+   <article class="feature"><div class="emoji"><svg class="ic"><use href="#i-cap"/></svg></div><h3>للطالب</h3><p>محاضرات، متابعة لتقدمك، واجب وامتحانات، ومراجعة لإجاباتك.</p></article>
+   <article class="feature"><div class="emoji"><svg class="ic"><use href="#i-teacher"/></svg></div><h3>للمدرس</h3><p>ترفع محاضراتك، تعمل واجب وامتحانات، وتتابع نتائج طلابك.</p></article>
+   <article class="feature"><div class="emoji"><svg class="ic"><use href="#i-key"/></svg></div><h3>الاشتراك</h3><p>كورسات مجانية، وكورسات مدفوعة بتتفعل بكود من منافذ البيع.</p></article>
   </div>
   <div class="box" id="join"><h2 style="margin-top:0">مدرس وعايز تنضم للماجيك؟</h2><p class="muted">قدّم طلبك من شاشة الدخول. لو اتقبل، هننشئ لك الحساب ونبعتلك بياناته. لو اترفض، مش هيتعمل حساب.</p>
    <button class="primary" onclick="openTeacherRequest()">قدّم كمدرس</button></div>
@@ -158,7 +166,7 @@ progress{width:100%;height:12px;accent-color:var(--pink)}
 <div id="authModal" class="modal" hidden><div class="modal-card">
  <button class="close" onclick="closeModal('authModal')">×</button>
  <h2>أهلاً بك في الماجيك</h2>
- <div class="chips"><button class="chip on" id="tabLogin" onclick="authTab(false)">دخول</button><button class="chip" id="tabReg" onclick="authTab(true)">حساب جديد</button><button class="chip" id="tabTeacher" onclick="authTab('teacher')">👨‍🏫 طلب مدرس</button></div>
+ <div class="chips"><button class="chip on" id="tabLogin" onclick="authTab(false)">دخول</button><button class="chip" id="tabReg" onclick="authTab(true)">حساب جديد</button><button class="chip" id="tabTeacher" onclick="authTab('teacher')"><svg class="ic"><use href="#i-teacher"/></svg> طلب مدرس</button></div>
  <div id="regFields" hidden><div class="admin-grid"><div><label>الاسم الأول</label><input id="name1" class="field"></div><div><label>الاسم الثاني</label><input id="name2" class="field"></div><div><label>الاسم الثالث</label><input id="name3" class="field"></div><div><label>الاسم الرابع</label><input id="name4" class="field"></div></div><label>رقم موبايل ولي الأمر (الأب)</label><input id="fatherPhone" class="field" inputmode="tel" placeholder="01xxxxxxxxx"><label>الصف</label><select id="authStage" class="field"></select><label>المحافظة</label><select id="authGov" class="field"></select></div>
  <div id="loginPart">
  <label>رقم الموبايل</label><div dir="ltr" style="display:flex;align-items:center;gap:8px;margin:7px 0 14px"><input id="authPhone" class="field" style="margin:0;flex:1;min-width:0" inputmode="tel" placeholder="01xxxxxxxxx"><span class="muted" style="font-weight:700">@almagic.app</span></div>
@@ -180,7 +188,7 @@ progress{width:100%;height:12px;accent-color:var(--pink)}
 <div id="studentModal" class="modal" hidden><div class="modal-card wide">
  <button class="close" onclick="closeModal('studentModal')">×</button>
  <h2>مساحة الطالب</h2><p id="studentWelcome" class="muted"></p>
- <div class="chips"><button class="chip" id="tabCourses" onclick="studentTab(false)">📚 كورساتي</button><button class="chip" id="tabAccount" onclick="studentTab(true)">👤 حسابي</button></div>
+ <div class="chips"><button class="chip" id="tabCourses" onclick="studentTab(false)"><svg class="ic"><use href="#i-book"/></svg> كورساتي</button><button class="chip" id="tabAccount" onclick="studentTab(true)"><svg class="ic"><use href="#i-user"/></svg> حسابي</button></div>
  <div class="box" id="fatherBox" hidden><p><b>لازم تضيف رقم موبايل الأب عشان تكمل.</b></p><div class="row"><input id="fatherAdd" class="field" inputmode="tel" placeholder="رقم موبايل الأب"><button class="primary" onclick="saveFather()">حفظ</button></div></div>
  <div id="coursesPane">
  <div class="row"><input id="codeInput" class="field code" placeholder="MG-XXXXXX"><button class="primary" onclick="redeem()">تفعيل الكود</button></div>
@@ -196,23 +204,23 @@ progress{width:100%;height:12px;accent-color:var(--pink)}
 <div id="teacherModal" class="modal" hidden><div class="modal-card wide">
  <button class="close" onclick="closeModal('teacherModal')">×</button>
  <h2>لوحة التحكم</h2>
- <button class="menu-btn" onclick="toggleMenu(true)">☰ القائمة</button>
+ <button class="menu-btn" onclick="toggleMenu(true)"><svg class="ic"><use href="#i-menu"/></svg> القائمة</button>
  <nav class="panel-nav" id="panelNav" aria-label="أقسام لوحة التحكم" hidden>
   <button onclick="toggleMenu(false)">× اقفل القائمة</button>
-  <button class="adminOnly" data-view="panelHome" onclick="showView('panelHome')">🏠 الرئيسية</button>
-  <button class="adminOnly" data-view="newTeacherView" onclick="showView('newTeacherView')">👨‍🏫 إضافة مدرس</button>
-  <button class="adminOnly" data-view="newCourseView" onclick="showView('newCourseView')">➕ إضافة كورس</button>
-  <button data-view="coursesView" onclick="showView('coursesView')">📚 الكورسات والمحتوى</button>
-  <button data-view="essaysView" onclick="showView('essaysView');renderEssaysAll()">📝 تصحيح المقالي</button>
-  <button data-view="newsView" onclick="showView('newsView')">📣 الإعلانات</button>
-  <button class="adminOnly" data-view="teachersView" onclick="showView('teachersView')">🧑‍🤝‍🧑 المدرسين الحاليين</button>
-  <button class="adminOnly" data-view="newOutletView" onclick="showView('newOutletView')">🏪 إضافة منفذ بيع</button>
-  <button class="adminOnly" data-view="outletsView" onclick="showView('outletsView')">📍 منافذ البيع الحالية</button>
-  <button class="adminOnly" data-view="joinView" onclick="showView('joinView')">📨 طلبات الانضمام</button>
-  <button class="adminOnly" data-view="adminsView" onclick="showView('adminsView')">🛡️ الأدمنز</button>
-  <button class="adminOnly" data-view="passView" onclick="showView('passView')">🔑 تغيير كلمة سر حساب</button>
+  <button class="adminOnly" data-view="panelHome" onclick="showView('panelHome')"><svg class="ic"><use href="#i-home"/></svg> الرئيسية</button>
+  <button class="adminOnly" data-view="newTeacherView" onclick="showView('newTeacherView')"><svg class="ic"><use href="#i-teacher"/></svg> إضافة مدرس</button>
+  <button class="adminOnly" data-view="newCourseView" onclick="showView('newCourseView')"><svg class="ic"><use href="#i-plus"/></svg> إضافة كورس</button>
+  <button data-view="coursesView" onclick="showView('coursesView')"><svg class="ic"><use href="#i-book"/></svg> الكورسات والمحتوى</button>
+  <button data-view="essaysView" onclick="showView('essaysView');renderEssaysAll()"><svg class="ic"><use href="#i-edit"/></svg> تصحيح المقالي</button>
+  <button data-view="newsView" onclick="showView('newsView')"><svg class="ic"><use href="#i-megaphone"/></svg> الإعلانات</button>
+  <button class="adminOnly" data-view="teachersView" onclick="showView('teachersView')"><svg class="ic"><use href="#i-users"/></svg> المدرسين الحاليين</button>
+  <button class="adminOnly" data-view="newOutletView" onclick="showView('newOutletView')"><svg class="ic"><use href="#i-store"/></svg> إضافة منفذ بيع</button>
+  <button class="adminOnly" data-view="outletsView" onclick="showView('outletsView')"><svg class="ic"><use href="#i-pin"/></svg> منافذ البيع الحالية</button>
+  <button class="adminOnly" data-view="joinView" onclick="showView('joinView')"><svg class="ic"><use href="#i-mail"/></svg> طلبات الانضمام</button>
+  <button class="adminOnly" data-view="adminsView" onclick="showView('adminsView')"><svg class="ic"><use href="#i-shield"/></svg> الأدمنز</button>
+  <button class="adminOnly" data-view="passView" onclick="showView('passView')"><svg class="ic"><use href="#i-key"/></svg> تغيير كلمة سر حساب</button>
  </nav>
- <div class="view" id="panelHome" hidden><div class="box" id="summary"></div><div class="box" id="backupBox" hidden><h3 style="margin-top:0">💾 النسخة الاحتياطية</h3><p class="muted">فيها أرقام الطلاب وأولياء الأمور، فاحفظها في مكان خاص. نزّلها مرة كل أسبوع.</p><button class="secondary" onclick="downloadBackup()">تنزيل نسخة دلوقتي</button></div></div>
+ <div class="view" id="panelHome" hidden><div class="box" id="summary"></div><div class="box" id="backupBox" hidden><h3 style="margin-top:0"><svg class="ic"><use href="#i-save"/></svg> النسخة الاحتياطية</h3><p class="muted">فيها أرقام الطلاب وأولياء الأمور، فاحفظها في مكان خاص. نزّلها مرة كل أسبوع.</p><button class="secondary" onclick="downloadBackup()">تنزيل نسخة دلوقتي</button></div></div>
  <div class="view" id="newTeacherView" hidden><h3>إضافة مدرس</h3><div class="row"><input id="tName" class="field" placeholder="اسم المدرس"><input id="tBio" class="field" placeholder="نبذة قصيرة"><input id="tPhone" class="field" placeholder="موبايل حسابه (اختياري)"><button class="secondary" onclick="addTeacher()">إضافة</button></div></div>
  <div class="view" id="newCourseView" hidden><h3>إضافة كورس</h3><div class="admin-grid">
   <div><label>اسم الكورس</label><input id="newTitle" class="field" placeholder="مثال: الشهر الأول"></div>
@@ -257,7 +265,7 @@ progress{width:100%;height:12px;accent-color:var(--pink)}
  <p class="limit">أقصى حجم للفيديو الواحد: 50 ميجابايت. المساحة الكلية لكل الفيديوهات: 1 جيجابايت.</p>
  <input id="lessonFile" class="field" type="file" accept="video/mp4,video/webm" multiple onchange="checkFiles()"><p id="videoNote" class="limit" hidden></p><progress id="uploadBar" max="100" value="0" hidden></progress>
  <button class="primary" onclick="addLesson()">+ إضافة المحاضرة</button><button class="secondary" id="saveAllBtn" hidden onclick="saveAllVideos()">⬇ حفظ كل فيديوهات الكورس</button><div id="lessonAdminList"></div>
- <div class="box"><h3>⏱️ وقت ومواعيد الامتحان</h3>
+ <div class="box"><h3>⏱ وقت ومواعيد الامتحان</h3>
   <p class="muted">سيب أي خانة فاضية لو مش عايز تحددها. المواعيد بتوقيت جهازك.</p>
   <label>مدة الامتحان بالدقايق<input id="xMinutes" class="field" inputmode="numeric" placeholder="مثال: 30"></label>
   <label>يفتح يوم<input id="xOpens" class="field" type="datetime-local"></label>
@@ -270,11 +278,11 @@ progress{width:100%;height:12px;accent-color:var(--pink)}
   <button class="secondary" onclick="addBlock()">+ سؤال كمان</button> <button class="primary" onclick="saveQuestions()">حفظ كل الأسئلة</button>
   <div id="qList"></div></div>
  <div class="box"><h3>نتائج الطلاب</h3><button class="secondary" onclick="exportReport()">تنزيل النتائج (Excel)</button><div id="reportList"></div></div>
- <div class="box"><h3>📝 تصحيح المقالي</h3><div id="essayList"></div></div>
+ <div class="box"><h3><svg class="ic"><use href="#i-edit"/></svg> تصحيح المقالي</h3><div id="essayList"></div></div>
  <div class="box"><h3>مناقشة الطلاب</h3><div id="postAdminList"></div><div class="row"><input id="replyText" class="field" maxlength="1000" placeholder="اكتب ردك"><button class="secondary" onclick="reply()">رد</button></div></div>
  <div class="box adminOnly"><h3>أكواد الاشتراك</h3><div class="row"><select id="codeCount" class="field"><option>5</option><option>20</option><option>50</option><option>100</option></select><button class="secondary" onclick="makeCodes()">توليد أكواد</button></div> <button class="secondary" onclick="copyCodes()">نسخ الأكواد المتاحة</button> <button class="secondary" onclick="printCodes()">طباعة كروت الأكواد</button><div id="codeList"></div></div>
 </div></div>
-<footer><div class="wrap footer-inner"><span><b>AL MAGIC</b> — منصتك في تاريخ الثانوية</span><span>© 2026 AL MAGIC · v0.296</span></div></footer>
+<footer><div class="wrap footer-inner"><span><b>AL MAGIC</b> — منصتك في تاريخ الثانوية</span><span>© 2026 AL MAGIC · v0.297</span></div></footer>
 <div id="previewBar" class="preview-bar" hidden><span>بتشوف الموقع كطالب — حل الواجب والامتحان تجربة بتتمسح بعد 10 دقايق</span><button class="secondary" onclick="setPreview(false)">رجوع للأدمن</button></div>
 <div id="printArea"></div>
 <script>
@@ -347,8 +355,8 @@ async function loadData(){
  renderTeachers();renderCourses();renderOutlets();
  news=await get('announcements','&order=id.desc&limit=50').catch(()=>[]);renderNews();
 }
-$('themeBtn').onclick=()=>{const d=document.body.dataset.theme==='dark';document.body.dataset.theme=d?'light':'dark';$('themeBtn').textContent=d?'☾':'☀';store.set('theme',d?'light':'dark')};
-if(store.get('theme')==='dark'){document.body.dataset.theme='dark';$('themeBtn').textContent='☀'}
+$('themeBtn').onclick=()=>{const d=document.body.dataset.theme==='dark';document.body.dataset.theme=d?'light':'dark';$('themeBtn').innerHTML=d?'<svg class="ic"><use href="#i-moon"/></svg>':'<svg class="ic"><use href="#i-sun"/></svg>';store.set('theme',d?'light':'dark')};
+if(store.get('theme')==='dark'){document.body.dataset.theme='dark';$('themeBtn').innerHTML='<svg class="ic"><use href="#i-sun"/></svg>'}
 const opts=a=>a.map(x=>`<option>${x}</option>`).join('');
 $('authStage').innerHTML=$('newStage').innerHTML=$('eStage').innerHTML=stageOpts;
 $('authGov').innerHTML=$('oGov').innerHTML=opts(GOVS);
@@ -370,12 +378,12 @@ const canOpen=id=>preview||mine.includes(id);
 const bypassed=new Set();
 const unlocked=id=>preview?bypassed.has(id):mine.includes(id);
 function toggleBypass(id){bypassed.has(id)?bypassed.delete(id):bypassed.add(id);return openCourse(id)}
-const bypassBar=id=>preview?`<div class="box"><p class="muted">${bypassed.has(id)?'بتشوف الكورس كطالب مشترك.':'بتشوف الكورس كطالب مش مشترك.'}</p><button class="secondary" onclick="toggleBypass(${id})">${bypassed.has(id)?'🔒 Unbypass':'🔓 Bypass'}</button></div>`:'';
+const bypassBar=id=>preview?`<div class="box"><p class="muted">${bypassed.has(id)?'بتشوف الكورس كطالب مشترك.':'بتشوف الكورس كطالب مش مشترك.'}</p><button class="secondary" onclick="toggleBypass(${id})">${bypassed.has(id)?'<svg class="ic"><use href="#i-lock"/></svg> Unbypass':'<svg class="ic"><use href="#i-unlock"/></svg> Bypass'}</button></div>`:'';
 async function showLocked(c){
  clearInterval(examClock);
  const n=await rpc('course_counts',{c:c.id});
  $('lessonArea').dataset.course='';
- $('lessonArea').innerHTML=`<h2>${esc(c.title)}</h2>${bypassBar(c.id)}<div class="box"><p>🔒 المحتوى بيتفتح للمشتركين بس.</p><p>📹 محاضرات: <b>${n.lessons}</b></p><p>📝 أسئلة الواجب: <b>${n.hw}</b></p><p>🧪 أسئلة الامتحان: <b>${n.exam}</b></p>${price(c)==='مجاني'?'':`<p class="muted">اكتب كود الاشتراك في الخانة اللي فوق وفعّله عشان تفتح الكورس. (${price(c)})</p>`}</div>`;
+ $('lessonArea').innerHTML=`<h2>${esc(c.title)}</h2>${bypassBar(c.id)}<div class="box"><p><svg class="ic"><use href="#i-lock"/></svg> المحتوى بيتفتح للمشتركين بس.</p><p><svg class="ic"><use href="#i-video"/></svg> محاضرات: <b>${n.lessons}</b></p><p><svg class="ic"><use href="#i-edit"/></svg> أسئلة الواجب: <b>${n.hw}</b></p><p><svg class="ic"><use href="#i-flask"/></svg> أسئلة الامتحان: <b>${n.exam}</b></p>${price(c)==='مجاني'?'':`<p class="muted">اكتب كود الاشتراك في الخانة اللي فوق وفعّله عشان تفتح الكورس. (${price(c)})</p>`}</div>`;
 }
 const blocked=()=>{if(preview)alert('أنت في وضع المعاينة، مفيش حاجة بتتسجل.');return preview};
 function setStage(i){stageFilter=i<0?'':STAGES[i];renderCourses()}
@@ -384,7 +392,7 @@ function renderCourses(){
  $('chips').innerHTML=['الكل',...STAGES].map((s,i)=>`<button class="chip ${(i?s:'')===stageFilter?'on':''}" onclick="setStage(${i-1})">${i?stageName(s):s}</button>`).join('')+(teacherFilter?`<button class="chip on" onclick="teacherFilter=0;renderCourses()">${esc(tname(teacherFilter))} ×</button>`:'');
  const q=val('search');
  const list=courses.filter(c=>(!stageFilter||c.stage===stageFilter)&&(!teacherFilter||c.teacher_id===teacherFilter)&&norm(c.title+' '+tname(c.teacher_id)+' '+c.stage).includes(norm(q)));
- $('courseList').innerHTML=list.map(c=>`<article class="grade">${isAdmin()&&!preview?`<button class="edit-course" onclick="editCourse(${c.id})">✎ تعديل الكورس</button>`:''}<span class="num">${stageName(c.stage)} · ${esc(tname(c.teacher_id))}</span><h3>${esc(c.title)}</h3><p>${esc(c.description)}</p><span class="tag">${price(c)}</span><button class="primary" onclick="enroll(${c.id})">${canOpen(c.id)?'ادخل الكورس':'اشترك الآن'}</button></article>`).join('')||empty('مفيش كورسات مطابقة.');
+ $('courseList').innerHTML=list.map(c=>`<article class="grade">${isAdmin()&&!preview?`<button class="edit-course" onclick="editCourse(${c.id})"><svg class="ic"><use href="#i-edit"/></svg> تعديل الكورس</button>`:''}<span class="num">${stageName(c.stage)} · ${esc(tname(c.teacher_id))}</span><h3>${esc(c.title)}</h3><p>${esc(c.description)}</p><span class="tag">${price(c)}</span><button class="primary" onclick="enroll(${c.id})">${canOpen(c.id)?'ادخل الكورس':'اشترك الآن'}</button></article>`).join('')||empty('مفيش كورسات مطابقة.');
 }
 function renderTeachers(){
  $('teacherList').innerHTML=teachers.map(t=>`<article class="grade"><div class="avatar">${esc(t.name[0])}</div><h3>${esc(t.name)}</h3><p>${esc(t.bio)}</p><button class="secondary" onclick="setTeacher(${t.id})">كورسات المدرس</button></article>`).join('')||empty('المدرسين هيتضافوا قريب.');
@@ -446,7 +454,7 @@ function studentTab(account){
  if(account)renderAccount();
 }
 function renderAccount(){
- const roles={student:'طالب',teacher:'مدرس',admin:isHead()?'الأدمن الرئيسي 👑':'أدمن'};
+ const roles={student:'طالب',teacher:'مدرس',admin:isHead()?'الأدمن الرئيسي':'أدمن'};
  const rows=[['الاسم',profile.full_name],['رقم الموبايل',profile.phone],['موبايل الأب',profile.father_phone],['الصف',stageName(profile.stage)],['المحافظة',profile.gov],['نوع الحساب',roles[profile.role]]];
  $('accountInfo').innerHTML=rows.filter(x=>x[1]).map(([k,v])=>`<div class="course-line"><span class="muted">${k}</span><b><bdi>${esc(v)}</bdi></b></div>`).join('');
 }
@@ -508,7 +516,7 @@ const ruler=(id,max,v,r,i)=>{
 function rulerSet(el,v){el.dataset.v=v;el.querySelectorAll('.rt').forEach(t=>{const x=+t.dataset.v;t.classList.toggle('on',x<=v);t.classList.toggle('sel',x===v)})}
 function rulerStep(b,d){const el=b.closest('.ruler');rulerSet(el,Math.min(+el.dataset.max,Math.max(0,+el.dataset.v+d)))}
 function rulerPick(t){const el=t.closest('.ruler');rulerSet(el,+t.dataset.v);gradeEssay(+el.dataset.r,+el.dataset.i,el.id.replace(/\d+_\d+$/,''))}
-const review=x=>x?.details?`<details><summary>راجع آخر محاولة</summary>${x.details.map((d,i)=>`<p class="pre">${d.essay?(d.mark==null?'⏳':`📝 ${fmt(d.mark)}/${d.max??5}`):d.ok?`✅ ${d.points??1}/${d.points??1}`:`❌ 0/${d.points??1}`} ${i+1}. ${esc(d.q)}<br><span class="muted">إجابتك: ${esc(d.chosen??'—')}</span>${d.essay&&d.mark!=null?ruler('rv'+i,d.max??5,d.mark):''}</p>`).join('')}</details>`:'';
+const review=x=>x?.details?`<details><summary>راجع آخر محاولة</summary>${x.details.map((d,i)=>`<p class="pre">${d.essay?(d.mark==null?'<svg class="ic"><use href="#i-hourglass"/></svg>':`<svg class="ic"><use href="#i-edit"/></svg> ${fmt(d.mark)}/${d.max??5}`):d.ok?`<svg class="ic"><use href="#i-ok"/></svg> ${d.points??1}/${d.points??1}`:`<svg class="ic"><use href="#i-no"/></svg> 0/${d.points??1}`} ${i+1}. ${esc(d.q)}<br><span class="muted">إجابتك: ${esc(d.chosen??'—')}</span>${d.essay&&d.mark!=null?ruler('rv'+i,d.max??5,d.mark):''}</p>`).join('')}</details>`:'';
 const questions=(list,type)=>list.map((x,i)=>`<fieldset class="box"><legend>${i+1}. ${esc(x.q)} <span class="tag">${x.points??1} درجة</span></legend>${x.options.length?x.options.map((o,j)=>`<label class="opt"><input type="radio" name="${type}${i}" value="${j}"> ${esc(o)}</label>`).join(''):`<textarea class="field" name="${type}${i}" maxlength="3000" placeholder="اكتب إجابتك (مقالي)"></textarea>`}</fieldset>`).join('');
 const revealed=new Set(); // "رقم الكورس:النوع" اللي الطالب فتحه
 const isRevealed=(id,type)=>revealed.has(id+':'+type);
@@ -518,7 +526,7 @@ const startButton=(type,label,count)=>`<p class="muted">${count} سؤال</p><bu
 // إعادة رسم الصفحة ما تمسحش الإجابات اللي لسه ما اتسلمتش
 const readDraft=()=>[...$('lessonArea').querySelectorAll('input[type=radio]:checked,textarea[name]')].map(e=>[e.name,e.type==='radio'?e.value:null,e.value]);
 function writeDraft(draft){for(const [name,radio,text] of draft){const e=$('lessonArea').querySelector(`[name="${name}"]`+(radio!==null?`[value="${radio}"]`:''));if(!e)continue;if(radio!==null)e.checked=true;else e.value=text}}
-const waiting=x=>x?.details?.some(d=>d.essay&&d.mark==null)?'<p class="muted">⏳ المقالي لسه ما اتصححش، الدرجة هتزيد بعد التصحيح.</p>':'';
+const waiting=x=>x?.details?.some(d=>d.essay&&d.mark==null)?'<p class="muted"><svg class="ic"><use href="#i-hourglass"/></svg> المقالي لسه ما اتصححش، الدرجة هتزيد بعد التصحيح.</p>':'';
 async function openCourse(id){
  const c=findCourse(id);if(!c)return;if(needsFather())return alert('ضيف رقم موبايل الأب الأول.');opened=id;
  if(!unlocked(id))return showLocked(c);
@@ -594,7 +602,7 @@ async function renderAdmin(){
   $('backupBox').hidden=!isHead();
   const [req,users,subs,codes]=await Promise.all([get('join_requests','&order=id.desc'),get('profiles','&role=eq.student'),get('enrollments'),get('codes')]);
   $('summary').textContent=`الطلاب: ${users.length} · الاشتراكات: ${subs.length} · الأكواد المستخدمة: ${codes.filter(c=>c.used_by).length} من ${codes.length}`;
-  $('joinList').innerHTML=req.map(j=>`<div class="course-line"><span style="flex-basis:100%"><b>${esc(j.name)}</b> — <span class="code">${esc(j.phone)}</span>${j.skills?`<br><span class="muted">المهارات:</span> ${esc(j.skills)}`:''}${j.offer?`<br><span class="muted">هيقدم:</span> ${esc(j.offer)}`:''}</span><button onclick="approveTeacher(${j.id})">✅ قبول وإنشاء حساب</button><button onclick="rejectTeacher(${j.id})">❌ رفض</button></div>`).join('')||empty('لا توجد طلبات.');
+  $('joinList').innerHTML=req.map(j=>`<div class="course-line"><span style="flex-basis:100%"><b>${esc(j.name)}</b> — <span class="code">${esc(j.phone)}</span>${j.skills?`<br><span class="muted">المهارات:</span> ${esc(j.skills)}`:''}${j.offer?`<br><span class="muted">هيقدم:</span> ${esc(j.offer)}`:''}</span><button onclick="approveTeacher(${j.id})"><svg class="ic"><use href="#i-ok"/></svg> قبول وإنشاء حساب</button><button onclick="rejectTeacher(${j.id})"><svg class="ic"><use href="#i-no"/></svg> رفض</button></div>`).join('')||empty('لا توجد طلبات.');
  }
 }
 async function addTeacher(){
@@ -647,7 +655,7 @@ function startClock(seconds,course){
   const box=$('examTimer');
   if(!box||opened!==course)return clearInterval(examClock);
   const left=Math.max(0,Math.round((end-Date.now())/1000));
-  box.textContent=`⏱️ الوقت الباقي ${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;
+  box.textContent=`⏱ الوقت الباقي ${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;
   if(!left){clearInterval(examClock);submitTest('exam',true)}
  };
  examClock=setInterval(tick,1000);tick();
@@ -848,7 +856,7 @@ async function moveLesson(id,step){
 async function renderAdmins(){
  const list=await get('profiles','&role=eq.admin&order=is_head.desc,full_name');
  $('adminForm').hidden=!isHead();
- $('adminList').innerHTML=list.map(a=>`<div class="course-line"><span><b>${esc(a.full_name)}</b> — <span class="code">${esc(a.phone)}</span></span>${a.is_head?'<span class="tag">👑 الأدمن الرئيسي</span>':isHead()?`<button onclick="removeAdmin('${a.id}')">شيل الصلاحية</button>`:'<span class="tag">أدمن</span>'}</div>`).join('');
+ $('adminList').innerHTML=list.map(a=>`<div class="course-line"><span><b>${esc(a.full_name)}</b> — <span class="code">${esc(a.phone)}</span></span>${a.is_head?'<span class="tag"><svg class="ic"><use href="#i-crown"/></svg> الأدمن الرئيسي</span>':isHead()?`<button onclick="removeAdmin('${a.id}')">شيل الصلاحية</button>`:'<span class="tag">أدمن</span>'}</div>`).join('');
 }
 async function setRole(id,role){
  const d=await api('/rest/v1/profiles?id=eq.'+id,{method:'PATCH',prefer:'return=representation',body:{role}});
@@ -870,7 +878,7 @@ async function removeAdmin(id){
 const newsFor=n=>n.course_id?findCourse(n.course_id)?.title||'':'كل الناس';
 function renderNews(){
  // الأدمن في وضع المعاينة يشوف كل الإعلانات، والطالب بيوصله اللي يخصه بس من قاعدة البيانات
- $('newsList').innerHTML=news.slice(0,3).map(n=>`<div class="news">📣 ${n.course_id?`<b>${esc(newsFor(n))}:</b> `:''}${esc(n.body)}</div>`).join('');
+ $('newsList').innerHTML=news.slice(0,3).map(n=>`<div class="news"><svg class="ic"><use href="#i-megaphone"/></svg> ${n.course_id?`<b>${esc(newsFor(n))}:</b> `:''}${esc(n.body)}</div>`).join('');
 }
 function renderNewsAdmin(){
  const own=courses.filter(manages);
