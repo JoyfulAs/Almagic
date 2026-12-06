@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#121212">
-<title>AL MAGIC v0.293 | الماجيك - تاريخ الثانوية</title>
+<title>AL MAGIC v0.294 | الماجيك - تاريخ الثانوية</title>
 <meta name="description" content="الماجيك: كورسات تاريخ المرحلة الثانوية، محاضرات وواجبات وامتحانات.">
 <meta property="og:title" content="AL MAGIC | الماجيك - تاريخ الثانوية">
 <meta property="og:description" content="محاضرات وواجبات وامتحانات تاريخ المرحلة الثانوية.">
@@ -74,6 +74,24 @@ textarea.field{min-height:90px;resize:vertical}
 .edit-course{display:block;margin-bottom:12px;border:1px dashed var(--pink);background:var(--bg);color:var(--pink);border-radius:10px;padding:7px 12px;cursor:pointer;font:inherit;font-weight:800;position:relative;z-index:1}
 .news{border:1px solid var(--pink);background:color-mix(in srgb,var(--pink) 7%,var(--bg));border-radius:14px;padding:12px 16px;margin-top:10px;white-space:pre-wrap}
 .pre{white-space:pre-wrap}
+.stepper{display:inline-flex;align-items:center;gap:0;border:3px solid #000;border-radius:12px;background:#ffd6d6;color:#000;overflow:hidden;direction:ltr;font-weight:900}
+.stepper button{background:#fff;color:#000;border:0;border-radius:0;width:44px;height:42px;font-size:24px;font-weight:900;cursor:pointer;padding:0}
+.stepper button:first-child{border-inline-end:3px solid #000}.stepper button:last-child{border-inline-start:3px solid #000}
+.stepper output{min-width:54px;text-align:center;font-size:20px;color:#000}
+.qpts{display:flex;align-items:center;gap:10px;margin:8px 0;font-weight:800}
+.ruler{display:flex;align-items:stretch;gap:6px;border:3px solid #000;border-radius:14px;padding:8px;color:#000;direction:ltr;margin:8px 0;max-width:100%}
+.ruler.red{background:#ffd6d6}.ruler.green{background:#c9f2cf}
+.ruler .rb{flex:none;width:42px;border:3px solid #000;border-radius:50%;background:#fff;color:#000;font-size:24px;font-weight:900;padding:0;align-self:center;height:42px;cursor:pointer}
+.ruler .rticks{display:flex;flex:1;overflow-x:auto;padding-top:2px}
+.ruler .rt{flex:1 0 46px;background:none;border:0;border-radius:0;color:#000;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;font-weight:900;font-size:18px}
+.ruler .rt i{display:block;width:100%;height:30px;position:relative}
+.ruler .rt i::before{content:"";position:absolute;left:0;right:0;top:50%;height:4px;background:#000;opacity:.25}
+.ruler .rt i::after{content:"";position:absolute;left:50%;top:2px;bottom:2px;width:4px;margin-left:-2px;background:#000}
+.ruler .rt.on i::before{opacity:1}
+.ruler .rt span{padding:1px 8px;border-radius:8px}
+.ruler .rt.sel span{background:#000;color:#fff}
+.ruler .rt:first-child i::before{left:50%}.ruler .rt:last-child i::before{right:50%}
+.ruler.ro .rt,.ruler.ro .rb{cursor:default}
 </style>
 </head>
 <body data-theme="light">
@@ -235,7 +253,7 @@ textarea.field{min-height:90px;resize:vertical}
   <button class="secondary" onclick="saveExamSettings()">حفظ المواعيد</button></div>
  <div class="box"><h3>إضافة واجب أو امتحان</h3>
   <label>النوع</label><select id="qType" class="field"><option value="hw">واجب</option><option value="exam">امتحان</option></select>
-  <p class="muted">اكتب مجموعة أسئلة واحفظهم مرة واحدة. سؤال الاختيار لازم له 4 اختيارات (درجة واحدة)، والمقالي اختياري (5 درجات وإنت اللي بتصححه).</p>
+  <p class="muted">اكتب مجموعة أسئلة واحفظهم مرة واحدة. سؤال الاختيار لازم له 4 اختيارات (درجته الافتراضية 1)، والمقالي اختياري (درجته الافتراضية 2 وإنت اللي بتصححه). غيّر درجة أي سؤال بزرار + و −.</p>
   <div id="qBlocks"></div>
   <button class="secondary" onclick="addBlock()">+ سؤال كمان</button> <button class="primary" onclick="saveQuestions()">حفظ كل الأسئلة</button>
   <div id="qList"></div></div>
@@ -244,7 +262,7 @@ textarea.field{min-height:90px;resize:vertical}
  <div class="box"><h3>مناقشة الطلاب</h3><div id="postAdminList"></div><div class="row"><input id="replyText" class="field" maxlength="1000" placeholder="اكتب ردك"><button class="secondary" onclick="reply()">رد</button></div></div>
  <div class="box adminOnly"><h3>أكواد الاشتراك</h3><div class="row"><select id="codeCount" class="field"><option>5</option><option>20</option><option>50</option><option>100</option></select><button class="secondary" onclick="makeCodes()">توليد أكواد</button></div> <button class="secondary" onclick="copyCodes()">نسخ الأكواد المتاحة</button> <button class="secondary" onclick="printCodes()">طباعة كروت الأكواد</button><div id="codeList"></div></div>
 </div></div>
-<footer><div class="wrap footer-inner"><span><b>AL MAGIC</b> — منصتك في تاريخ الثانوية</span><span>© 2026 AL MAGIC · v0.293</span></div></footer>
+<footer><div class="wrap footer-inner"><span><b>AL MAGIC</b> — منصتك في تاريخ الثانوية</span><span>© 2026 AL MAGIC · v0.294</span></div></footer>
 <div id="previewBar" class="preview-bar" hidden><span>بتشوف الموقع كطالب — مفيش حاجة بتتسجل</span><button class="secondary" onclick="setPreview(false)">رجوع للأدمن</button></div>
 <div id="printArea"></div>
 <script>
@@ -468,8 +486,18 @@ async function redeem(){
  try{id=await rpc('redeem_code',{k:val('codeInput')})}catch(e){return alert(e.message==='already enrolled'?'أنت مشترك بالفعل.':'الكود غير صحيح أو مستخدم.')}
  $('codeInput').value='';await load();renderMine();await openCourse(id);alert('تم تفعيل الكورس.');
 }
-const review=x=>x?.details?`<details><summary>راجع آخر محاولة</summary>${x.details.map((d,i)=>`<p class="pre">${d.essay?(d.mark==null?'⏳':`📝 ${d.mark}/5`):d.ok?'✅':'❌'} ${i+1}. ${esc(d.q)}<br><span class="muted">إجابتك: ${esc(d.chosen??'—')}</span></p>`).join('')}</details>`:'';
-const questions=(list,type)=>list.map((x,i)=>`<fieldset class="box"><legend>${i+1}. ${esc(x.q)}</legend>${x.options.length?x.options.map((o,j)=>`<label class="opt"><input type="radio" name="${type}${i}" value="${j}"> ${esc(o)}</label>`).join(''):`<textarea class="field" name="${type}${i}" maxlength="3000" placeholder="اكتب إجابتك (مقالي - من 5 درجات)"></textarea>`}</fieldset>`).join('');
+const fmt=n=>Number.isInteger(+n)?String(+n):(+n).toFixed(1);
+// شريط الدرجة: من 0 لحد الدرجة الكاملة، كل 0.5. التصحيح أحمر دايمًا، وبعد الحفظ أخضر لو أكتر من 50%.
+const ruler=(id,max,v,r,i)=>{
+ const edit=r!=null,cls=edit||max<=0||v/max<=.5?'red':'green',n=Math.round(max*2);
+ return `<div class="ruler ${cls}${edit?'':' ro'}" dir="ltr" id="${id}" data-max="${max}" data-v="${v}"${edit?` data-r="${r}" data-i="${i}"`:''}>`+(edit?`<button type="button" class="rb" onclick="rulerStep(this,-.5)">−</button>`:'')+
+  `<div class="rticks">`+Array.from({length:n+1},(_,k)=>`<button type="button" class="rt${k/2<=v?' on':''}${k/2===+v?' sel':''}" data-v="${k/2}"${edit?` onclick="rulerPick(this)"`:' tabindex="-1"'}><span>${fmt(k/2)}</span><i></i></button>`).join('')+`</div>`+(edit?`<button type="button" class="rb" onclick="rulerStep(this,.5)">+</button>`:'')+`</div>`;
+};
+function rulerSet(el,v){el.dataset.v=v;el.querySelectorAll('.rt').forEach(t=>{const x=+t.dataset.v;t.classList.toggle('on',x<=v);t.classList.toggle('sel',x===v)})}
+function rulerStep(b,d){const el=b.closest('.ruler');rulerSet(el,Math.min(+el.dataset.max,Math.max(0,+el.dataset.v+d)))}
+function rulerPick(t){const el=t.closest('.ruler');rulerSet(el,+t.dataset.v);gradeEssay(+el.dataset.r,+el.dataset.i,el.id.replace(/\d+_\d+$/,''))}
+const review=x=>x?.details?`<details><summary>راجع آخر محاولة</summary>${x.details.map((d,i)=>`<p class="pre">${d.essay?(d.mark==null?'⏳':`📝 ${fmt(d.mark)}/${d.max??5}`):d.ok?`✅ ${d.points??1}/${d.points??1}`:`❌ 0/${d.points??1}`} ${i+1}. ${esc(d.q)}<br><span class="muted">إجابتك: ${esc(d.chosen??'—')}</span>${d.essay&&d.mark!=null?ruler('rv'+i,d.max??5,d.mark):''}</p>`).join('')}</details>`:'';
+const questions=(list,type)=>list.map((x,i)=>`<fieldset class="box"><legend>${i+1}. ${esc(x.q)} <span class="tag">${x.points??1} درجة</span></legend>${x.options.length?x.options.map((o,j)=>`<label class="opt"><input type="radio" name="${type}${i}" value="${j}"> ${esc(o)}</label>`).join(''):`<textarea class="field" name="${type}${i}" maxlength="3000" placeholder="اكتب إجابتك (مقالي)"></textarea>`}</fieldset>`).join('');
 const revealed=new Set(); // "رقم الكورس:النوع" اللي الطالب فتحه
 const isRevealed=(id,type)=>revealed.has(id+':'+type);
 function reveal(type){revealed.add(opened+':'+type);return openCourse(opened).then(()=>$(type+'Area')?.scrollIntoView())}
@@ -490,8 +518,8 @@ async function openCourse(id){
  const draft=$('lessonArea').dataset.course===String(id)?readDraft():[];
  $('lessonArea').dataset.course=id;
  $('lessonArea').innerHTML=`<h2>${esc(c.title)}</h2>${bypassBar(id)}<p class="muted">إنجازك ${pct}%</p><progress max="100" value="${pct}"></progress><h3>المحاضرات</h3>`+
- (lessons.map((l,i)=>`<div class="course-line"><span>${i+1}. ${esc(l.title)}</span><span>${l.video_path?`<button onclick="watchUpload(${l.id})">▶ الفيديو</button> `:''}${embedUrl(l.url)&&!l.video_path?`<button onclick="play(${l.id})">▶ مشاهدة</button> `:/^https?:\/\//i.test(l.url)?`<a class="tag" target="_blank" rel="noopener" href="${esc(l.url)}">فتح الرابط</a> `:''}<button onclick="toggleDone(${l.id})">${done.includes(l.id)?'تم ✓':'علّم كمكتمل'}</button></span></div>`+(embedUrl(l.url)||l.video_path?`<div id="video${l.id}" data-url="${esc(l.url)}" data-path="${esc(l.video_path||'')}"></div>`:'')).join('')||empty('لسه مفيش محاضرات.'))+
- '<h3>الواجب (محاولة واحدة)</h3>'+(hw?`<p>سلّمت الواجب: <b>${hw.score} من ${hw.total}</b></p>`+waiting(hw)+review(hw):hwQ.length?(isRevealed(id,'hw')?testBody(hwQ,'hw','تسليم الواجب'):startButton('hw','ابدأ الواجب',hwQ.length)):empty('مفيش واجب لسه.'))+
+ (lessons.map((l,i)=>`<div class="course-line"><span>${i+1}. ${esc(l.title)}</span><span>${l.video_path?`<button onclick="watchUpload(${l.id})">▶ الفيديو</button> `:''}${embedUrl(l.url)&&!l.video_path?`<button onclick="play(${l.id})">▶ مشاهدة</button> `:/^https?:\/\//i.test(l.url)?`<a class="tag" target="_blank" rel="noopener" href="${esc(l.url)}">فتح الرابط</a> `:''}<button onclick="toggleDone(${l.id})">${done.includes(l.id)?'خلصت الفيديو ✓':'خلصت الفيديو'}</button></span></div>`+(embedUrl(l.url)||l.video_path?`<div id="video${l.id}" data-url="${esc(l.url)}" data-path="${esc(l.video_path||'')}"></div>`:'')).join('')||empty('لسه مفيش محاضرات.'))+
+ '<h3>الواجب (محاولة واحدة)</h3>'+(hw?`<p>سلّمت الواجب: <b>${fmt(hw.score)} من ${fmt(hw.total)}</b></p>`+waiting(hw)+review(hw):hwQ.length?(isRevealed(id,'hw')?testBody(hwQ,'hw','تسليم الواجب'):startButton('hw','ابدأ الواجب',hwQ.length)):empty('مفيش واجب لسه.'))+
  '<h3>الامتحان</h3>'+examSection(c,exam,examQ,tries)+
  '<h3>المناقشة</h3>'+posts.map(p=>`<div class="course-line"><span><b>${esc(p.author)}:</b> ${esc(p.body)}</span>${isAdmin()&&!preview?`<button onclick="deletePost(${p.id})">حذف</button>`:''}</div>`).join('')+`<div class="row"><input id="postText" class="field" maxlength="1000" placeholder="اكتب سؤالك"><button class="secondary" onclick="addPost()">نشر</button></div>`;
  writeDraft(draft);
@@ -619,7 +647,7 @@ async function startExam(){
  await rpc('start_exam',{c:opened});await openCourse(opened);$('examTimer')?.scrollIntoView();
 }
 function examSection(c,x,list,tries){
- const best=tries.length?`<p class="muted">أعلى درجة: ${Math.max(...tries.map(r=>r.score))} · محاولاتك: ${[...tries].sort((a,b)=>a.id-b.id).map(r=>`<bdi>${r.score}/${r.total}</bdi>`).join('، ')}</p>`:'';
+ const best=tries.length?`<p class="muted">أعلى درجة: ${fmt(Math.max(...tries.map(r=>r.score)))} · محاولاتك: ${[...tries].sort((a,b)=>a.id-b.id).map(r=>`<bdi>${fmt(r.score)}/${fmt(r.total)}</bdi>`).join('، ')}</p>`:'';
  const past=best+(tries.some(waiting)?waiting(tries.find(waiting)):'')+review([...tries].sort((a,b)=>b.id-a.id)[0]);
  const dates=x.closes&&x.state!=='closed'?`<p class="muted">الامتحان بيقفل ${when(x.closes)}</p>`:'';
  if(x.state==='early')return past+empty('الامتحان هيفتح '+when(x.opens));
@@ -636,7 +664,7 @@ async function renderContent(){
  const [lessons,qs,posts,codes]=await Promise.all([get('lessons','&order=position,id&course_id=eq.'+editing),get('questions',q),get('posts',q),isAdmin()?get('codes','&course_id=eq.'+editing):[]]);
  adminLessons=lessons;$('saveAllBtn').hidden=!lessons.some(l=>l.video_path);
  $('lessonAdminList').innerHTML=lessons.map((l,i)=>`<div class="course-line"><span>${i+1}. ${esc(l.title)}</span><span>${i?`<button aria-label="لفوق" onclick="moveLesson(${l.id},-1)">▲</button> `:''}${i<lessons.length-1?`<button aria-label="لتحت" onclick="moveLesson(${l.id},1)">▼</button> `:''}${l.video_path?`<button onclick="saveVideo(${l.id})">⬇ حفظ</button> `:''}<button onclick="editLesson(${l.id})">تعديل</button> <button onclick="delItem('lessons',${l.id})">حذف</button></span></div>`).join('')||empty('لا توجد محاضرات.');
- $('qList').innerHTML=qs.map(x=>`<div class="course-line"><span>${x.kind==='hw'?'واجب':'امتحان'}${x.options.length?'':' (مقالي)'}: ${esc(x.q)}</span><span><button onclick="editQuestion(${x.id})">تعديل</button> <button onclick="delItem('questions',${x.id})">حذف</button></span></div>`).join('');
+ $('qList').innerHTML=qs.map(x=>`<div class="course-line"><span>${x.kind==='hw'?'واجب':'امتحان'}${x.options.length?'':' (مقالي)'} · ${x.points??1} درجة: ${esc(x.q)}</span><span><button onclick="editQuestion(${x.id})">تعديل</button> <button onclick="delItem('questions',${x.id})">حذف</button></span></div>`).join('');
  $('postAdminList').innerHTML=posts.map(p=>`<div class="course-line"><span><b>${esc(p.author)}:</b> ${esc(p.body)}</span>${isAdmin()?`<button onclick="delItem('posts',${p.id})">حذف</button>`:''}</div>`).join('')||empty('لا توجد أسئلة.');
  await renderEssays();
  await renderReport();
@@ -739,10 +767,11 @@ async function saveAllVideos(){
 }
 function addBlock(){
  const d=document.createElement('fieldset');d.className='box qblock';
- d.innerHTML=`<legend></legend><label>نوع السؤال<select class="field qt" onchange="this.closest('.qblock').querySelector('.choices').hidden=this.value==='essay'"><option value="mcq">اختيار من متعدد</option><option value="essay">مقالي</option></select></label><label>السؤال<input class="field qq"></label><div class="choices"><label>الإجابة الصحيحة<input class="field qo"></label>`+
+ d.innerHTML=`<legend></legend><label>نوع السؤال<select class="field qt" onchange="const b=this.closest('.qblock');b.querySelector('.choices').hidden=this.value==='essay';b.querySelector('.qp').textContent=this.value==='essay'?2:1"><option value="mcq">اختيار من متعدد</option><option value="essay">مقالي</option></select></label><div class="qpts">الدرجة <div class="stepper"><button type="button" onclick="pts(this,-1)">−</button><output class="qp">1</output><button type="button" onclick="pts(this,1)">+</button></div></div><label>السؤال<input class="field qq"></label><div class="choices"><label>الإجابة الصحيحة<input class="field qo"></label>`+
   [1,2,3].map(i=>`<label>اختيار غلط ${i}<input class="field qo"></label>`).join('')+`</div><button class="secondary" onclick="removeBlock(this)">شيل السؤال</button>`;
  $('qBlocks').append(d);numberBlocks();
 }
+function pts(b,d){const o=b.parentNode.querySelector('output');o.textContent=Math.min(100,Math.max(1,+o.textContent+d))}
 const numberBlocks=()=>document.querySelectorAll('.qblock legend').forEach((l,i)=>l.textContent='سؤال '+(i+1));
 function removeBlock(button){button.closest('.qblock').remove();if(!$('qBlocks').children.length)addBlock();numberBlocks()}
 function resetBlocks(){$('qBlocks').replaceChildren();for(let i=0;i<3;i++)addBlock()}
@@ -751,10 +780,10 @@ async function saveQuestions(){
  const course=editing,kind=$('qType').value,rows=[];
  for(const [i,d] of [...document.querySelectorAll('.qblock')].entries()){
   const q=d.querySelector('.qq').value.trim(),o=[...d.querySelectorAll('.qo')].map(x=>x.value.trim());
-  if(d.querySelector('.qt').value==='essay'){if(q)rows.push({course_id:course,kind,q,correct:'',options:[]});continue}
+  if(d.querySelector('.qt').value==='essay'){if(q)rows.push({course_id:course,kind,q,correct:'',options:[],points:+d.querySelector('.qp').textContent});continue}
   if(!q&&!o.some(Boolean))continue; // سؤال فاضي خالص
   if(!q||!fourDifferent(o))return alert(`سؤال ${i+1}: اكتب السؤال و4 اختيارات مختلفة.`);
-  rows.push({course_id:course,kind,q,correct:o[0],options:o.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])});
+  rows.push({course_id:course,kind,points:+d.querySelector('.qp').textContent,q,correct:o[0],options:o.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])});
  }
  const saved=await get('questions',`&course_id=eq.${course}&kind=eq.${kind}`);
  if(!rows.length||saved.length+rows.length<2)return alert('الواجب أو الامتحان لازم يكون مجموعة أسئلة (سؤالين على الأقل).');
@@ -779,7 +808,9 @@ async function editLesson(id){
 async function editQuestion(id){
  const [x]=await get('questions','&id=eq.'+id);if(!x)return;
  const q=ask('السؤال',x.q);if(q===null)return;
- if(!x.options.length){if(!q)return;await patch('questions',id,{q});return renderContent()}
+ const pv=ask('الدرجة (رقم صحيح من 1 لـ 100)',x.points);if(pv===null)return;
+ const points=+pv;if(!Number.isInteger(points)||points<1||points>100)return alert('الدرجة لازم تكون رقم صحيح من 1 لـ 100.');
+ if(!x.options.length){if(!q)return;await patch('questions',id,{q,points});return renderContent()}
  const correct=ask('الإجابة الصحيحة',x.correct);if(correct===null)return;
  const old=x.options.filter(o=>o!==x.correct),w=[];
  for(let i=0;i<3;i++){const v=ask('اختيار غلط '+(i+1),old[i]);if(v===null)return;w.push(v)}
@@ -787,7 +818,7 @@ async function editQuestion(id){
  // نحافظ على ترتيب الاختيارات ونضيف أي اختيار جديد في الآخر
  const options=x.options.map(o=>o===x.correct?correct:w[old.indexOf(o)]).filter(Boolean);
  options.push(...w.slice(old.length));
- await patch('questions',id,{q,correct,options});await renderContent();
+ await patch('questions',id,{q,correct,options,points});await renderContent();
 }
 async function editMain(table,id){
  const t=table==='teachers',x=(t?teachers:outlets).find(i=>i.id===id);
@@ -846,19 +877,19 @@ async function deleteNews(id){if(!confirm('حذف الإعلان؟'))return;awai
 async function deletePost(id){if(!isAdmin()||!confirm('حذف التعليق؟'))return;await del('posts','id=eq.'+id);await openCourse(opened)}
 async function renderEssays(){
  const rows=await rpc('pending_essays',{c:editing});
- $('essayList').innerHTML=rows.flatMap(x=>x.details.map((d,i)=>d.essay&&d.mark==null?`<div class="box"><b>${esc(x.full_name)}</b> · ${x.kind==='hw'?'واجب':'امتحان'}<p class="pre">${esc(d.q)}</p><p class="pre muted">${esc(d.chosen)}</p><div class="row"><select class="field" id="mark${x.result_id}_${i}">${[0,1,2,3,4,5].map(n=>`<option>${n}</option>`).join('')}</select><button class="secondary" onclick="gradeEssay(${x.result_id},${i})">حفظ الدرجة من 5</button></div></div>`:'')).join('')||empty('مفيش إجابات مستنية تصحيح.');
+ $('essayList').innerHTML=rows.flatMap(x=>x.details.map((d,i)=>d.essay&&d.mark==null?`<div class="box"><b>${esc(x.full_name)}</b> · ${x.kind==='hw'?'واجب':'امتحان'}<p class="pre">${esc(d.q)}</p><p class="pre muted">${esc(d.chosen)}</p><p class="muted">الدرجة الكاملة: ${d.max??5}</p>${ruler('mark'+x.result_id+'_'+i,d.max??5,0,x.result_id,i)}<button class="secondary" onclick="gradeEssay(${x.result_id},${i})">حفظ الدرجة</button></div>`:'')).join('')||empty('مفيش إجابات مستنية تصحيح.');
 }
 async function renderEssaysAll(){
  const own=courses.filter(manages);
  const lists=await Promise.all(own.map(c=>rpc('pending_essays',{c:c.id})));
  const html=own.map((c,n)=>{
-  const items=lists[n].flatMap(x=>x.details.map((d,i)=>d.essay&&d.mark==null?`<div class="box"><b>${esc(x.full_name)}</b> · ${x.kind==='hw'?'واجب':'امتحان'}<p class="pre">${esc(d.q)}</p><p class="pre muted">${esc(d.chosen)}</p><div class="row"><select class="field" id="gm${x.result_id}_${i}">${[0,1,2,3,4,5].map(m=>`<option>${m}</option>`).join('')}</select><button class="secondary" onclick="gradeEssay(${x.result_id},${i},'gm')">حفظ الدرجة من 5</button></div></div>`:''));
+  const items=lists[n].flatMap(x=>x.details.map((d,i)=>d.essay&&d.mark==null?`<div class="box"><b>${esc(x.full_name)}</b> · ${x.kind==='hw'?'واجب':'امتحان'}<p class="pre">${esc(d.q)}</p><p class="pre muted">${esc(d.chosen)}</p><p class="muted">الدرجة الكاملة: ${d.max??5}</p>${ruler('gm'+x.result_id+'_'+i,d.max??5,0,x.result_id,i)}<button class="secondary" onclick="gradeEssay(${x.result_id},${i},'gm')">حفظ الدرجة</button></div>`:''));
   return items.length?`<h4>${esc(c.title)} <span class="tag">${items.length}</span></h4>`+items.join(''):'';
  }).join('');
  $('essayAll').innerHTML=html||empty('مفيش إجابات مستنية تصحيح.');
 }
 async function gradeEssay(r,i,pre='mark'){
- await rpc('grade_essay',{r,i,mark:+$(`${pre}${r}_${i}`).value});
+ await rpc('grade_essay',{r,i,mark:+$(`${pre}${r}_${i}`).dataset.v});
  await renderEssaysAll();if(!$('contentModal').hidden){await renderEssays();await renderReport()}
 }
 async function downloadBackup(){
