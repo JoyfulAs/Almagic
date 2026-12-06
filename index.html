@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#121212">
-<title>AL MAGIC v0.295 | الماجيك - تاريخ الثانوية</title>
+<title>AL MAGIC v0.296 | الماجيك - تاريخ الثانوية</title>
 <meta name="description" content="الماجيك: كورسات تاريخ المرحلة الثانوية، محاضرات وواجبات وامتحانات.">
 <meta property="og:title" content="AL MAGIC | الماجيك - تاريخ الثانوية">
 <meta property="og:description" content="محاضرات وواجبات وامتحانات تاريخ المرحلة الثانوية.">
@@ -92,6 +92,18 @@ textarea.field{min-height:90px;resize:vertical}
 .ruler .rt.sel span{background:#000;color:#fff}
 .ruler .rt:first-child i::before{left:50%}.ruler .rt:last-child i::before{right:50%}
 .ruler.ro .rt,.ruler.ro .rb{cursor:default}
+.grades{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}.grade{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.grade>.num,.grade>h3,.grade>p{flex:0 0 100%;margin-top:0;margin-bottom:0}.grade>h3{margin:8px 0 2px}.grade>.edit-course{flex:none}
+.grade .num{line-height:1.5}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px;border-radius:8px}
+button,.tag,a{-webkit-tap-highlight-color:transparent}
+button:not(:disabled):active{transform:scale(.97)}
+.box{border-radius:16px}
+.course-line{gap:10px;flex-wrap:wrap}.course-line>span:last-child{display:flex;gap:6px;flex-wrap:wrap}
+input[type=radio]{accent-color:var(--pink);width:20px;height:20px}
+.opt{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin:6px 0;cursor:pointer}
+.opt:has(input:checked){border-color:var(--pink);background:#ff2d5514}
+progress{width:100%;height:12px;accent-color:var(--pink)}
+@media(max-width:760px){.grades{grid-template-columns:1fr}.stepper button{width:48px;height:46px}.ruler .rb{width:46px;height:46px}}
 </style>
 </head>
 <body data-theme="light">
@@ -262,7 +274,7 @@ textarea.field{min-height:90px;resize:vertical}
  <div class="box"><h3>مناقشة الطلاب</h3><div id="postAdminList"></div><div class="row"><input id="replyText" class="field" maxlength="1000" placeholder="اكتب ردك"><button class="secondary" onclick="reply()">رد</button></div></div>
  <div class="box adminOnly"><h3>أكواد الاشتراك</h3><div class="row"><select id="codeCount" class="field"><option>5</option><option>20</option><option>50</option><option>100</option></select><button class="secondary" onclick="makeCodes()">توليد أكواد</button></div> <button class="secondary" onclick="copyCodes()">نسخ الأكواد المتاحة</button> <button class="secondary" onclick="printCodes()">طباعة كروت الأكواد</button><div id="codeList"></div></div>
 </div></div>
-<footer><div class="wrap footer-inner"><span><b>AL MAGIC</b> — منصتك في تاريخ الثانوية</span><span>© 2026 AL MAGIC · v0.295</span></div></footer>
+<footer><div class="wrap footer-inner"><span><b>AL MAGIC</b> — منصتك في تاريخ الثانوية</span><span>© 2026 AL MAGIC · v0.296</span></div></footer>
 <div id="previewBar" class="preview-bar" hidden><span>بتشوف الموقع كطالب — حل الواجب والامتحان تجربة بتتمسح بعد 10 دقايق</span><button class="secondary" onclick="setPreview(false)">رجوع للأدمن</button></div>
 <div id="printArea"></div>
 <script>
