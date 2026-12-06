@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#121212">
-<title>AL MAGIC v0.291 | الماجيك - تاريخ الثانوية</title>
+<title>AL MAGIC v0.292 | الماجيك - تاريخ الثانوية</title>
 <meta name="description" content="الماجيك: كورسات تاريخ المرحلة الثانوية، محاضرات وواجبات وامتحانات.">
 <meta property="og:title" content="AL MAGIC | الماجيك - تاريخ الثانوية">
 <meta property="og:description" content="محاضرات وواجبات وامتحانات تاريخ المرحلة الثانوية.">
@@ -222,11 +222,11 @@ textarea.field{min-height:90px;resize:vertical}
 <div id="contentModal" class="modal" hidden><div class="modal-card wide">
  <button class="close" onclick="closeModal('contentModal')">×</button>
  <h2 id="contentHeading"></h2>
- <label>عنوان المحاضرة</label><input id="lessonTitle" class="field"><label>رابط الفيديو (اختياري)</label><input id="lessonUrl" class="field" placeholder="https://...">
+ <label>عنوان المحاضرة (لو سبته فاضي مع فيديو، هيستخدم اسم الملف)</label><input id="lessonTitle" class="field"><label>رابط الفيديو (اختياري)</label><input id="lessonUrl" class="field" placeholder="https://...">
  <label for="lessonFile">أو ارفع فيديو أو أكتر من جهازك (MP4 أو WebM)</label>
  <p class="limit">أقصى حجم للفيديو الواحد: 50 ميجابايت. المساحة الكلية لكل الفيديوهات: 1 جيجابايت.</p>
  <input id="lessonFile" class="field" type="file" accept="video/mp4,video/webm" multiple onchange="checkFiles()"><p id="videoNote" class="limit" hidden></p><progress id="uploadBar" max="100" value="0" hidden></progress>
- <button class="primary" onclick="addLesson()">+ إضافة المحاضرة</button><button class="secondary" onclick="saveAllVideos()">⬇ حفظ كل فيديوهات الكورس</button><div id="lessonAdminList"></div>
+ <button class="primary" onclick="addLesson()">+ إضافة المحاضرة</button><button class="secondary" id="saveAllBtn" hidden onclick="saveAllVideos()">⬇ حفظ كل فيديوهات الكورس</button><div id="lessonAdminList"></div>
  <div class="box"><h3>⏱️ وقت ومواعيد الامتحان</h3>
   <p class="muted">سيب أي خانة فاضية لو مش عايز تحددها. المواعيد بتوقيت جهازك.</p>
   <label>مدة الامتحان بالدقايق<input id="xMinutes" class="field" inputmode="numeric" placeholder="مثال: 30"></label>
@@ -244,7 +244,7 @@ textarea.field{min-height:90px;resize:vertical}
  <div class="box"><h3>مناقشة الطلاب</h3><div id="postAdminList"></div><div class="row"><input id="replyText" class="field" maxlength="1000" placeholder="اكتب ردك"><button class="secondary" onclick="reply()">رد</button></div></div>
  <div class="box adminOnly"><h3>أكواد الاشتراك</h3><div class="row"><select id="codeCount" class="field"><option>5</option><option>20</option><option>50</option><option>100</option></select><button class="secondary" onclick="makeCodes()">توليد أكواد</button></div> <button class="secondary" onclick="copyCodes()">نسخ الأكواد المتاحة</button> <button class="secondary" onclick="printCodes()">طباعة كروت الأكواد</button><div id="codeList"></div></div>
 </div></div>
-<footer><div class="wrap footer-inner"><span><b>AL MAGIC</b> — منصتك في تاريخ الثانوية</span><span>© 2026 AL MAGIC · v0.291</span></div></footer>
+<footer><div class="wrap footer-inner"><span><b>AL MAGIC</b> — منصتك في تاريخ الثانوية</span><span>© 2026 AL MAGIC · v0.292</span></div></footer>
 <div id="previewBar" class="preview-bar" hidden><span>بتشوف الموقع كطالب — مفيش حاجة بتتسجل</span><button class="secondary" onclick="setPreview(false)">رجوع للأدمن</button></div>
 <div id="printArea"></div>
 <script>
@@ -258,6 +258,7 @@ const URL_='https://ckmduzjyuzhdfmdkijea.supabase.co';
 const KEY='sb_publishable_5lnPF2W1MTueg1fr6hxYaQ_xKVNnfNU'; // مفتاح عام؛ الحماية من قواعد قاعدة البيانات
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const val=id=>$(id).value.trim();
+const PHONE_RE=/^01[125]\d{8}$/; // 011 أو 012 أو 015 بس
 const digits=s=>s.replace(/[٠-٩۰-۹]/g,d=>d.charCodeAt(0)&15).replace(/[\s-]/g,'');
 const norm=s=>String(s??'').toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
 const empty=t=>`<p class="muted">${t}</p>`;
@@ -362,7 +363,7 @@ function openTeacherRequest(){authTab('teacher');$('authModal').hidden=false}
 function openAuth(){if(profile){openStudent();return studentTab(true)}authTab(false);$('authModal').hidden=false}
 async function submitAuth(){
  const phone=digits(val('authPhone')).replace(/@.*$/,''),password=$('authPass').value,msg=t=>$('authMsg').textContent=t;
- if(!/^01[0125]\d{8}$/.test(phone))return msg('اكتب رقم موبايل مصري صحيح (11 رقم).');
+ if(!PHONE_RE.test(phone))return msg('الرقم لازم يبدأ بـ 011 أو 012 أو 015 ويكون 11 رقم.');
  if(password.length<6)return msg('كلمة السر 6 أحرف على الأقل.');
  const email=phone+'@almagic.app';
  let body={email,password},path='/auth/v1/token?grant_type=password';
@@ -370,7 +371,7 @@ async function submitAuth(){
   const names=[1,2,3,4].map(i=>val('name'+i));
   if(names.some(n=>!n))return msg('اكتب اسمك رباعي: املا الأربع خانات.');
   const father_phone=digits(val('fatherPhone'));
-  if(!/^01[0125]\d{8}$/.test(father_phone)||father_phone===phone)return msg('اكتب رقم موبايل الأب صحيح، ومختلف عن رقمك.');
+  if(!PHONE_RE.test(father_phone)||father_phone===phone)return msg('اكتب رقم موبايل الأب صحيح، ومختلف عن رقمك.');
   if(await isLeaked(password))return msg(LEAKED);
   path='/auth/v1/signup';body.data={full_name:names.join(' '),phone,father_phone,stage:$('authStage').value,gov:$('authGov').value};
  }
@@ -435,7 +436,7 @@ function play(id){
 const needsFather=()=>profile?.role==='student'&&!profile.father_phone;
 async function saveFather(){
  const p=digits(val('fatherAdd'));
- if(!/^01[0125]\d{8}$/.test(p)||p===profile.phone)return alert('اكتب رقم موبايل الأب صحيح، ومختلف عن رقمك.');
+ if(!PHONE_RE.test(p)||p===profile.phone)return alert('اكتب رقم موبايل الأب صحيح، ومختلف عن رقمك.');
  await rpc('set_father_phone',{p});await load();openStudent();
 }
 function renderMine(){
@@ -509,7 +510,7 @@ function route(){
 addEventListener('hashchange',route);route();
 async function joinTeam(){
  const name=val('joinName'),phone=digits(val('joinPhone')),skills=val('joinSkills'),offer=val('joinOffer');
- if(!name||!/^01[0125]\d{8}$/.test(phone)||!skills||!offer)return alert('املا كل البيانات برقم موبايل صحيح.');
+ if(!name||!PHONE_RE.test(phone)||!skills||!offer)return alert('املا كل البيانات برقم موبايل صحيح.');
  try{await add('join_requests',{name,phone,skills,offer})}
  catch(e){
   if(e.message==='application limit')return alert('قدمت طلب خلال آخر شهر. تقدر تقدم تاني بعد شهر من تاريخه.');
@@ -621,7 +622,7 @@ function manage(id){fillExamSettings(findCourse(id));if(editing!==id||!$('qBlock
 async function renderContent(){
  const q='&order=id&course_id=eq.'+editing;
  const [lessons,qs,posts,codes]=await Promise.all([get('lessons','&order=position,id&course_id=eq.'+editing),get('questions',q),get('posts',q),isAdmin()?get('codes','&course_id=eq.'+editing):[]]);
- adminLessons=lessons;
+ adminLessons=lessons;$('saveAllBtn').hidden=!lessons.some(l=>l.video_path);
  $('lessonAdminList').innerHTML=lessons.map((l,i)=>`<div class="course-line"><span>${i+1}. ${esc(l.title)}</span><span>${i?`<button aria-label="لفوق" onclick="moveLesson(${l.id},-1)">▲</button> `:''}${i<lessons.length-1?`<button aria-label="لتحت" onclick="moveLesson(${l.id},1)">▼</button> `:''}${l.video_path?`<button onclick="saveVideo(${l.id})">⬇ حفظ</button> `:''}<button onclick="editLesson(${l.id})">تعديل</button> <button onclick="delItem('lessons',${l.id})">حذف</button></span></div>`).join('')||empty('لا توجد محاضرات.');
  $('qList').innerHTML=qs.map(x=>`<div class="course-line"><span>${x.kind==='hw'?'واجب':'امتحان'}${x.options.length?'':' (مقالي)'}: ${esc(x.q)}</span><span><button onclick="editQuestion(${x.id})">تعديل</button> <button onclick="delItem('questions',${x.id})">حذف</button></span></div>`).join('');
  $('postAdminList').innerHTML=posts.map(p=>`<div class="course-line"><span><b>${esc(p.author)}:</b> ${esc(p.body)}</span>${isAdmin()?`<button onclick="delItem('posts',${p.id})">حذف</button>`:''}</div>`).join('')||empty('لا توجد أسئلة.');
@@ -647,7 +648,7 @@ function exportReport(){
 }
 async function resetPassword(){
  const phone=digits(val('rPhone')),password=$('rPass').value;
- if(!/^01[0125]\d{8}$/.test(phone)||password.length<8)return alert('اكتب رقم صحيح وكلمة سر 8 أحرف على الأقل.');
+ if(!PHONE_RE.test(phone)||password.length<8)return alert('اكتب رقم صحيح وكلمة سر 8 أحرف على الأقل.');
  if(await isLeaked(password))return alert(LEAKED);
  if(!confirm('تغيير كلمة سر الحساب '+phone+'؟'))return;
  await api('/functions/v1/reset-password',{method:'POST',body:{phone,password}});
@@ -657,12 +658,12 @@ const MAX_VIDEO=50*1024*1024;
 const filePath=p=>p.split('/').map(encodeURIComponent).join('/');
 async function uploadVideo(course,file){
  await api('/rest/v1/lessons?select=id&limit=1'); // يجدد الجلسة لو انتهت
- const path=`${course}/${Date.now()}-${Math.random().toString(36).slice(2,10)}.${file.type==='video/webm'?'webm':'mp4'}`;
+ const path=`${course}/${Date.now()}-${Math.random().toString(36).slice(2,10)}.${vidType(file)==='video/webm'?'webm':'mp4'}`;
  const bar=$('uploadBar');bar.value=0;bar.hidden=false;
  try{await new Promise((ok,fail)=>{
   const x=new XMLHttpRequest();
   x.open('POST',URL_+'/storage/v1/object/videos/'+path);
-  x.setRequestHeader('apikey',KEY);x.setRequestHeader('Authorization','Bearer '+session.access);x.setRequestHeader('Content-Type',file.type);
+  x.setRequestHeader('apikey',KEY);x.setRequestHeader('Authorization','Bearer '+session.access);x.setRequestHeader('Content-Type',vidType(file));
   x.upload.onprogress=e=>{if(e.lengthComputable)bar.value=e.loaded/e.total*100};
   x.onload=()=>x.status<300?ok():fail(new Error('الرفع فشل: '+x.responseText.slice(0,200)));
   x.onerror=()=>fail(new Error('الرفع فشل، اتأكد من النت.'));
@@ -680,23 +681,24 @@ async function watchUpload(id){
  v.className='video';v.controls=true;v.playsInline=true;v.setAttribute('controlsList','nodownload');v.src=URL_+'/storage/v1'+d.signedURL;
  box.append(v);
 }
+const vidType=f=>f.type||({mp4:'video/mp4',webm:'video/webm'})[f.name.split('.').pop().toLowerCase()]||''; // بعض موبايلات أندرويد بتسيب النوع فاضي
 const tooBig=f=>`"${f.name}" حجمه ${(f.size/1048576).toFixed(1)} ميجا، وأقصى حجم للفيديو الواحد 50 ميجا (حد الخطة المجانية في Supabase)، علشان كده مش هينفع ينرفع. قسّمه لأجزاء أصغر أو صغّر جودته، أو ارفعه على يوتيوب (غير مدرج) وحط الرابط.`;
 const note=lines=>{$('videoNote').hidden=!lines.length;$('videoNote').replaceChildren(...lines.map(t=>Object.assign(document.createElement('div'),{textContent:t})))};
 function checkFiles(){
  const files=[...$('lessonFile').files];
- note([...files.filter(f=>f.size>MAX_VIDEO).map(tooBig),...files.filter(f=>!['video/mp4','video/webm'].includes(f.type)).map(f=>`"${f.name}" مش MP4 أو WebM، فمش هينفع ينرفع.`)]);
+ note([...files.filter(f=>f.size>MAX_VIDEO).map(tooBig),...files.filter(f=>!['video/mp4','video/webm'].includes(vidType(f))).map(f=>`"${f.name}" مش MP4 أو WebM، فمش هينفع ينرفع.`)]);
 }
 async function addLesson(){
  const course=editing,title=val('lessonTitle'),url=val('lessonUrl'),files=[...$('lessonFile').files];
- if(!title)return alert('اكتب عنوان المحاضرة');
+ if(!title&&!files.length)return alert('اكتب عنوان المحاضرة');
  if(url&&!/^https?:\/\//i.test(url))return alert('الرابط لازم يبدأ بـ http:// أو https://');
- const ok=files.filter(f=>['video/mp4','video/webm'].includes(f.type)&&f.size<=MAX_VIDEO),problems=[];
+ const ok=files.filter(f=>['video/mp4','video/webm'].includes(vidType(f))&&f.size<=MAX_VIDEO),problems=[];
  checkFiles();
- if(files.length&&!ok.length&&!url)return; // الملاحظة الحمرا ظاهرة
+ if(files.length&&!ok.length&&!url)return alert('مفيش فيديو صالح للرفع. اقرأ الملاحظة الحمرا.');
  let position=((await get('lessons','&order=position.desc&limit=1&course_id=eq.'+course))[0]?.position??0);
  const made=[];
  for(const [i,f] of (ok.length?ok:[null]).entries()){
-  const name=ok.length>1?`${title} (${i+1})`:title;let video_path=null;
+  const base=f?.name.replace(/\.[^.]+$/,''),name=!title?base:ok.length>1?`${title} (${i+1})`:title;let video_path=null;
   if(f){
    try{video_path=await uploadVideo(course,f)}
    catch(e){problems.push(`"${f.name}": ${/exceeded|too large|413/i.test(e.message)?'الملف أكبر من المسموح في الخطة.':/quota|storage/i.test(e.message)?'مساحة التخزين (1 جيجا) خلصت.':e.message}`);continue}
@@ -706,9 +708,9 @@ async function addLesson(){
  }
  if(made.length){$('lessonTitle').value=$('lessonUrl').value='';}
  $('lessonFile').value='';
+ if(made.length&&!problems.length)alert(made.length>1?`اتضافت ${made.length} محاضرات.`:'اتضافت المحاضرة.');
  note([...files.filter(f=>f.size>MAX_VIDEO).map(tooBig),...problems]);
  await renderContent();
- if(made.length>1)alert(`اتضافت ${made.length} محاضرات.`);
 }
 let adminLessons=[];
 async function saveVideo(id,quiet){
@@ -801,7 +803,7 @@ async function setRole(id,role){
 async function makeAdmin(){
  if(!isHead())return;
  const phone=digits(val('adminPhone'));
- const [user]=/^01[0125]\d{8}$/.test(phone)?await get('profiles','&phone=eq.'+phone):[];
+ const [user]=PHONE_RE.test(phone)?await get('profiles','&phone=eq.'+phone):[];
  if(!user)return alert('مفيش حساب بالرقم ده.');
  if(user.role==='admin')return alert('هو أدمن بالفعل.');
  if(!confirm(`تخلي "${user.full_name}" (${phone}) أدمن؟ هيقدر يتحكم في المنصة كلها.`))return;
