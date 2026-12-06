@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#121212">
-<title>AL MAGIC v0.292 | الماجيك - تاريخ الثانوية</title>
+<title>AL MAGIC v0.293 | الماجيك - تاريخ الثانوية</title>
 <meta name="description" content="الماجيك: كورسات تاريخ المرحلة الثانوية، محاضرات وواجبات وامتحانات.">
 <meta property="og:title" content="AL MAGIC | الماجيك - تاريخ الثانوية">
 <meta property="og:description" content="محاضرات وواجبات وامتحانات تاريخ المرحلة الثانوية.">
@@ -244,7 +244,7 @@ textarea.field{min-height:90px;resize:vertical}
  <div class="box"><h3>مناقشة الطلاب</h3><div id="postAdminList"></div><div class="row"><input id="replyText" class="field" maxlength="1000" placeholder="اكتب ردك"><button class="secondary" onclick="reply()">رد</button></div></div>
  <div class="box adminOnly"><h3>أكواد الاشتراك</h3><div class="row"><select id="codeCount" class="field"><option>5</option><option>20</option><option>50</option><option>100</option></select><button class="secondary" onclick="makeCodes()">توليد أكواد</button></div> <button class="secondary" onclick="copyCodes()">نسخ الأكواد المتاحة</button> <button class="secondary" onclick="printCodes()">طباعة كروت الأكواد</button><div id="codeList"></div></div>
 </div></div>
-<footer><div class="wrap footer-inner"><span><b>AL MAGIC</b> — منصتك في تاريخ الثانوية</span><span>© 2026 AL MAGIC · v0.292</span></div></footer>
+<footer><div class="wrap footer-inner"><span><b>AL MAGIC</b> — منصتك في تاريخ الثانوية</span><span>© 2026 AL MAGIC · v0.293</span></div></footer>
 <div id="previewBar" class="preview-bar" hidden><span>بتشوف الموقع كطالب — مفيش حاجة بتتسجل</span><button class="secondary" onclick="setPreview(false)">رجوع للأدمن</button></div>
 <div id="printArea"></div>
 <script>
@@ -330,12 +330,23 @@ function applyRole(){
  $('previewBar').hidden=!preview;
 }
 function setPreview(on){
- preview=on&&isAdmin();opened=null;
+ preview=on&&isAdmin();opened=null;bypassed.clear();$('lessonArea').innerHTML='';$('lessonArea').dataset.course='';
  ['studentModal','teacherModal','contentModal','courseModal'].forEach(closeModal);
  applyRole();renderCourses();renderNews();
 }
 // في وضع المعاينة الأدمن يفتح أي كورس من غير اشتراك
 const canOpen=id=>preview||mine.includes(id);
+// الكورس بيتفتح بمحتواه للمشترك بس. الأدمن في وضع المعاينة بيبدّل بزرار Bypass
+const bypassed=new Set();
+const unlocked=id=>preview?bypassed.has(id):mine.includes(id);
+function toggleBypass(id){bypassed.has(id)?bypassed.delete(id):bypassed.add(id);return openCourse(id)}
+const bypassBar=id=>preview?`<div class="box"><p class="muted">${bypassed.has(id)?'بتشوف الكورس كطالب مشترك.':'بتشوف الكورس كطالب مش مشترك.'}</p><button class="secondary" onclick="toggleBypass(${id})">${bypassed.has(id)?'🔒 Unbypass':'🔓 Bypass'}</button></div>`:'';
+async function showLocked(c){
+ clearInterval(examClock);
+ const n=await rpc('course_counts',{c:c.id});
+ $('lessonArea').dataset.course='';
+ $('lessonArea').innerHTML=`<h2>${esc(c.title)}</h2>${bypassBar(c.id)}<div class="box"><p>🔒 المحتوى بيتفتح للمشتركين بس.</p><p>📹 محاضرات: <b>${n.lessons}</b></p><p>📝 أسئلة الواجب: <b>${n.hw}</b></p><p>🧪 أسئلة الامتحان: <b>${n.exam}</b></p>${price(c)==='مجاني'?'':`<p class="muted">اكتب كود الاشتراك في الخانة اللي فوق وفعّله عشان تفتح الكورس. (${price(c)})</p>`}</div>`;
+}
 const blocked=()=>{if(preview)alert('أنت في وضع المعاينة، مفيش حاجة بتتسجل.');return preview};
 function setStage(i){stageFilter=i<0?'':STAGES[i];renderCourses()}
 function setTeacher(id){teacherFilter=id;renderCourses();$('courses').scrollIntoView({behavior:'smooth'})}
@@ -446,7 +457,7 @@ async function enroll(id){
  if(!profile)return openAuth();
  openStudent();$('lessonArea').innerHTML='';
  if(!canOpen(id)){
-  if(findCourse(id).price>0)return alert('الكورس ده مدفوع، فعّله بكود الاشتراك.');
+  if(findCourse(id).price>0)return openCourse(id);
   await rpc('enroll_free',{c:id});await load();renderMine();
  }
  await openCourse(id);
@@ -469,7 +480,8 @@ const readDraft=()=>[...$('lessonArea').querySelectorAll('input[type=radio]:chec
 function writeDraft(draft){for(const [name,radio,text] of draft){const e=$('lessonArea').querySelector(`[name="${name}"]`+(radio!==null?`[value="${radio}"]`:''));if(!e)continue;if(radio!==null)e.checked=true;else e.value=text}}
 const waiting=x=>x?.details?.some(d=>d.essay&&d.mark==null)?'<p class="muted">⏳ المقالي لسه ما اتصححش، الدرجة هتزيد بعد التصحيح.</p>':'';
 async function openCourse(id){
- const c=findCourse(id);if(!c||!canOpen(id))return;if(needsFather())return alert('ضيف رقم موبايل الأب الأول.');opened=id;
+ const c=findCourse(id);if(!c)return;if(needsFather())return alert('ضيف رقم موبايل الأب الأول.');opened=id;
+ if(!unlocked(id))return showLocked(c);
  const q='&order=id&course_id=eq.'+id;
  const [exam,lessons,hwQ,examQ,posts]=await Promise.all([rpc('exam_state',{c:id}),get('lessons','&order=position,id&course_id=eq.'+id),rpc('get_questions',{c:id,k:'hw'}),rpc('get_questions',{c:id,k:'exam'}),get('posts',q)]);
  shown={hw:hwQ,exam:examQ};
@@ -477,7 +489,7 @@ async function openCourse(id){
  const pct=percent(lessons);
  const draft=$('lessonArea').dataset.course===String(id)?readDraft():[];
  $('lessonArea').dataset.course=id;
- $('lessonArea').innerHTML=`<h2>${esc(c.title)}</h2><p class="muted">إنجازك ${pct}%</p><progress max="100" value="${pct}"></progress><h3>المحاضرات</h3>`+
+ $('lessonArea').innerHTML=`<h2>${esc(c.title)}</h2>${bypassBar(id)}<p class="muted">إنجازك ${pct}%</p><progress max="100" value="${pct}"></progress><h3>المحاضرات</h3>`+
  (lessons.map((l,i)=>`<div class="course-line"><span>${i+1}. ${esc(l.title)}</span><span>${l.video_path?`<button onclick="watchUpload(${l.id})">▶ الفيديو</button> `:''}${embedUrl(l.url)&&!l.video_path?`<button onclick="play(${l.id})">▶ مشاهدة</button> `:/^https?:\/\//i.test(l.url)?`<a class="tag" target="_blank" rel="noopener" href="${esc(l.url)}">فتح الرابط</a> `:''}<button onclick="toggleDone(${l.id})">${done.includes(l.id)?'تم ✓':'علّم كمكتمل'}</button></span></div>`+(embedUrl(l.url)||l.video_path?`<div id="video${l.id}" data-url="${esc(l.url)}" data-path="${esc(l.video_path||'')}"></div>`:'')).join('')||empty('لسه مفيش محاضرات.'))+
  '<h3>الواجب (محاولة واحدة)</h3>'+(hw?`<p>سلّمت الواجب: <b>${hw.score} من ${hw.total}</b></p>`+waiting(hw)+review(hw):hwQ.length?(isRevealed(id,'hw')?testBody(hwQ,'hw','تسليم الواجب'):startButton('hw','ابدأ الواجب',hwQ.length)):empty('مفيش واجب لسه.'))+
  '<h3>الامتحان</h3>'+examSection(c,exam,examQ,tries)+
@@ -879,7 +891,7 @@ addEventListener('afterprint',()=>document.body.classList.remove('printing'));
 async function makeCodes(){await rpc('make_codes',{c:editing,n:+$('codeCount').value});await renderContent()}
 // منع الضغط المتكرر
 const busy=new Set();
-for(const n of ['submitAuth','joinTeam','enroll','redeem','toggleDone','submitTest','addPost','reply','addTeacher','addCourse','deleteCourse','saveCourse','copyCodes','resetPassword','changePassword','addOutlet','addLesson','saveQuestions','delItem','delMain','editLesson','editQuestion','editMain','saveFather','renderEssaysAll','saveVideo','saveAllVideos','approveTeacher','rejectTeacher','downloadBackup','reveal','addNews','deleteNews','deletePost','gradeEssay','startExam','saveExamSettings','makeAdmin','removeAdmin','watchUpload','moveLesson','printCodes','makeCodes']){
+for(const n of ['submitAuth','joinTeam','enroll','redeem','toggleDone','submitTest','addPost','reply','addTeacher','addCourse','deleteCourse','saveCourse','copyCodes','resetPassword','changePassword','addOutlet','addLesson','saveQuestions','delItem','delMain','editLesson','editQuestion','editMain','saveFather','toggleBypass','renderEssaysAll','saveVideo','saveAllVideos','approveTeacher','rejectTeacher','downloadBackup','reveal','addNews','deleteNews','deletePost','gradeEssay','startExam','saveExamSettings','makeAdmin','removeAdmin','watchUpload','moveLesson','printCodes','makeCodes']){
  const f=window[n];
  window[n]=async(...a)=>{if(busy.has(n))return;busy.add(n);try{return await f(...a)}finally{busy.delete(n)}};
 }
